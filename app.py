@@ -1,12 +1,13 @@
 import io, os, json, sqlite3, time
 from pathlib import Path
 from flask import Flask, request, abort, jsonify, render_template, send_file, g
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw
+import vision, spans
 
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=9*1024*1024,
                   DB=os.environ.get('MZ_DB', str(Path(app.instance_path)/'records.sqlite')))
-VERSION='EDU-01'
+VERSION='EDU-02'
 
 def db():
     if 'db' not in g:
@@ -45,7 +46,7 @@ def event(cid,action,d,rev):
                  (cid,int(time.time()),action,json.dumps(snap,ensure_ascii=False)))
 
 def create(d,img):
-    d.update(review=None,photo=img is not None)
+    d.update(review=None,photo=img is not None,mentions=spans.extract(d['text']),extractor=spans.VERSION)
     cid=db().execute('INSERT INTO cases(data,photo) VALUES(?,?)',(json.dumps(d),img)).lastrowid
     event(cid,'建立病例',d,1)
     return cid
@@ -64,7 +65,17 @@ def labels(f,d):
     d.update(q=field(f,'q',3,False),quote=field(f,'quote',500,False),text=field(f,'text',4000))
     if d['q'] not in ('','寒','热') or d['t'] not in ('','寒','热'):abort(400)
     if d['quote'] not in d['text'] or (d['q'] and not d['quote']):abort(400,description='请从问诊原文中选择对应引文')
-    d['offset']=d['text'].find(d['quote']) if d['quote'] else None
+    i=f.get('offset',type=int)
+    if d['quote'] and i is not None:
+        if i<0 or not d['text'].startswith(d['quote'],i):
+            abort(400,description='引文位置已改变，请重新选取')
+    else:
+        i=d['text'].find(d['quote']) if d['quote'] else None
+    d.update(offset=i,mentions=spans.extract(d['text']),extractor=spans.VERSION)
+    if d['q'] and any(m['flags']!=['原文提及'] and m['offset']<=i<m['offset']+len(m['clause']) for m in d['mentions']):
+        if f.get('context')!='checked':
+            abort(400,description='引文含否定、既往或不确定线索，核对后请勾选语境确认。')
+    d['context_checked']=f.get('context')=='checked'
 
 def image_bytes(file):
     if not file:return None
@@ -104,16 +115,57 @@ def data():
     rows=[]
     for r in db().execute('SELECT id,data,rev FROM cases ORDER BY id DESC'):
         d=json.loads(r['data'])
-        rows.append(dict(d,id=r['id'],rev=r['rev'],result=compute(d)))
+        d.setdefault('mentions',spans.extract(d['text']))
+        d.setdefault('extractor',spans.VERSION)
+        rows.append(dict(d,id=r['id'],rev=r['rev'],result=compute(d),
+                         without={k:compute(dict(d,**{k:''})) for k in ('t','q')}))
     events=[dict(r,snapshot=json.loads(r['snapshot'])) for r in db().execute('SELECT * FROM events ORDER BY id DESC')]
     trials=[dict(r) for r in db().execute('SELECT * FROM trials ORDER BY id DESC')]
-    return jsonify(cases=rows,events=events,trials=trials,version=VERSION)
+    return jsonify(cases=rows,events=events,trials=trials,version=VERSION,vision=vision.ready())
 
 @app.get('/api/photo/<int:cid>')
 def photo(cid):
     r=db().execute('SELECT photo FROM cases WHERE id=?',(cid,)).fetchone()
     if not r or not r[0]:abort(404)
     return send_file(io.BytesIO(r[0]),mimetype='image/jpeg')
+
+@app.post('/api/extract')
+def extract():
+    return jsonify(mentions=spans.extract(field(request.form,'text',4000)),version=spans.VERSION)
+
+@app.post('/api/vision/<int:cid>')
+def infer(cid):
+    d,rev=getcase(cid)
+    if not d['photo'] or request.form.get('confirmed')!='yes':
+        abort(400,description='请先确认框选内容')
+    if request.form.get('rev',type=int)!=rev:
+        abort(409,description='请刷新病例')
+    blob=db().execute('SELECT photo FROM cases WHERE id=?',(cid,)).fetchone()[0]
+    output=vision.analyze(blob,d['roi'])
+    d.update(vision=output,vision_review=None)
+    with db() as con:
+        if not con.execute('UPDATE cases SET data=?,rev=rev+1 WHERE id=? AND rev=?',
+                           (json.dumps(d),cid,rev)).rowcount:
+            abort(409,description='病例已更新，请刷新')
+        event(cid,'图像分析 · '+('暂停' if 'warning' in output else '待核对'),d,rev+1)
+    return jsonify(id=cid)
+
+@app.post('/api/sandbox')
+def sandbox():
+    # A geometry fixture, not an image of a person or an accuracy test.
+    im=Image.new('RGB',(400,280),'#492d2a')
+    pen=ImageDraw.Draw(im)
+    pen.ellipse((54,12,346,267),fill='#d97d76')
+    pen.ellipse((94,37,306,208),fill='#de9f89')
+    pen.line((200,80,200,226),fill='#b06560',width=4)
+    buf=io.BytesIO()
+    im.save(buf,format='JPEG',quality=92)
+    d=dict(name='双路试跑 · 合成示意',obs='几何色块，非真实舌图',t='',q='',
+           text='以前偶有失眠。今天否认口渴，怕冷，喜欢喝热水。',
+           quote='',student='请核对否定词和既往描述，比较原始材料与提取结果。',
+           demo=True,roi=[120,30,880,975])
+    with db():cid=create(d,buf.getvalue())
+    return jsonify(id=cid)
 
 @app.post('/api/case')
 def add():
@@ -143,7 +195,15 @@ def update(cid,action):
             if compute(d)[0]=='R01':abort(400,description='先补全证据')
             d['review']=dict(who=field(f,'who',24),decision=field(f,'decision'),reason=field(f,'reason',1200))
             title='教师复核'
+        elif action=='check':
+            choice=field(f,'choice')
+            if choice not in ('一致','有异议','无法判断') or not d.get('vision',{}).get('models'):
+                abort(400)
+            d['vision_review']=dict(who=field(f,'who',24),choice=choice,reason=field(f,'reason',500))
+            title='图像人工核对'
         elif action=='edit':
+            if d['obs']!=f.get('obs','').strip():
+                d['vision_review']=None
             d.update(t=field(f,'t',3,False),obs=field(f,'obs',300,False),review=None)
             if d['t'] and not d['obs']:abort(400,description='请填写舌象标注依据')
             labels(f,d)
@@ -179,4 +239,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5179,debug=False)
+    app.run(host='127.0.0.1',port=5180,debug=False)

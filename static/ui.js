@@ -48,7 +48,7 @@ function picture(d){
 }
 function quote(d){
  if(!d.quote)return esc(d.text)
- const i=d.text.indexOf(d.quote)
+ const i=d.offset??d.text.indexOf(d.quote)
  return esc(d.text.slice(0,i))+'<mark>'+esc(d.quote)+'</mark>'+esc(d.text.slice(i+d.quote.length))
 }
 function pick(k){
@@ -66,16 +66,22 @@ function caseForm(edit=false){
  const opt=k=>`<select name="${k}"><option value="">暂不标注</option>${['寒','热'].map(v=>`<option value="${v}" ${d[k]===v?'selected':''}>${v}向</option>`).join('')}</select>`
  pop(edit?'补核证据':'新建教学病例',`<form><p class="box">${edit?'重新提交将保留历史版本，并清空本版教师意见。':'仅限虚构材料，不要上传真实患者图片或病历。'}</p>
  ${edit?'<input type="hidden" name="rev" value="'+d.rev+'">':`<label>病例代号<input name="name" required maxlength="48" placeholder="如 教学练习 04"></label><label>教学舌图（可选，上传后拖动框选）<input type="file" name="photo" id="file" accept="image/png,image/jpeg,image/webp"></label><canvas hidden id="draw"></canvas><input type="hidden" name="roi" id="roi">`}
+ ${edit&&d.vision?.models?'<div class="box">模型颜色建议（请独立核对） · '+d.vision.models.tongue_color[0].label+' / '+d.vision.models.tongue_coat_color[0].label+'。不自动设定方向。</div>':''}
  <div class="wrap"><label style="flex:2">舌象观察项<input name="obs" maxlength="300" value="${esc(d.obs||'')}"></label><label>舌象方向${opt('t')}</label></div>
  <label>问诊原文<textarea id="raw" name="text" required rows="3" maxlength="4000">${esc(d.text||'')}</textarea></label>
- <div class="between">${btn('引用选中文字','cite()','link')}${btn('查找饮水关键词','hint()','link')}</div><p id="tip" class="mut">关键词只定位原文，方向由老师标注。</p>
+ <div class="between">${btn('提取全部线索','extractAll()','action')}${btn('引用选中文字','cite()','link')}${btn('查找饮水关键词','hint()','link')}</div><p id="tip" class="mut">关键词只定位原文，方向由老师标注。</p>
+ <div id="spanList"></div><input name="offset" id="offset" type="hidden" value="${d.offset??''}">
  <div class="wrap"><label style="flex:2">证据引文<input id="excerpt" name="quote" maxlength="500" value="${esc(d.quote||'')}"></label><label>问诊方向${opt('q')}</label></div>
+ <label class="ack"><input type="checkbox" id="context" name="context" value="checked">已核对引文中的否定、时间与主体</label>
  ${edit?'':'<label>学生辨证理由<textarea name="student" required rows="2" maxlength="1500"></textarea></label>'}
  <button type="submit" class="primary wide">${edit?'保存并重算':'建立证据图'}</button></form>`)
+ const raw=$('raw'), excerpt=$('excerpt')
+ raw.oninput=()=>{ $('spanList').innerHTML='';$('offset').value='';$('context').checked=false }
+ excerpt.oninput=()=>{ $('offset').value='';$('context').checked=false }
  if(!edit)setupCanvas()
  bind(edit?'/api/case/'+id+'/edit':'/api/case',r=>load(r.id))
 }
-function cite(){const t=$('raw');$('excerpt').value=t.value.slice(t.selectionStart,t.selectionEnd)}
+function cite(){const t=$('raw');$('excerpt').value=t.value.slice(t.selectionStart,t.selectionEnd);$('offset').value=[...t.value.slice(0,t.selectionStart)].length;$('context').checked=false}
 function hint(){
  const t=$('raw'),m=t.value.match(/[^，。！？；\n]*(?:饮|水|渴|喝)[^，。！？；\n]*/)
  if(!m){$('tip').textContent='未找到关键词，请手动选择。';return}
@@ -101,20 +107,21 @@ function review(){
 function workspace(){
  const d=current(),[code,status,labels]=d.result,rule=rules[Number(code.slice(1))-1],a={t:d.t,q:d.q,missing:code==='R01',conflict:code==='R03',labels,code:rules.indexOf(rule)}
  return `<div class="between bar"><div><div class="activecase">病例档案　/　${d.demo?'模拟示例':'教学录入'}　·　版本 ${d.rev}</div><h1>${esc(d.name)}</h1></div><div class="row"><select id="pick" aria-label="切换病例" onchange="choose(this.value)">${data.cases.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>#${c.id}　${esc(c.name)} · ${c.review?'已复核':c.result[1]}</option>`).join('')}</select>${btn('＋ 新建病例','caseForm()','primary')}</div></div>
+ ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?'已检测到颜色模型文件':'图像模型未配置'}　·　问诊词表 SPAN-01</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
  <div class="grid"><section class="panel"><div class="head between"><h2>原始资料</h2>${btn('补核记录','caseForm(true)','link')}</div>
- <div class="source"><div class="between"><b>望　舌象</b>${btn('T01 ↗',"pick('t')",'link')}</div>${picture(d)}<p>${esc(d.obs||'无标注')}</p></div>
- <div class="source"><div class="between"><b>问　问诊</b>${btn('Q01 ↗',"pick('q')",'link')}</div><p>${quote(d)}</p></div>
+ <div class="source"><div class="between"><b>望　舌象</b>${btn('T01 ↗',"pick('t')",'link')}</div>${picture(d)}<p>${esc(d.obs||'无标注')}</p>${modelEntry(d)}</div>
+ <div class="source"><div class="between"><b>问　问诊</b>${btn('Q01 ↗',"pick('q')",'link')}</div><p>${quote(d)}</p>${mentionEntry(d)}</div>
  <div class="foot mut">闻 · 语声　/　切 · 脉象　均未接入</div></section>
- <section class="panel map"><div class="head between"><h2>证据图</h2><small>EDU-01　/　点击节点溯源</small></div><div class="chart">${graph(a)}</div><div class="desc"><b>${code}　${rule[1]}</b><p>${rule[2]}</p>
+ <section class="panel map"><div class="head between"><h2>证据图</h2><small>EDU-02　/　点击节点溯源</small></div><div class="chart">${graph(a)}</div><div class="desc"><b>${code}　${rule[1]}</b><p>${rule[2]}</p>
  <div class="row">${btn('移除舌象试算',"simulate('t')",'link')}${btn('移除问诊试算',"simulate('q')",'link')}</div></div></section>
  <section class="panel result"><div class="head between"><h2>带教复核</h2><span class="pill ${!d.review&&a.conflict?'red':''}">${d.review?'已复核':status}</span></div>
- <div class="pad"><b>学生陈述</b><p class="log">${esc(d.student)}</p><div class="box ${a.conflict?'warning':''}">${a.missing?'尚缺 '+(!d.t?'舌象标注 ':'')+(!d.q?'问诊标注':''):a.conflict?'两路方向相反，请核对引文和观察项。':'两路标注一致，请复查学生依据。'}</div><small>教学候选　/　非诊断</small>
+ <div class="pad"><b>学生陈述</b><p class="log">${esc(d.student)}</p><div class="box ${a.conflict?'warning':''}">${a.missing?'尚缺 '+(!d.t?'舌象标注 ':'')+(!d.q?'问诊标注':''):a.conflict?'两路方向相反，请核对引文和观察项。':'两路标注一致，请复查学生依据。'}</div>${flags(d)}<small>教学候选　/　非诊断</small>
  ${labels.map(l=>btn(l+'　查看依据 →',"trace('"+l+"')",'candidate')).join('')}
  ${d.review?`<div class="box log"><b>${esc(d.review.who)} · ${esc(d.review.decision)}</b><p>${esc(d.review.reason)}</p></div>`:''}
  ${btn(a.missing?'补核缺失前提 →':d.review?'追加意见 →':'教师复核 →',a.missing?'caseForm(true)':'review()','primary wide')}
  ${btn('查看本例历史','historyView()','wide')}</div></section></div>`
 }
-function simulate(k){let d=current();pop('移除一路 · 对照试算',`<p>当前　${d.result.join(' · ')}</p><div class="box">移除${k==='t'?'舌象':'问诊'}后　R01 · 待补核<br>候选保留寒向和热向。剩余标签：${d[k==='t'?'q':'t']||'无'}。</div><p>仅比较当前版本，原记录未改变。</p>`)}
+function simulate(k){let d=current(),r=d.without[k];pop('移除一路 · 对照试算',`<p>当前　${d.result.join(' · ')}</p><div class="box">移除${k==='t'?'舌象':'问诊'}后　${r[0]} · ${r[1]}<br>候选：${r[2].join("、")}。剩余标签：${d[k==='t'?'q':'t']||'无'}。</div><p>仅比较当前版本，原记录未改变。</p>`)}
 function historyRows(rows){return rows.map(l=>`<details class="rule"><summary><small>${date(l.stamp)}　#${l.cid}　v${l.snapshot.rev}</small>　${esc(l.action)}　${esc(l.snapshot.result[1])}</summary><p>本次快照 · ${esc(l.snapshot.version)}</p><pre>${esc(JSON.stringify(l.snapshot.data,null,2))}</pre></details>`).join('')}
 function historyView(){pop('本例历史',historyRows(data.events.filter(l=>l.cid===id)))}
 function saveFile(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
@@ -165,7 +172,80 @@ function render(){
  root.innerHTML+=metrics()
  $('trial').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);id=Number(f.get('case'))
  try{const r=await post('/api/trial/'+id,f);running={tid:r.tid,mode:f.get('mode'),start:Date.now()};sessionScreen()}catch(err){alert(err.message)}}
- }else root.innerHTML+='<div class="panel pad">'+(tab===2?'<p>EDU-01 · 仅用于教学演示。规则比较两个人工方向标签，不判断症状的医学含义。教师复核不会自动改写规则。</p>'+rules.map(r=>`<div class="rule"><h2>${r[0]}　${r[1]}</h2><p>${r[2]}</p></div>`).join(''):historyRows(data.events))+'</div>'
+ }else root.innerHTML+='<div class="panel pad">'+(tab===2?'<p>EDU-02 · 仅用于教学演示。规则比较两个人工方向标签，不判断症状的医学含义。教师复核不会自动改写规则。</p>'+rules.map(r=>`<div class="rule"><h2>${r[0]}　${r[1]}</h2><p>${r[2]}</p></div>`).join(''):historyRows(data.events))+'</div>'
 }
 function exportAll(){saveFile('明证-无图快照.json',JSON.stringify(data,null,2),'application/json')}
+
+function flags(d){
+ const fs=d.mentions.filter(m=>m.flags[0]!=='原文提及')
+ let hints=[]
+ if(fs.length)hints.push('有 '+fs.length+' 处语境需检查，点击问诊线索查看。')
+ if(d.vision?.models&&!d.vision_review)hints.push('图像输出尚未人工核对。')
+ if(d.vision_review?.choice==='有异议')hints.push('老师标记了图像分类分歧。')
+ if(d.review&&d.vision&&!d.vision_review)hints.push('既往复核未确认此次图像分析。')
+ return hints.length?'<div class="box log">'+hints.join('\n')+'</div>':''
+}
+function mentionLines(ms,selectable){
+ return ms.map((m,i)=>`<button type="button" class="mention" onclick="${selectable?'useLine':'seeLine'}(${i})">
+ <div class="between"><b>${m.category}　${esc(m.hit)}</b><small>#${m.start}–${m.end}</small></div>
+ <div class="mut">${esc(m.clause)}</div><span class="pill ${m.flags[0]==='原文提及'?'':'amber'}">${m.flags.join(' · ')}</span>　${selectable?'引用本句':'回到原文'} ↗</button>`).join('')||'<p>词表未命中，可手动选取引文。</p>'
+}
+let suggestions=[],sourceText=''
+async function extractAll(){
+ const input=$('raw'),text=input.value,f=new FormData();f.set('text',text)
+ try{
+ const r=await post('/api/extract',f)
+ if($('raw')!==input||input.value!==text)return
+ suggestions=r.mentions;sourceText=text
+ $('spanList').innerHTML=mentionLines(suggestions,true)
+ $('tip').textContent='识别到 '+suggestions.length+' 处线索 · 点击卡片选取原句，需自行确认方向。'
+ }catch(e){$('error').textContent=e.message}
+}
+function useLine(i){
+ if(sourceText!==$('raw').value)return
+ const m=suggestions[i];$('excerpt').value=m.clause;$('offset').value=m.offset;$('context').checked=false
+ $('tip').textContent='已引用第 '+(i+1)+' 条所在句。请核对语境。'
+}
+function seeLine(i){
+ const d=current(),m=d.mentions[i],s=[...d.text]
+ pop('Q01 · 第 '+(m.start+1)+' 至 '+m.end+' 字',`<blockquote class="log">${esc(s.slice(0,m.start).join(''))}<mark>${esc(m.hit)}</mark>${esc(s.slice(m.end).join(''))}</blockquote><div class="box">${m.category} · ${m.flags.join(' / ')}</div>${btn('返回线索','allLines()')}`)
+}
+function allLines(){
+ const d=current()
+ pop('问诊线索 · '+d.extractor,'<p>本地词表与分句规则，只提示文字线索。否定范围、家属描述和时间均需人工核对。</p>'+mentionLines(d.mentions,false))
+}
+function mentionEntry(d){
+ return btn('问诊线索　'+d.mentions.length+' 项 ↗','allLines()','wide')
+}
+async function sandbox(){
+ const found=data.cases.find(c=>c.demo&&c.photo)
+ if(found){choose(found.id);modelView();return}
+ try{const r=await post('/api/sandbox',new FormData());await load(r.id);modelView()}catch(e){alert(e.message)}
+}
+function modelEntry(d){
+ if(!d.photo)return '<span class="mut">上传并框选教学图后可分析颜色</span>'
+ return btn(d.vision?'查看图像分析 ↗':'分析舌色与苔色 →','modelView()','wide action')
+}
+function outputs(v){
+ if(!v)return ''
+ if(v.warning)return '<div class="box warning">'+esc(v.warning)+'</div>'
+ return Object.entries(v.models).map(([k,rows])=>`<div class="models"><b>${k==='tongue_color'?'舌色':'苔色'} · ${rows[0].label}</b>${rows.map(r=>`<div class="dist"><span>${r.label}</span><div><i style="width:${r.score*100}%"></i></div><small>${(100*r.score).toFixed(1)}%</small></div>`).join('')}</div>`).join('')
+}
+function modelView(){
+ const d=current(),v=d.vision,r=d.vision_review
+ pop('图像证据 · '+(v?.models?'分类结果':'本机推理'),`<div class="box">人工框选 · 未自动分割 · 仅供教学<br>分数是模型在各颜色类别上的相对输出，不表示医学准确率。非舌图也可能得到高分。</div>
+ <div class="wrap"><div>${picture(d)}</div><div><small>观察项 T01</small><p class="log">${esc(d.obs||'未标注')}</p><p>千分坐标　${d.roi.join(' · ')}</p><small>${v?'本次模型 '+v.version:data.vision?'已检测到权重文件':'本机未安装模型或权重'}</small></div></div>
+ ${outputs(v)}
+ ${r?'<div class="box log">'+esc(r.who)+' · '+esc(r.choice)+'<br>'+esc(r.reason)+'</div>':''}
+ ${v?.models&&!running?btn('记录人工核对','checkColor()','wide primary'):''}
+ ${!running&&(!v||v.warning)?`<form><input name="rev" type="hidden" value="${d.rev}"><label class="ack"><input required name="confirmed" type="checkbox" value="yes">已核对框选区域，仅使用虚构教学素材</label><button type="submit" class="primary wide">运行本地模型</button><p class="mut">首次加载可能需要数秒。图片不会上传到第三方。</p></form>`:''}`)
+ if(!running&&(!v||v.warning)){
+ bind('/api/vision/'+id,async r=>{await load(r.id);modelView()})
+ modal.querySelector('form').addEventListener('submit',e=>e.target.querySelector('[type=submit]').textContent='正在运行…')
+ }
+}
+function checkColor(){
+ pop('核对图像分类',`${outputs(current().vision)}<form><input name="rev" type="hidden" value="${current().rev}"><label>教师代号<input name="who" maxlength="24" required></label><label>与图像观察是否一致<select name="choice" required><option value="">请选取</option><option>一致</option><option>有异议</option><option>无法判断</option></select></label><label>核对说明<textarea required maxlength="500" name="reason"></textarea></label><button type="submit" class="primary wide">保存核对意见</button></form>`)
+ bind('/api/case/'+id+'/check',r=>load(r.id))
+}
 load().catch(e=>root.textContent='无法连接本地服务，请从启动器打开。')
