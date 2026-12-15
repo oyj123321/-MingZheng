@@ -1,0 +1,182 @@
+import io, os, json, sqlite3, time
+from pathlib import Path
+from flask import Flask, request, abort, jsonify, render_template, send_file, g
+from PIL import Image, ImageOps
+
+app = Flask(__name__)
+app.config.update(MAX_CONTENT_LENGTH=9*1024*1024,
+                  DB=os.environ.get('MZ_DB', str(Path(app.instance_path)/'records.sqlite')))
+VERSION='EDU-01'
+
+def db():
+    if 'db' not in g:
+        path=Path(app.config['DB'])
+        path.parent.mkdir(exist_ok=True,parents=True)
+        g.db=sqlite3.connect(path,timeout=10)
+        g.db.row_factory=sqlite3.Row
+    return g.db
+
+@app.teardown_appcontext
+def close(err):
+    if 'db' in g: g.db.close()
+
+def init():
+    with app.app_context(), db() as con:
+        con.executescript("""
+        CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, data TEXT NOT NULL, photo BLOB, rev INTEGER DEFAULT 1);
+        CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, cid INTEGER, stamp INTEGER, action TEXT, snapshot TEXT);
+        CREATE TABLE IF NOT EXISTS trials(id INTEGER PRIMARY KEY, cid INTEGER, teacher TEXT, mode TEXT, started REAL, ended REAL, stopped REAL, score INTEGER, missed INTEGER, checked INTEGER, rev INTEGER);
+        """)
+        if 'stopped' not in {r['name'] for r in con.execute('PRAGMA table_info(trials)')}:
+            con.execute('ALTER TABLE trials ADD COLUMN stopped REAL')
+        if not con.execute('SELECT 1 FROM cases').fetchone():
+            for n,t,q,quote,label in [('一致示例','热','午后口渴，偏爱凉饮。','偏爱凉饮','热'),('缺项示例','寒','近日胃口一般。','',''),('冲突示例','热','近来怕冷，喜欢喝热水。','喜欢喝热水','寒')]:
+                create(dict(name=n,obs='淡白示意' if t=='寒' else '红黄示意',t=t,q=label,text=q,quote=quote,student='请对照两路记录，核查方向是否一致。',demo=True,roi=None),None)
+
+def compute(d):
+    a,b=d['t'],d['q']
+    if not a or not b:return 'R01','待补核',['寒向','热向']
+    if a==b:return 'R02','同向',[a+'向']
+    return 'R03','有分歧',['寒向','热向']
+
+def event(cid,action,d,rev):
+    snap=dict(data=d,rev=rev,result=compute(d),version=VERSION)
+    db().execute('INSERT INTO events(cid,stamp,action,snapshot) VALUES(?,?,?,?)',
+                 (cid,int(time.time()),action,json.dumps(snap,ensure_ascii=False)))
+
+def create(d,img):
+    d.update(review=None,photo=img is not None)
+    cid=db().execute('INSERT INTO cases(data,photo) VALUES(?,?)',(json.dumps(d),img)).lastrowid
+    event(cid,'建立病例',d,1)
+    return cid
+
+def getcase(cid):
+    row=db().execute('SELECT data,rev FROM cases WHERE id=?',(cid,)).fetchone()
+    if not row:abort(404)
+    return json.loads(row['data']),row['rev']
+
+def field(form,k,n=80,required=True):
+    s=form.get(k,'').strip()
+    if len(s)>n or (required and not s):abort(400,description='请检查字段 '+k)
+    return s
+
+def labels(f,d):
+    d.update(q=field(f,'q',3,False),quote=field(f,'quote',500,False),text=field(f,'text',4000))
+    if d['q'] not in ('','寒','热') or d['t'] not in ('','寒','热'):abort(400)
+    if d['quote'] not in d['text'] or (d['q'] and not d['quote']):abort(400,description='请从问诊原文中选择对应引文')
+    d['offset']=d['text'].find(d['quote']) if d['quote'] else None
+
+def image_bytes(file):
+    if not file:return None
+    try:
+        with Image.open(file.stream,formats=['JPEG','PNG','WEBP']) as im:
+            if im.width*im.height>16000000:abort(400,description='图片超过 1600 万像素')
+            im=ImageOps.exif_transpose(im).convert('RGB')
+            im.thumbnail((1800,1800))
+            buf=io.BytesIO()
+            im.save(buf,format='JPEG',quality=92)
+            return buf.getvalue()
+    except (OSError,ValueError,Image.DecompressionBombError):
+        abort(400,description='请上传可读取的 JPG、PNG 或 WebP 图片')
+
+@app.before_request
+def local():
+    if request.host.split(':')[0] not in ('127.0.0.1','localhost'):abort(403)
+    if request.headers.get('Sec-Fetch-Site') == 'cross-site':abort(403)
+    if request.method=='POST' and request.headers.get('X-MZ')!='local':abort(403)
+
+@app.after_request
+def headers(r):
+    r.headers['Cache-Control']='no-store'
+    r.headers['X-Frame-Options']='DENY'
+    return r
+
+@app.errorhandler(400)
+@app.errorhandler(409)
+@app.errorhandler(413)
+def fail(e):return jsonify(error='上传内容超过 9 MB' if e.code==413 else e.description),e.code
+
+@app.get('/')
+def home():return render_template('index.html')
+
+@app.get('/api/data')
+def data():
+    rows=[]
+    for r in db().execute('SELECT id,data,rev FROM cases ORDER BY id DESC'):
+        d=json.loads(r['data'])
+        rows.append(dict(d,id=r['id'],rev=r['rev'],result=compute(d)))
+    events=[dict(r,snapshot=json.loads(r['snapshot'])) for r in db().execute('SELECT * FROM events ORDER BY id DESC')]
+    trials=[dict(r) for r in db().execute('SELECT * FROM trials ORDER BY id DESC')]
+    return jsonify(cases=rows,events=events,trials=trials,version=VERSION)
+
+@app.get('/api/photo/<int:cid>')
+def photo(cid):
+    r=db().execute('SELECT photo FROM cases WHERE id=?',(cid,)).fetchone()
+    if not r or not r[0]:abort(404)
+    return send_file(io.BytesIO(r[0]),mimetype='image/jpeg')
+
+@app.post('/api/case')
+def add():
+    f=request.form
+    d=dict(name=field(f,'name',48),student=field(f,'student',1500),t=field(f,'t',3,False),
+           obs=field(f,'obs',300,False),demo=False,roi=None)
+    labels(f,d)
+    img=image_bytes(request.files.get('photo'))
+    if d['t'] and not d['obs']:abort(400,description='请填写舌象标注依据')
+    if img:
+        try:roi=list(map(int,f.get('roi','').split(',')))
+        except ValueError:roi=[]
+        if len(roi)!=4 or min(roi)<0 or max(roi)>1000 or roi[0]>=roi[2] or roi[1]>=roi[3]:
+            abort(400,description='请在图片上框选证据区域')
+        d['roi']=roi
+    with db():cid=create(d,img)
+    return jsonify(id=cid)
+
+@app.post('/api/case/<int:cid>/<action>')
+def update(cid,action):
+    f=request.form
+    with db() as con:
+        con.execute('BEGIN IMMEDIATE')
+        d,rev=getcase(cid)
+        if str(rev)!=f.get('rev'):abort(409,description='病例已更新，请刷新后再操作')
+        if action=='review':
+            if compute(d)[0]=='R01':abort(400,description='先补全证据')
+            d['review']=dict(who=field(f,'who',24),decision=field(f,'decision'),reason=field(f,'reason',1200))
+            title='教师复核'
+        elif action=='edit':
+            d.update(t=field(f,'t',3,False),obs=field(f,'obs',300,False),review=None)
+            if d['t'] and not d['obs']:abort(400,description='请填写舌象标注依据')
+            labels(f,d)
+            title='补核重算'
+        else:abort(404)
+        con.execute('UPDATE cases SET data=?,rev=rev+1 WHERE id=?',(json.dumps(d),cid))
+        event(cid,title,d,rev+1)
+    return jsonify(id=cid)
+
+@app.post('/api/trial/<int:cid>')
+def trial(cid):
+    f=request.form
+    with db() as con:
+        con.execute('BEGIN IMMEDIATE')
+        d,rev=getcase(cid)
+        if f.get('mode') in ('人工','辅助'):
+            tid=con.execute('INSERT INTO trials(cid,teacher,mode,started,rev) VALUES(?,?,?,?,?)',
+                (cid,field(f,'teacher',24),f['mode'],time.time(),rev)).lastrowid
+        else:
+            tid=f.get('tid',type=int)
+            vals=[f.get(k,type=int) for k in ['score','missed','checked']]
+            if any(v is None for v in vals) or not(1<=vals[0]<=5 and 0<=vals[1]<=999 and 0<=vals[2]<=100):abort(400)
+            if not con.execute('UPDATE trials SET ended=stopped,score=?,missed=?,checked=? WHERE id=? AND cid=? AND ended IS NULL AND stopped IS NOT NULL AND rev=?',
+                    (*vals,tid,cid,rev)).rowcount:abort(409,description='记录已结束或病例版本已改变，请重新开始')
+    return jsonify(tid=tid)
+
+@app.post('/api/stop/<int:cid>')
+def stop(cid):
+    with db() as con:
+        if not con.execute('UPDATE trials SET stopped=COALESCE(stopped,?) WHERE id=? AND cid=? AND ended IS NULL',
+                           (time.time(),request.form.get('tid',type=int),cid)).rowcount:abort(409)
+    return jsonify(ok=True)
+
+if __name__=='__main__':
+    init()
+    app.run(host='127.0.0.1',port=5179,debug=False)
