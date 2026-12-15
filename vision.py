@@ -71,20 +71,23 @@ def classify(crop):
     with torch.inference_mode():
         return {k:predict(k) for k in TASKS}
 
-def analyze(blob,roi):
+def analyze(blob,roi,mask=None):
     im=Image.open(io.BytesIO(blob)).convert('RGB')
     box=[round(n*im.size[i%2]/1000) for i,n in enumerate(roi)]
     result=dict(version=RELEASE,roi=roi,box=box,source=hashlib.sha256(blob).hexdigest())
     if min(box[2]-box[0],box[3]-box[1])<64:
         return dict(result,warning='框选区短边不足 64 像素，请换用更清晰的教学图。')
     crop=im.crop(box)
-    crop.thumbnail((448,448))
-    stat=ImageStat.Stat(crop.convert('L'))
+    region=mask.crop(box) if mask is not None else None
+    stat=ImageStat.Stat(crop.convert('L'),region)
     result.update(brightness=round(stat.mean[0]),contrast=round(stat.stddev[0],1))
     if not 28<=stat.mean[0]<=236 or stat.stddev[0]<6:
         return dict(result,warning='区域过暗、过亮或对比度过低，暂停分类。')
-    if ImageStat.Stat(crop.convert('HSV')).mean[1]<12:
+    if ImageStat.Stat(crop.convert('HSV'),region).mean[1]<12:
         return dict(result,warning='缺少足够的颜色信息，无法比较颜色。')
+    if region is not None:
+        crop=Image.composite(crop,Image.new('RGB',crop.size),region)
+    crop.thumbnail((448,448))
     if not ready():
         return dict(result,warning='未配置本地 PyTorch 或权重，请参考 MODEL.md。')
     with lock:

@@ -2,7 +2,7 @@ import io, os, json, sqlite3, time
 from pathlib import Path
 from flask import Flask, request, abort, jsonify, render_template, send_file, g
 from PIL import Image, ImageOps, ImageDraw
-import vision, spans
+import vision, spans, interview, segment, blind
 
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=9*1024*1024,
@@ -23,6 +23,7 @@ def close(err):
 
 def init():
     with app.app_context(), db() as con:
+        con.executescript(blind.SCHEMA)
         con.executescript("""
         CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, data TEXT NOT NULL, photo BLOB, rev INTEGER DEFAULT 1);
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, cid INTEGER, stamp INTEGER, action TEXT, snapshot TEXT);
@@ -62,7 +63,10 @@ def field(form,k,n=80,required=True):
     return s
 
 def labels(f,d):
-    d.update(q=field(f,'q',3,False),quote=field(f,'quote',500,False),text=field(f,'text',4000))
+    text=f.get('text','').replace('\r\n','\n')
+    if not text.strip() or len(text)>4000:abort(400,description='请检查问诊内容')
+    d.update(q=field(f,'q',3,False),quote=f.get('quote','').replace('\r\n','\n'),text=text)
+    if len(d['quote'])>500 or (d['q'] and not d['quote'].strip()):abort(400,description='请检查引文')
     if d['q'] not in ('','寒','热') or d['t'] not in ('','寒','热'):abort(400)
     if d['quote'] not in d['text'] or (d['q'] and not d['quote']):abort(400,description='请从问诊原文中选择对应引文')
     i=f.get('offset',type=int)
@@ -77,6 +81,13 @@ def labels(f,d):
             abort(400,description='引文含否定、既往或不确定线索，核对后请勾选语境确认。')
     d['context_checked']=f.get('context')=='checked'
 
+def parse_roi(f):
+    try:roi=list(map(int,f.get('roi','').split(',')))
+    except ValueError:roi=[]
+    if len(roi)!=4 or min(roi)<0 or max(roi)>1000 or roi[0]>=roi[2] or roi[1]>=roi[3]:
+        abort(400,description='请在图片上框选证据区域')
+    return roi
+
 def image_bytes(file):
     if not file:return None
     try:
@@ -86,6 +97,7 @@ def image_bytes(file):
             im.thumbnail((1800,1800))
             buf=io.BytesIO()
             im.save(buf,format='JPEG',quality=92)
+            file.stream.seek(0)
             return buf.getvalue()
     except (OSError,ValueError,Image.DecompressionBombError):
         abort(400,description='请上传可读取的 JPG、PNG 或 WebP 图片')
@@ -131,7 +143,34 @@ def photo(cid):
 
 @app.post('/api/extract')
 def extract():
-    return jsonify(mentions=spans.extract(field(request.form,'text',4000)),version=spans.VERSION)
+    text=request.form.get('text','').replace('\r\n','\n')
+    if not text.strip() or len(text)>4000:abort(400,description='请先输入问诊原文')
+    if request.form.get('mode')=='llm':
+        try:
+            return jsonify(mentions=interview.extract(text),version=interview.VERSION)
+        except ValueError as err:
+            abort(400,description=str(err) if str(err).startswith(('请分段','缺少本机')) else '模型配置或输出异常，请使用词表。')
+        except (OSError,ImportError,RuntimeError,KeyError,MemoryError):
+            abort(400,description='本机语言模型不可用，请检查配置或使用词表。')
+    return jsonify(mentions=spans.extract(text),version=spans.VERSION)
+
+def proposal(blob):
+    try:
+        return segment.propose(blob)
+    except ValueError as err:
+        abort(400,description=str(err) if str(err).startswith(('图像','没有','前景')) else '分割配置异常，请使用手动框选。')
+    except (OSError,ImportError,RuntimeError,KeyError):
+        abort(400,description='未能加载分割模型，请检查 MODEL.md 或使用手动框选。')
+
+@app.post('/api/segment/<int:cid>')
+def preview(cid):
+    d,rev=getcase(cid)
+    if not d['photo'] or request.form.get('rev',type=int)!=rev:
+        abort(409,description='请刷新病例')
+    blob=db().execute('SELECT photo FROM cases WHERE id=?',(cid,)).fetchone()[0]
+    mask,info=proposal(blob)
+    return jsonify(**info,preview=segment.preview(blob,mask))
+
 
 @app.post('/api/vision/<int:cid>')
 def infer(cid):
@@ -141,7 +180,16 @@ def infer(cid):
     if request.form.get('rev',type=int)!=rev:
         abort(409,description='请刷新病例')
     blob=db().execute('SELECT photo FROM cases WHERE id=?',(cid,)).fetchone()[0]
-    output=vision.analyze(blob,d['roi'])
+    if 'digest' in request.form:
+        mask,info=proposal(blob)
+        if info['digest']!=request.form['digest']:
+            abort(409,description='分割区域已变化，请重新预览。')
+        output=vision.analyze(blob,info['roi'],mask)
+        output['segment']=info
+    else:
+        if 'roi' in request.form:
+            d.update(roi=parse_roi(request.form),review=None)
+        output=vision.analyze(blob,d['roi'])
     d.update(vision=output,vision_review=None)
     with db() as con:
         if not con.execute('UPDATE cases SET data=?,rev=rev+1 WHERE id=? AND rev=?',
@@ -150,8 +198,7 @@ def infer(cid):
         event(cid,'图像分析 · '+('暂停' if 'warning' in output else '待核对'),d,rev+1)
     return jsonify(id=cid)
 
-@app.post('/api/sandbox')
-def sandbox():
+def demo_image():
     # A geometry fixture, not an image of a person or an accuracy test.
     im=Image.new('RGB',(400,280),'#492d2a')
     pen=ImageDraw.Draw(im)
@@ -160,11 +207,17 @@ def sandbox():
     pen.line((200,80,200,226),fill='#b06560',width=4)
     buf=io.BytesIO()
     im.save(buf,format='JPEG',quality=92)
+    return buf.getvalue()
+
+blind.install(app,db,image_bytes,demo_image)
+
+@app.post('/api/sandbox')
+def sandbox():
     d=dict(name='双路试跑 · 合成示意',obs='几何色块，非真实舌图',t='',q='',
            text='以前偶有失眠。今天否认口渴，怕冷，喜欢喝热水。',
            quote='',student='请核对否定词和既往描述，比较原始材料与提取结果。',
            demo=True,roi=[120,30,880,975])
-    with db():cid=create(d,buf.getvalue())
+    with db():cid=create(d,demo_image())
     return jsonify(id=cid)
 
 @app.post('/api/case')
@@ -176,11 +229,9 @@ def add():
     img=image_bytes(request.files.get('photo'))
     if d['t'] and not d['obs']:abort(400,description='请填写舌象标注依据')
     if img:
-        try:roi=list(map(int,f.get('roi','').split(',')))
-        except ValueError:roi=[]
-        if len(roi)!=4 or min(roi)<0 or max(roi)>1000 or roi[0]>=roi[2] or roi[1]>=roi[3]:
-            abort(400,description='请在图片上框选证据区域')
-        d['roi']=roi
+        if db().execute('SELECT 1 FROM samples WHERE photo IN (?,?)',(img,request.files['photo'].stream.read())).fetchone():
+            abort(409,description='请勿使用盲评库图片。')
+        d['roi']=parse_roi(f)
     with db():cid=create(d,img)
     return jsonify(id=cid)
 
@@ -239,4 +290,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5180,debug=False)
+    app.run(host='127.0.0.1',port=5181,debug=False)

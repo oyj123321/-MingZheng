@@ -49,7 +49,7 @@ function picture(d){
 function quote(d){
  if(!d.quote)return esc(d.text)
  const i=d.offset??d.text.indexOf(d.quote)
- return esc(d.text.slice(0,i))+'<mark>'+esc(d.quote)+'</mark>'+esc(d.text.slice(i+d.quote.length))
+ const chars=[...d.text];return esc(chars.slice(0,i).join(''))+'<mark>'+esc(d.quote)+'</mark>'+esc(chars.slice(i+[...d.quote].length).join(''))
 }
 function pick(k){
  step=k;render();let d=current()
@@ -65,11 +65,11 @@ function caseForm(edit=false){
  const d=edit?current():{}
  const opt=k=>`<select name="${k}"><option value="">暂不标注</option>${['寒','热'].map(v=>`<option value="${v}" ${d[k]===v?'selected':''}>${v}向</option>`).join('')}</select>`
  pop(edit?'补核证据':'新建教学病例',`<form><p class="box">${edit?'重新提交将保留历史版本，并清空本版教师意见。':'仅限虚构材料，不要上传真实患者图片或病历。'}</p>
- ${edit?'<input type="hidden" name="rev" value="'+d.rev+'">':`<label>病例代号<input name="name" required maxlength="48" placeholder="如 教学练习 04"></label><label>教学舌图（可选，上传后拖动框选）<input type="file" name="photo" id="file" accept="image/png,image/jpeg,image/webp"></label><canvas hidden id="draw"></canvas><input type="hidden" name="roi" id="roi">`}
+ ${edit?'<input type="hidden" name="rev" value="'+d.rev+'">':`<label>病例代号<input name="name" required maxlength="48" placeholder="如 教学练习 04"></label><label>教学舌图（可选，拖动框选，或保留全图后自动定位）<input type="file" name="photo" id="file" accept="image/png,image/jpeg,image/webp"></label><canvas hidden id="draw"></canvas><input type="hidden" name="roi" id="roi">`}
  ${edit&&d.vision?.models?'<div class="box">模型颜色建议（请独立核对） · '+d.vision.models.tongue_color[0].label+' / '+d.vision.models.tongue_coat_color[0].label+'。不自动设定方向。</div>':''}
  <div class="wrap"><label style="flex:2">舌象观察项<input name="obs" maxlength="300" value="${esc(d.obs||'')}"></label><label>舌象方向${opt('t')}</label></div>
  <label>问诊原文<textarea id="raw" name="text" required rows="3" maxlength="4000">${esc(d.text||'')}</textarea></label>
- <div class="between">${btn('提取全部线索','extractAll()','action')}${btn('引用选中文字','cite()','link')}${btn('查找饮水关键词','hint()','link')}</div><p id="tip" class="mut">关键词只定位原文，方向由老师标注。</p>
+ <div class="between">${btn('提取全部线索','extractAll()','action')}${btn('模型分句','extractAll(true)','action')}${btn('引用选中文字','cite()','link')}${btn('查找饮水关键词','hint()','link')}</div><p id="tip" class="mut">关键词只定位原文，方向由老师标注。</p>
  <div id="spanList"></div><input name="offset" id="offset" type="hidden" value="${d.offset??''}">
  <div class="wrap"><label style="flex:2">证据引文<input id="excerpt" name="quote" maxlength="500" value="${esc(d.quote||'')}"></label><label>问诊方向${opt('q')}</label></div>
  <label class="ack"><input type="checkbox" id="context" name="context" value="checked">已核对引文中的否定、时间与主体</label>
@@ -87,12 +87,16 @@ function hint(){
  if(!m){$('tip').textContent='未找到关键词，请手动选择。';return}
  t.focus();t.setSelectionRange(m.index,m.index+m[0].length);cite();$('tip').textContent='已提取首个相关短句，请检查上下文及否定词。'
 }
-function setupCanvas(){
+function setupCanvas(src){
  let c=$('draw'),ctx=c.getContext('2d'),pic,start
  const xy=e=>{let r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(n=>Math.max(0,Math.min(1,n)))}
- $('file').onchange=async e=>{
+ if(src){
+  pic=new Image()
+  pic.onload=()=>{c.width=pic.width;c.height=pic.height;c.hidden=false;ctx.drawImage(pic,0,0)}
+  pic.src=src
+ }else $('file').onchange=async e=>{
   c.hidden=true;$('roi').value='';let f=e.target.files[0];if(!f)return
-  try{pic=await createImageBitmap(f);c.width=pic.width;c.height=pic.height;c.hidden=false;ctx.drawImage(pic,0,0)}catch{$('error').textContent='无法预览图片'}
+  try{pic=await createImageBitmap(f);c.width=pic.width;c.height=pic.height;c.hidden=false;$('roi').value='0,0,1000,1000';ctx.drawImage(pic,0,0)}catch{$('error').textContent='无法预览图片'}
  }
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=xy(e)}
  c.onpointermove=e=>{if(!start)return;const [x,y]=xy(e),[a,b]=start
@@ -107,7 +111,7 @@ function review(){
 function workspace(){
  const d=current(),[code,status,labels]=d.result,rule=rules[Number(code.slice(1))-1],a={t:d.t,q:d.q,missing:code==='R01',conflict:code==='R03',labels,code:rules.indexOf(rule)}
  return `<div class="between bar"><div><div class="activecase">病例档案　/　${d.demo?'模拟示例':'教学录入'}　·　版本 ${d.rev}</div><h1>${esc(d.name)}</h1></div><div class="row"><select id="pick" aria-label="切换病例" onchange="choose(this.value)">${data.cases.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>#${c.id}　${esc(c.name)} · ${c.review?'已复核':c.result[1]}</option>`).join('')}</select>${btn('＋ 新建病例','caseForm()','primary')}</div></div>
- ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?'已检测到颜色模型文件':'图像模型未配置'}　·　问诊词表 SPAN-01</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
+ ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?'已检测到颜色模型文件':'图像模型未配置'}　·　分割预览 / 中文分句</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
  <div class="grid"><section class="panel"><div class="head between"><h2>原始资料</h2>${btn('补核记录','caseForm(true)','link')}</div>
  <div class="source"><div class="between"><b>望　舌象</b>${btn('T01 ↗',"pick('t')",'link')}</div>${picture(d)}<p>${esc(d.obs||'无标注')}</p>${modelEntry(d)}</div>
  <div class="source"><div class="between"><b>问　问诊</b>${btn('Q01 ↗',"pick('q')",'link')}</div><p>${quote(d)}</p>${mentionEntry(d)}</div>
@@ -165,7 +169,8 @@ async function finish(){
 function render(){
  if(running){clearInterval(interval);sessionScreen();return}
  $('nav').hidden=false;$('nav').style.display=''
- $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')
+ $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')
+ if(tab===4){blindPage();return}
  if(!tab){root.innerHTML=workspace();return}
  root.innerHTML=`<div class="between bar"><h1>${['','评测中心','教学规则库','审计记录'][tab]}</h1>${btn('导出无图快照','exportAll()')}</div>`
  if(tab===1){
@@ -188,18 +193,20 @@ function flags(d){
 function mentionLines(ms,selectable){
  return ms.map((m,i)=>`<button type="button" class="mention" onclick="${selectable?'useLine':'seeLine'}(${i})">
  <div class="between"><b>${m.category}　${esc(m.hit)}</b><small>#${m.start}–${m.end}</small></div>
- <div class="mut">${esc(m.clause)}</div><span class="pill ${m.flags[0]==='原文提及'?'':'amber'}">${m.flags.join(' · ')}</span>　${selectable?'引用本句':'回到原文'} ↗</button>`).join('')||'<p>词表未命中，可手动选取引文。</p>'
+ <div class="mut">${m.lexicon?'词表 · '+esc(m.lexicon.join(' / ')||'未命中'):esc(m.clause)}</div><span class="pill ${m.flags[0]==='原文提及'?'':'amber'}">${m.flags.join(' · ')}</span>　${selectable?'引用本句':'回到原文'} ↗</button>`).join('')||'<p>词表未命中，可手动选取引文。</p>'
 }
 let suggestions=[],sourceText=''
-async function extractAll(){
+async function extractAll(llm=false){
  const input=$('raw'),text=input.value,f=new FormData();f.set('text',text)
  try{
+ if(llm){f.set('mode','llm');$('tip').textContent='正在本机分析，首次载入约需半分钟…'}
+ $('error').textContent=''
  const r=await post('/api/extract',f)
  if($('raw')!==input||input.value!==text)return
  suggestions=r.mentions;sourceText=text
  $('spanList').innerHTML=mentionLines(suggestions,true)
- $('tip').textContent='识别到 '+suggestions.length+' 处线索 · 点击卡片选取原句，需自行确认方向。'
- }catch(e){$('error').textContent=e.message}
+ $('tip').textContent=r.version+' · '+suggestions.length+' 处线索 · 点击卡片选取原句，需自行确认方向。'
+ }catch(e){if($('raw')===input)$('tip').textContent=e.message}
 }
 function useLine(i){
  if(sourceText!==$('raw').value)return
@@ -215,7 +222,7 @@ function allLines(){
  pop('问诊线索 · '+d.extractor,'<p>本地词表与分句规则，只提示文字线索。否定范围、家属描述和时间均需人工核对。</p>'+mentionLines(d.mentions,false))
 }
 function mentionEntry(d){
- return btn('问诊线索　'+d.mentions.length+' 项 ↗','allLines()','wide')
+ return (running?'':btn('本机模型分句 ↗','topicView()','wide action'))+btn('问诊线索　'+d.mentions.length+' 项 ↗','allLines()','wide')
 }
 async function sandbox(){
  const found=data.cases.find(c=>c.demo&&c.photo)
@@ -233,16 +240,28 @@ function outputs(v){
 }
 function modelView(){
  const d=current(),v=d.vision,r=d.vision_review
- pop('图像证据 · '+(v?.models?'分类结果':'本机推理'),`<div class="box">人工框选 · 未自动分割 · 仅供教学<br>分数是模型在各颜色类别上的相对输出，不表示医学准确率。非舌图也可能得到高分。</div>
- <div class="wrap"><div>${picture(d)}</div><div><small>观察项 T01</small><p class="log">${esc(d.obs||'未标注')}</p><p>千分坐标　${d.roi.join(' · ')}</p><small>${v?'本次模型 '+v.version:data.vision?'已检测到权重文件':'本机未安装模型或权重'}</small></div></div>
+ pop('图像证据 · '+(v?.models?'分类结果':'本机推理'),`<div class="box">${v?.segment?esc(v.segment.method)+" · 已按分割区域分析":"原始选区 · 可预览自动分割"} · 仅供教学<br>分数是模型在各颜色类别上的相对输出，不表示医学准确率。非舌图也可能得到高分。</div>
+ <div class="wrap"><div>${picture(d)}</div><div><small>观察项 T01</small><p class="log">${esc(d.obs||'未标注')}</p><p>原始选区　${d.roi.join(' · ')}</p><small>${v?'本次模型 '+v.version:data.vision?'已检测到权重文件':'本机未安装模型或权重'}</small></div></div>
+ ${v?.segment?`<div class="box">本次分割框　${v.roi.join(' · ')}　/　保留 ${(v.segment.fraction*100).toFixed(1)}%</div>`:''}
+ ${running?'':btn('预览自动分割','tryMask(this)','wide action')+btn('重新画框','redraw()','wide')}
+ <div id="maskSlot"></div><div id="manualArea">
  ${outputs(v)}
  ${r?'<div class="box log">'+esc(r.who)+' · '+esc(r.choice)+'<br>'+esc(r.reason)+'</div>':''}
  ${v?.models&&!running?btn('记录人工核对','checkColor()','wide primary'):''}
- ${!running&&(!v||v.warning)?`<form><input name="rev" type="hidden" value="${d.rev}"><label class="ack"><input required name="confirmed" type="checkbox" value="yes">已核对框选区域，仅使用虚构教学素材</label><button type="submit" class="primary wide">运行本地模型</button><p class="mut">首次加载可能需要数秒。图片不会上传到第三方。</p></form>`:''}`)
- if(!running&&(!v||v.warning)){
+ ${!running&&(!v||v.warning||v.segment)?`<form><input name="rev" type="hidden" value="${d.rev}"><label class="ack"><input required name="confirmed" type="checkbox" value="yes">已核对原始选区，仅使用虚构教学素材</label><button type="submit" class="primary wide">${v?.segment?"改用原始选区分析":"运行本地模型"}</button><p class="mut">首次加载可能需要数秒。图片不会上传到第三方。</p></form>`:''}</div>`)
+ if(!running&&(!v||v.warning||v.segment)){
  bind('/api/vision/'+id,async r=>{await load(r.id);modelView()})
  modal.querySelector('form').addEventListener('submit',e=>e.target.querySelector('[type=submit]').textContent='正在运行…')
  }
+}
+function redraw(){
+ const d=current()
+ pop('重新画框',`<form><p>在图上拖动选择新的区域。提交后清空当前教师意见与图像核对，历史版本保留。</p>
+ <canvas id="draw" hidden></canvas><input type="hidden" id="roi" name="roi"><input name="rev" type="hidden" value="${d.rev}">
+ <label class="ack"><input required name="confirmed" type="checkbox" value="yes">已核对新选区，仅限虚构素材</label>
+ <button type="submit" class="wide primary">按新选区分析</button>${btn('取消','modelView()','wide')}</form>`)
+ setupCanvas('/api/photo/'+d.id)
+ bind('/api/vision/'+d.id,async r=>{await load(r.id);modelView()})
 }
 function checkColor(){
  pop('核对图像分类',`${outputs(current().vision)}<form><input name="rev" type="hidden" value="${current().rev}"><label>教师代号<input name="who" maxlength="24" required></label><label>与图像观察是否一致<select name="choice" required><option value="">请选取</option><option>一致</option><option>有异议</option><option>无法判断</option></select></label><label>核对说明<textarea required maxlength="500" name="reason"></textarea></label><button type="submit" class="primary wide">保存核对意见</button></form>`)

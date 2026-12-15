@@ -4,3 +4,12 @@ body{background:#f4f5ef}header>div,main{max-width:1680px;padding-inline:3.6%}mai
 @media(min-width:731px){#pick{width:285px}} .source .photo img{max-height:none;width:100%} .photo img{height:auto;max-height:none} .photo{max-width:100%} .photo .region{pointer-events:none}
 .mention{display:block;text-align:left;width:100%;margin:8px 0;overflow-wrap:anywhere;font-weight:400}.mention .mut{margin:5px 0}.ack{display:flex;gap:9px;align-items:center;margin:10px 0;font-weight:400}.ack input{width:auto;margin:0}.models{margin:13px 0;padding:12px 16px;background:#f3f6f2;border-radius:10px}.dist{display:grid;grid-template-columns:54px auto 60px;align-items:center;gap:10px;margin-top:5px;font-size:13px}.dist div{background:#dde4df;border-radius:6px;overflow:hidden}.dist i{display:block;height:7px;background:#27786e}.dist small{text-align:right}#spanList{max-height:210px;overflow:auto}dialog .photo img{max-height:240px;width:auto}.source .wide{padding:8px}dialog .photo{max-width:100%;width:fit-content}dialog .photo img{max-height:none;width:100%}
 .lab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#e2eee7;border:1px solid #ccdcd1;border-radius:12px;margin:0 0 16px}.lab button{background:#19665b;color:white}.lab small{font-family:inherit}.lab .mut{margin-top:3px}@media(max-width:730px){.lab{display:block}.lab button{margin-top:10px}}
+
+.blindGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.sample{display:block;max-height:40vh;max-width:100%;object-fit:contain;border-radius:12px;margin:12px auto}
+#maskSlot:not(:empty){margin-top:14px;color:var(--mut)}
+#modal .between{flex-wrap:wrap}
+#modal button:disabled{opacity:.55;cursor:progress}
+#topicContext{max-height:170px;overflow:auto}
+@media(max-width:1100px){header>div{gap:16px}header .badge{display:none}nav{overflow:auto;white-space:nowrap;max-width:100%}}
+@media(max-width:820px){.blindGrid{grid-template-columns:1fr}header>div{flex-wrap:wrap;height:auto;padding-top:10px;gap:4px}header button{height:48px;padding:6px}nav{gap:4px}}
