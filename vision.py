@@ -118,6 +118,16 @@ def analyze(blob,roi,mask=None,*,compare_coat=False,details=False):
             if details:
                 if has_coat():
                     result['priority_review']=result['models'][COAT][0]['score']<coat_features.REVIEW_THRESHOLD
+                if (DIR/'coat06.json').is_file():
+                    try:
+                        import coat_fusion
+                        params=coat_fusion.load(DIR/'coat06.json')
+                        rows=coat_fusion.predict(crop,params)
+                        gray=next(row['score'] for row in rows if row['label']=='灰黑')
+                        result['gray_review']=dict(version=coat_fusion.VERSION,digest=params[3],
+                            threshold=params[2],score=gray,flag=gray>=params[2])
+                    except (ValueError,OSError,ImportError,RuntimeError,KeyError,TypeError,IndexError):
+                        result['gray_error']='灰黑复核提示不可用，请检查可选权重。'
                 import morphology
                 try:
                     result['morphology']=morphology.measure(crop,region,DIR)

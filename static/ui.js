@@ -38,8 +38,8 @@ function bind(path,next){
  catch(err){if($('error'))$('error').textContent=err.message;else alert(err.message)}
  finally{b.disabled=false}}
 }
-async function load(n){const r=await fetch('/api/data');if(!r.ok)throw Error('加载失败');data=await r.json();id=n||id||data.cases[0].id;if(!n&&location.hash==='#research')tab=5;render()}
-function go(n){history.replaceState(null,'',n===5?'#research':location.pathname);tab=n;step='rule';render()}
+async function load(n){const r=await fetch('/api/data');if(!r.ok)throw Error('加载失败');data=await r.json();id=n||id||data.cases[0].id;if(!n&&location.hash==='#research')tab=5;if(!n&&location.hash==='#coat')tab=6;render()}
+function go(n){history.replaceState(null,'',n===5?'#research':n===6?'#coat':location.pathname);tab=n;step='rule';render()}
 function choose(n){id=Number(n);go(0)}
 function picture(d){
  if(!d.photo)return d.demo?'<div style="max-width:185px;margin:auto">'+drawTongue()+'</div><center class="mut">模拟舌图 · 非照片</center>':'<p>仅文字标注，未附图</p>'
@@ -169,7 +169,8 @@ async function finish(){
 function render(){
  if(running){clearInterval(interval);sessionScreen();return}
  $('nav').hidden=false;$('nav').style.display=''
- $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评','科研评测'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')
+ $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评','科研评测','苔色复核'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')
+ if(tab===6){coatPage();return}
  if(tab===5){researchPage();return}
  if(tab===4){blindPage();return}
  if(!tab){root.innerHTML=workspace();return}
@@ -248,6 +249,7 @@ function modelView(){
  <div id="maskSlot"></div><div id="manualArea">
  ${v?.models&&!running?btn(d.feature_review?'形态核对已记录 ↗':'舌形、齿痕、裂纹与苔厚薄 ↗','featureView()','wide primary'):''}
  ${outputs(v)}
+ ${v?.gray_review?`<div id="grayHint" class="box ${v.gray_review.flag?'warning':''}">${v.gray_review.flag?'请重点复核灰黑苔':'未触发灰黑复核提示，仍需核对'} · ${esc(v.gray_review.version)}<br>灰黑分数 ${v.gray_review.score.toFixed(3)}　提示阈值 ${v.gray_review.threshold.toFixed(2)}。仅作提醒，不改变上方分类。</div>`:esc(v?.gray_error||'')}
  ${v?.priority_review?'<div class="box warning">苔色优先复核 · 首选分数低于 0.80，请对照原图与选区。所有结果均需人工核对。</div>':''}
  ${r?'<div class="box log">'+esc(r.who)+' · '+esc(r.choice)+'<br>'+esc(r.reason)+'</div>':''}
  ${v?.models&&!running?btn('记录人工核对','checkColor()','wide primary'):''}

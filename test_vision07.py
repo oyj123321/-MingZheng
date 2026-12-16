@@ -83,7 +83,7 @@ class Features(unittest.TestCase):
         ImageDraw.Draw(im).rectangle((10,10,90,90),fill='pink')
         buf=io.BytesIO()
         im.save(buf,'PNG')
-        with patch('vision.has_coat',return_value=True),patch('vision.ready',return_value=True),patch('vision.digests',return_value={}),patch('morphology.measure',side_effect=ValueError):
+        with tempfile.TemporaryDirectory() as tmp,patch('vision.DIR',Path(tmp)),patch('vision.has_coat',return_value=True),patch('vision.ready',return_value=True),patch('vision.digests',return_value={}),patch('morphology.measure',side_effect=ValueError):
             for score,expected in [(.799,True),(.8,False)]:
                 with patch('vision.classify',return_value={vision.COAT:[dict(score=score)]}):
                     result=vision.analyze(buf.getvalue(),[0,0,1000,1000],details=True)

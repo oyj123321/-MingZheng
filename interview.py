@@ -16,6 +16,7 @@ def load():
     torch.set_num_threads(1)
     # Keep weight conversion synchronous on memory-constrained Windows hosts.
     os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD","1")
+    os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS","1")
     from transformers import AutoTokenizer, AutoModelForCausalLM
     for key in models.FILES:
         if key.startswith('qwen/'):
@@ -86,9 +87,12 @@ def classify(lines):
         import gc,segment
         vision.weights.cache_clear()
         segment.load.cache_clear()
+        if 'coat_transfer' in sys.modules:
+            sys.modules['coat_transfer'].backbone.cache_clear()
         gc.collect()
         _worker=subprocess.Popen([sys.executable,'-u',__file__],stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
+                stdout=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW,
+                env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'))
     try:
         _worker.stdin.write((json.dumps(lines)+'\n').encode('ascii'))
         _worker.stdin.flush()

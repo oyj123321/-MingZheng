@@ -38,6 +38,17 @@ function comparison(s,seg){
 }
 function drawRun(key,r,mode){
  const s=r.summary
+ if(key==='coating'&&s.gray_review){
+  const g=s.gray_review,m=s.metrics[2],fine=s.fine
+  const versions=[['默认 Coat-02',s.baseline],['候选 Coat-05',s.coat05],['辅助 Coat-06',s]]
+  return cards([['灰黑召回率',pct(m.recall),s.cells[2][2]+' / '+m.support+' · Coat-06'],['灰黑精确率',pct(m.precision),s.cells[2][2]+' / '+m.predicted+' · Coat-06'],['灰黑 F1',dec(m.f1),'精确率与召回率的调和平均'],['三类准确率',pct(s.accuracy),s.correct+' / '+s.n+' · Coat-06']])+
+  `<section class="candidates beforeAfter"><h3>同一批 ${s.n} 张整图 · 直接分类</h3>
+  ${rTable(['模型','灰黑命中','误报','召回率','精确率','灰黑 F1','总体准确率'],versions.map(([name,v])=>[name,v.cells[2][2],v.metrics[2].predicted-v.cells[2][2],pct(v.metrics[2].recall),pct(v.metrics[2].precision),dec(v.metrics[2].f1),pct(v.accuracy)]))}
+  <p>工作台保留 Coat-02。下表展示 Coat-06，原灰标签命中 ${fine['灰'].hits}/${fine['灰'].n}，黑标签命中 ${fine['黑'].hits}/${fine['黑'].n}。两者均按合并后的灰黑类计分。</p></section>
+  <section><h3>灰黑复核提示 · 单独统计</h3>
+  <p>阈值 ${g.threshold.toFixed(2)}，触发 ${g.count}/${s.n} 张，涵盖 ${g.hits}/${m.support} 张灰黑图（${pct(g.hits/m.support)}）。其中 ${g.count-g.hits} 张为其他颜色，漏提示 ${m.support-g.hits} 张。提示不计为判对。</p></section>
+  <div class="box">测试目录 ${s.total} 张，排除 ${s.skipped.unmapped} 张无法映射和 ${s.skipped.multiple} 张多标注图。使用原始公开标签，未用教师复核改写测试答案。此测试集已多轮使用，仍需外部验证。</div>`+matrixView(s)
+ }
  if(key==='crack'){
   return cards([['去重后图像',s.n,'已去除 '+s.duplicate+' 个重复项'],['折外正确',s.correct,'分层五折交叉验证'],['轻重分类准确率',pct(s.accuracy),'仅限已有裂纹的图像'],['宏平均 F1',dec(s.macro),'两组等权']])+
    `<div class="box">本组仅包含已有裂纹的样本。每张图用未见过它的模型预测一次，参考为 DSCT 轻重标签。此处不衡量有无裂纹、暗线定位或齿痕识别。工作台使用全量拟合的模型，未做外部验证。</div>`+matrixView(s)
@@ -81,10 +92,10 @@ function renderResearch(key,mode='pred'){
  const src=r?`<footer><b>${esc(r.source)}</b>　${r.reference&&r.reference.startsWith('https://doi.org/')?'<a target="_blank" rel="noopener" href="'+esc(r.reference)+'">数据来源 ↗</a>':''}
  <p>${esc(r.model)}　·　${esc(r.created)}　·　数据 SHA-256　${esc(r.sha256.slice(0,12))}…</p></footer>`:''
  const body=key==='live'?localResults(report.live):r?drawRun(key,r,mode):'<p class="box">本机还没有此项报告。请按 RESEARCH.md 准备数据和离线运行结果。</p>'
- $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　07　·　探索性分析</div><h1>科研评测</h1></div>
+ $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　08　·　探索性分析</div><h1>科研评测</h1></div>
  <div class="rSwitch">${btn('导出全部 JSON','reportJSON()')}${r?btn('逐项 CSV ↓','reportCSV()','action'):''}${btn('打印全部报告','printResearch()','primary')}</div></div>
  <div class="rTabs">${Object.entries(titles).map(([k,name])=>btn(name,"renderResearch('"+k+"')",k===key?'selected':'')).join('')}</div>
- <div class="rPrint"><h2>明证 0.7　/　${titles[key]}</h2></div>
+ <div class="rPrint"><h2>明证 0.8　/　${titles[key]}</h2></div>
  ${report.errors.length?'<div class="box">部分结果文件不可读，请重新运行。</div>':''}${body}${src}
  <p class="mut">公开数据与虚构样本分开统计。不同样本是否来自同一对象尚未核实，结果仅供研究讨论，未经临床验证。</p>`
 }

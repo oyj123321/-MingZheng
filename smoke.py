@@ -86,6 +86,9 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if app.vision.has_coat():
             assert 'Coat-02' in p.evaluate('current().vision.version')
             assert p.evaluate('current().vision.digests.tongue_coat_color')==app.vision.digests()['tongue_coat_color']
+        if (app.vision.DIR/'coat06.json').exists():
+            assert 'Coat-06' in p.inner_text('#grayHint')
+            assert p.evaluate('current().vision.gray_review.threshold')>0
         click('舌形、齿痕、裂纹与苔厚薄 ↗')
         p.wait_for_selector('.anatomy polygon')
         assert p.evaluate('current().vision.morphology.outline.ratio')>0

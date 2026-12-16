@@ -103,7 +103,7 @@ function scoreSample(sid){
  bind('/api/blind/'+sid+'/score',blindPage)
 }
 
-function registerRater(){
+function registerRater(after=blindPage){
  pop('注册本机评审账号','<form><p>每位老师注册一个代号，投票时单独验证。请使用此练习专用密码。</p><label>教师代号<input name="who" required maxlength="24" placeholder="如 T01"></label><label>评审密码<input type="password" required minlength="8" maxlength="128" name="password" autocomplete="new-password"></label><label>重复密码<input type="password" required minlength="8" maxlength="128" name="repeat" autocomplete="new-password"></label><button class="primary wide" type="submit">注册账号</button></form>')
- bind('/api/blind/register',blindPage)
+ bind('/api/blind/register',after)
 }

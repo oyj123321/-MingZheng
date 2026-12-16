@@ -1,0 +1,41 @@
+#coatDesk .rStats{margin:16px 0 20px}
+#coatDesk .rStats>div{padding:15px 20px}
+#coatDesk .rStats strong{font-size:28px}
+#coatBody{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+#coatBody aside,.coatSplit>*{min-width:0}
+.coatQueue{position:relative;max-height:485px;overflow:auto;margin-top:12px}
+.coatQueue button{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid transparent;border-bottom-color:var(--line);border-radius:6px;padding:11px 9px}
+.coatQueue span{color:var(--mut);font-size:12px;font-weight:400}
+.coatQueue button[aria-pressed=true]{background:#e5f2ec;border-color:#70ab97;color:var(--jade)}
+.coatSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,1fr);gap:24px;margin-top:18px}
+.coatPhoto{position:relative;max-width:512px;overflow:hidden;border-radius:10px;background:#ecede8}
+.coatPhoto img{display:block;width:100%;height:auto}
+.coatPoint{pointer-events:none;position:absolute;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #154a43;border-radius:50%;background:#174f46cc;color:white;text-align:center;line-height:20px;min-width:24px;min-height:24px}
+.coatPoint:empty{background:transparent;min-width:16px;min-height:16px}
+#coatVote fieldset{border:0;padding:0;margin:0;min-width:0}
+#coatVote legend{font-weight:bold;margin-bottom:6px}
+.coatChoices{display:flex;flex-wrap:wrap;gap:6px}
+.coatChoices label{position:relative;flex:auto;margin:0}
+.coatChoices input{position:absolute;opacity:0;width:1px}
+.coatChoices span{display:block;cursor:pointer;text-align:center;padding:9px 6px;border-radius:8px;background:#fafbf8;border:1px solid #cad7cc}
+.coatChoices input:checked+span{background:#135748;color:white;border-color:#135748}
+.coatChoices input:focus-visible+span{outline:3px solid #d6ab61}
+#coatVote .wrap>*{min-width:0}
+.coatNotice{background:#e2f3e8;color:#15594b;padding:8px 14px;border-radius:8px}
+#coatWork .log{overflow-wrap:anywhere}
+@media(max-width:1280px){header .badge{display:none}header>div{gap:18px}nav{overflow:auto;white-space:nowrap;min-width:0}}
+@media(max-width:1000px){
+ #coatBody{grid-template-columns:minmax(0,1fr)}
+ #coatBody aside{padding:12px}
+ .coatQueue{display:flex;gap:6px}
+ .coatQueue button{display:grid;flex:0 0 auto;width:auto;padding:6px 14px}
+}
+@media(max-width:760px){
+ .coatSplit{grid-template-columns:minmax(0,1fr);gap:10px}
+ #coatDesk .rStats>div{padding:10px}
+ #coatDesk .bar{flex-wrap:wrap}
+ #coatDesk .rStats strong{font-size:22px}
+ #coatWork{padding:14px}
+}
+
+#coatVote fieldset{margin-bottom:15px}

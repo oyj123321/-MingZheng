@@ -1,4 +1,4 @@
-# 明证 0.7 · 科研评测与标注手册
+# 明证 0.8 · 科研评测与标注手册
 
 本版用于方法探索。病例工作台与盲评库仅录入虚构素材。离线脚本从单独目录读取公开研究资料，不往工作台写入病例。不要录入真实个人资料。模型训练集与公开样本是否重叠、不同文件是否来自同一对象均未确认。本轮按图像文件或短语统计，不能推断独立受试者的表现，不能用于诊疗。
 
@@ -12,7 +12,7 @@
 | Yushuang Li、Ying Zhao，[DSCT](https://doi.org/10.5281/zenodo.5724045)，Zenodo | 从 expert data 取轻重两组，按解码后的 RGB 内容去重、提取暗线特征 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，没有无裂纹对照 |
 | 明证自行编写的虚构短句 | 每类 5 句，独立展示 | 仅用于功能回归 |
 
-外部数据不随项目分发。苔色分类和裂纹轻重分组分别在公开数据上拟合。分割在非测试目录选择放大比例，问诊未训练。工作台不展示其原文或图像。原材料的来源、标注质量及使用条件仍需正式研究团队核实。模型另见 [MODEL.md](MODEL.md)。
+外部数据不随项目分发。苔色分类和裂纹轻重分组分别在公开数据上拟合。分割在非测试目录选择放大比例，问诊未训练。仅独立的苔色复核页可展示已导入的公开训练图，病例与颜色盲评不导入这些图像。原材料的来源、标注质量及使用条件仍需正式研究团队核实。模型另见 [MODEL.md](MODEL.md)。
 
 其余候选未用于计算。[TongueDx](https://github.com/tonguedx/tonguedx) 需申请，[TongueAtlas-4K](https://doi.org/10.5281/zenodo.17557646) 文件受限，[Dryad TMC-Tongue](https://doi.org/10.5061/dryad.1c59zw48r) 本次未能下载。[颜色五维标签集](https://huggingface.co/datasets/TongueProjectTCM/color-classification-opensource) 未核实标签顺序。MTCMB 的 CHGD 为对话到病历生成，不直接提供逐句八分类参考。
 
@@ -28,20 +28,49 @@ python train_coat.py instance/datasets/images.zip --compare
 python benchmark.py --images instance/datasets/tongue-study.zip --stability instance/datasets/tongue-study.zip
 python train_crack.py instance/datasets/dsct.zip
 python fetch_visual.py
-python train_transfer.py instance/datasets/images.zip
-python train_transfer.py instance/datasets/images.zip --local
-python coating.py instance/datasets/images.zip --experiments
+python prepare_reviews.py instance/datasets/images.zip
+python train_gray.py instance/datasets/images.zip
+python coat_fusion.py instance/datasets/images.zip
+python gray_report.py instance/datasets/images.zip
 python topics.py --public instance/datasets/4.TCMeEE.jsonl
 python app.py
 ~~~
 
-仅跑虚构短句可执行 python topics.py。评测脚本支持 --out 自定结果目录，默认逐项替换 instance/research 下的同名 JSON。先备份前次结果，再做新实验。应用从数据库同目录的 research 文件夹读取，使用 MZ_DB 时需相应设置 --out。打开 http://127.0.0.1:5184/#research 查看，重新进入页面即可刷新。数据库目录与评测目录均限可信本机文件。
+仅跑虚构短句可执行 python topics.py。评测脚本支持 --out 自定结果目录，默认逐项替换 instance/research 下的同名 JSON。先备份前次结果，再做新实验。应用从数据库同目录的 research 文件夹读取，使用 MZ_DB 时需相应设置 --out。打开 http://127.0.0.1:5185/#research 查看，重新进入页面即可刷新。数据库目录与评测目录均限可信本机文件。
 
 每项报告记录生成时间、环境版本、模型标识、文件摘要、统计和匿名序号。图像编号对应测试文件名排序后的序号，症状编号按入选顺序。文件摘要受换行符影响。全部 JSON 包含所有任务和本机盲评汇总。逐项 CSV 包含参考、预测或分割指标，问诊同时包含词表基线。打印全部报告可保存为 PDF。没有任何真实教师试验数据时盲评显示空状态。
 
+## 0.8 训练图复核
+
+复核库只接受上表指定的 images.zip。准备脚本核对压缩包摘要，只读 train 中可映射的单目标图片，按文件 SHA-256 去重。种子 801，按原标签白、黄、灰、黑各抽 30 张打乱后入库。转换为去除文件名和元数据的 RGB PNG，保留原始字节摘要、原标签及 train 标记。观察点为相对图片左上角的千分坐标。图片保留在独立的 instance/coat-review.sqlite，投票使用 records.sqlite 的本机评审账号。运行前请确认本机允许使用相关公开素材。不要将服务暴露到外网或转发数据库。
+
+选择图片时只能看到队列进度。教师先独立判断苔色，选择主要画质问题，点击判断所依据的位置并写明原因。如果光照、反光、遮挡等导致难以判断，选择「无法判断」，可不标点。灰、黑必须分别确认。两份相同的明确票锁定共识，首两票有任何分歧或不明确时转第三人。三票仍无共识则排除。单个账号每图一票，不能改签。账号不能证明真人身份。结束前界面及导出均不展示该图原标签或票据。该约束限应用流程，本机文件管理员可访问底层数据。
+
+抽样提高灰与黑占比，不能用此队列估计实际分布或准确率。投票不会自动改变模型。审核结束后可在同一环境运行下列命令，将锁定的细类按原图摘要关联到 train。没有共识的图片维持原始公开标签，不参与教师标签覆盖。无任何锁定票时命令停止。两个候选分别另存为 coat05-reviewed.json 与 coat06-reviewed.json，保留原权重与原始数据。显示阈值由原 valid 分区重新计算。复核后另存报告，避免改写基准。请另外准备未参与开发的独立评估集。
+
+~~~sh
+python train_gray.py instance/datasets/images.zip --reviews instance/coat-review.sqlite
+python coat_fusion.py instance/datasets/images.zip --reviews instance/coat-review.sqlite
+python gray_report.py instance/datasets/images.zip --weights weights/coat06-reviewed.json --first weights/coat05-reviewed.json --out instance/after-review
+~~~
+
+## 0.8 灰黑识别结果
+
+本轮不含真实教师投票。沿用 2705 张训练图、755 张验证图、352 张测试图。每张测试图按整图输出一个首选类别。灰、黑合并评测，参考标签是公开标注。排除规则同 0.6。分割、选区敏感性、裂纹与问诊页沿用历史报告。
+
+| 模型 | 三类正确 | 灰黑命中 / 67 | 灰黑误报 | 灰黑召回率 | 灰黑精确率 | 灰黑 F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 默认 Coat-02 | 251/352 | 31 | 34 | 46.3% | 47.7% | 0.470 |
+| Coat-05 | 245/352 | 38 | 51 | 56.7% | 42.7% | 0.487 |
+| Coat-06 | 248/352 | 33 | 36 | 49.3% | 47.8% | 0.485 |
+
+Coat-05 在验证集比较特征权重、正则项、三类与四类组合及灰黑分数系数，并限制精确率及总体准确率下降幅度。测试后发现误报较多。第二轮在验证集比较局部色差、颜色统计、灰暗区统计和冻结编码器等方案，选择更注重精确率的 Coat-06。固定配置见 MODEL.md。两轮共用测试集，同一测试集在过去版本也已使用。差异很小，不能声称泛化提升。原灰标签 60 张、黑标签仅 7 张，Coat-06 分别有 30 和 3 张判为灰黑。
+
+工作台保留总体表现更好的 Coat-02。Coat-06 用于辅助复核。独立于直接分类，阈值 0.26 触发 160/352 张，其中灰黑 57 张、其他 103 张，另有 10 张灰黑未触发。85.1% 是提示覆盖的灰黑比例，提示中灰黑占 35.6%。不计入首选准确率。模型和提示未经临床验证。
+
 ## 0.7 实验记录
 
-若只对比上游模型与 Coat-02，跳过 fetch_visual.py、两条 train_transfer.py 命令，运行 coating.py 时省略 --experiments。实验权重与特征缓存分别写入 weights 和 instance。安装候选不改变工作台默认模型。
+复现 0.7 时，在 fetch_visual.py 后用 train_transfer.py 训练一次，再加 --local 训练一次，均传入 instance/datasets/images.zip。运行 python coating.py instance/datasets/images.zip --experiments --out instance/research07。实验权重与特征缓存分别写入 weights 和 instance。安装候选不改变工作台默认模型。
 
 | 苔色分类 | 验证正确 / 755 | 测试正确 / 352 | 测试准确率 | 测试宏平均 F1 |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,6 +125,7 @@ DSCT 仅使用两位标注者共同分组的 95 张已有裂纹图（0 较轻、
 ~~~sh
 python -m unittest
 python smoke.py
+python review_smoke.py
 python report_smoke.py
 ~~~
 

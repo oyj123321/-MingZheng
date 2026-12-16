@@ -37,6 +37,8 @@ def check():
                         p.screenshot(path=os.getenv('MZ_COAT_VIEW'),full_page=True)
                 if key=='coating' and json.loads((target/'coating.json').read_text(encoding='utf8'))['summary'].get('experiments'):
                     assert 'Coat-04' in p.inner_text('#research')
+                if key=='coating' and json.loads((target/'coating.json').read_text(encoding='utf8'))['summary'].get('gray_review'):
+                    assert 'Coat-06' in p.inner_text('#research') and '提示不计为判对' in p.inner_text('#research')
                 if key in ('text','synthetic'):
                     p.get_by_text('词表单一命中',exact=False).first.click()
                     assert p.locator('table.heat').count()==1

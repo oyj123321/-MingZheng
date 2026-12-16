@@ -1,8 +1,12 @@
 import io, os, json, sqlite3, time
+# Limit simultaneous BLAS initialization in the Windows desktop demo.
+if os.name=='nt':
+    for key in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS'):
+        os.environ.setdefault(key,'1')
 from pathlib import Path
 from flask import Flask, request, abort, jsonify, render_template, send_file, g
 from PIL import Image, ImageOps, ImageDraw
-import vision, spans, interview, segment, blind, research
+import vision, spans, interview, segment, blind, research, coat_review
 
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=9*1024*1024,
@@ -211,6 +215,7 @@ def demo_image():
 
 blind.install(app,db,image_bytes,demo_image)
 research.install(app,db)
+coat_review.install(app,db)
 
 @app.post('/api/sandbox')
 def sandbox():
@@ -299,4 +304,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5184,debug=False)
+    app.run(host='127.0.0.1',port=5185,debug=False)
