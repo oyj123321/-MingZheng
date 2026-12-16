@@ -3,11 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>明证 · 病例执行图</title>
 <link rel="stylesheet" href="flow.css">
-<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.6</small><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
+<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.6.5</small><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
 <section id="commands">
 <label>病例 <select id="cases" aria-label="选择病例"></select></label>
 <button id="sample">新建合成示例</button>
 <label>运行记录 <select id="runs" aria-label="运行记录"></select></label>
+<label>新运行目标 <select id="goal" aria-label="新运行目标"></select></label>
 <select id="mode" aria-label="规划策略"><option value="fixed">固定清单</option><option value="model">27B 受限规划</option></select>
 <button id="run" class="primary">开始核查 →</button>
 </section>
@@ -20,15 +21,17 @@
 <h4>本轮提示</h4><div id="alerts"></div>
 </aside>
 <section id="middle"><h3>02　实际执行路径</h3><div id="stats"></div>
-<div id="plot"></div>
-<p>点击证据可回到原句或图区。每个分支是一次工具调用；连线表示该步产生的记录。单一可选动作由程序直接执行。</p></section>
+<div id="assessment" hidden></div><div id="plot"></div>
+<p>点击字段回到原句或图区。候选须经复核后才参与分组。每条连线指向该步记录，分组只验证工程逻辑。</p></section>
 <article><h3>03　证据与复核</h3>
 <div id="details"></div>
 <form hidden><label>审核代号<input id="who" maxlength="32" required placeholder="如 T01"></label>
 <label>复核意见<select id="decision"><option>确认</option><option>纠正</option><option>存疑</option></select></label>
+<label id="replace" hidden>采用字段值<select id="value"></select></label>
+<label id="sourceQuote" hidden>原文唯一引句<input id="quote" maxlength="240"></label>
 <textarea maxlength="500" placeholder="纠正或存疑时请写明依据。只填虚构内容。" aria-label="复核依据"></textarea>
 <button class="primary">追加复核记录</button></form>
 <div id="notes"></div></article>
 </main>
 <footer>仅供虚构教学资料复盘。分数未经临床校准，模型不直接裁决。教师记录仅用于该次核查，不自动改写病例或训练模型。</footer>
-<script src="flow.js"></script></html>
+<script src="/api/ontology.js"></script><script src="flow.js"></script></html>

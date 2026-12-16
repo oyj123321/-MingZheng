@@ -1,0 +1,628 @@
+{
+  "fixtures_sha256": "ce0c1b744c8ed4ff61d84bac044fbcccc0787f67855d739d8ccf260ae8f84022",
+  "T1": {
+    "before": [
+      "body",
+      "interview"
+    ],
+    "after": [
+      "body",
+      "interview",
+      "coat"
+    ],
+    "fields": [
+      "E05",
+      "E15",
+      "E16",
+      "E07"
+    ]
+  },
+  "T2": {
+    "actions": [
+      "interview",
+      "coat",
+      "handoff"
+    ],
+    "alerts": [
+      "苔色 低分，请核对选区。",
+      "舌体色：能力未安装，转人工。"
+    ]
+  },
+  "T3": {
+    "before": "同组 · 甲",
+    "after": "分组冲突 · 转教师",
+    "raw": "缺前提 · 待补核"
+  },
+  "warm_ms": 39848,
+  "model": "Qwen3.8-27B",
+  "T4": {
+    "fixed": {
+      "totals": {
+        "miss": 3,
+        "extra": 1,
+        "repair": 4,
+        "slots": 4,
+        "ms": 2.0810000000000004,
+        "calls": 0,
+        "planning": 0,
+        "tokens": 0
+      },
+      "rows": [
+        {
+          "text": "我最近怕冷",
+          "expected": {
+            "E15": "冷感"
+          },
+          "actual": {
+            "E15": "冷感"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.321,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我总是怕热",
+          "expected": {
+            "E15": "热感"
+          },
+          "actual": {
+            "E15": "热感"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.312,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我喜欢喝热水",
+          "expected": {
+            "E16": "偏温"
+          },
+          "actual": {
+            "E16": "偏温"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.128,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我喜欢喝凉水",
+          "expected": {
+            "E16": "偏凉"
+          },
+          "actual": {
+            "E16": "偏凉"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.111,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我只想喝冰镇的饮料",
+          "expected": {
+            "E16": "偏凉"
+          },
+          "actual": {
+            "E16": "偏凉"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.115,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我喝水一定要温的才行",
+          "expected": {
+            "E16": "偏温"
+          },
+          "actual": {},
+          "miss": 1,
+          "extra": 0,
+          "repair": 1,
+          "slots": 1,
+          "ms": 0.095,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我特别畏惧寒冷",
+          "expected": {
+            "E15": "冷感"
+          },
+          "actual": {},
+          "miss": 1,
+          "extra": 0,
+          "repair": 1,
+          "slots": 1,
+          "ms": 0.097,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "别人都觉得温度正好我却总觉得很热",
+          "expected": {
+            "E15": "热感"
+          },
+          "actual": {},
+          "miss": 1,
+          "extra": 0,
+          "repair": 1,
+          "slots": 1,
+          "ms": 0.097,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "去年怕冷",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.101,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "现在没有怕热",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.098,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我母亲喜欢喝热水",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.098,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我室友怕冷",
+          "expected": {},
+          "actual": {
+            "E15": "冷感"
+          },
+          "miss": 0,
+          "extra": 1,
+          "repair": 1,
+          "slots": 1,
+          "ms": 0.103,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我从来都谈不上怕热",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.102,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "你喜欢喝凉水吗？",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.096,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "睡眠一直不错",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.09,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        },
+        {
+          "text": "我怕冷也喜欢喝热水",
+          "expected": {
+            "E15": "冷感",
+            "E16": "偏温"
+          },
+          "actual": {
+            "E15": "冷感",
+            "E16": "偏温"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 0.117,
+          "calls": 0,
+          "planning": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    "model": {
+      "totals": {
+        "miss": 0,
+        "extra": 0,
+        "repair": 0,
+        "slots": 0,
+        "ms": 12226.346000000001,
+        "calls": 32,
+        "planning": 8,
+        "tokens": 5232
+      },
+      "rows": [
+        {
+          "text": "我最近怕冷",
+          "expected": {
+            "E15": "冷感"
+          },
+          "actual": {
+            "E15": "冷感"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 623.192,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 263
+        },
+        {
+          "text": "我总是怕热",
+          "expected": {
+            "E15": "热感"
+          },
+          "actual": {
+            "E15": "热感"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 614.802,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 261
+        },
+        {
+          "text": "我喜欢喝热水",
+          "expected": {
+            "E16": "偏温"
+          },
+          "actual": {
+            "E16": "偏温"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 611.99,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 261
+        },
+        {
+          "text": "我喜欢喝凉水",
+          "expected": {
+            "E16": "偏凉"
+          },
+          "actual": {
+            "E16": "偏凉"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 616.828,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 261
+        },
+        {
+          "text": "我只想喝冰镇的饮料",
+          "expected": {
+            "E16": "偏凉"
+          },
+          "actual": {
+            "E16": "偏凉"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 610.629,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 265
+        },
+        {
+          "text": "我喝水一定要温的才行",
+          "expected": {
+            "E16": "偏温"
+          },
+          "actual": {
+            "E16": "偏温"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 615.912,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 267
+        },
+        {
+          "text": "我特别畏惧寒冷",
+          "expected": {
+            "E15": "冷感"
+          },
+          "actual": {
+            "E15": "冷感"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 618.295,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 263
+        },
+        {
+          "text": "别人都觉得温度正好我却总觉得很热",
+          "expected": {
+            "E15": "热感"
+          },
+          "actual": {
+            "E15": "热感"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 649.558,
+          "calls": 2,
+          "planning": 0,
+          "tokens": 271
+        },
+        {
+          "text": "去年怕冷",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 910.542,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 388
+        },
+        {
+          "text": "现在没有怕热",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 907.333,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 390
+        },
+        {
+          "text": "我母亲喜欢喝热水",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 906.114,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 392
+        },
+        {
+          "text": "我室友怕冷",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 906.361,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 390
+        },
+        {
+          "text": "我从来都谈不上怕热",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 908.376,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 394
+        },
+        {
+          "text": "你喜欢喝凉水吗？",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 906.145,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 392
+        },
+        {
+          "text": "睡眠一直不错",
+          "expected": {},
+          "actual": {},
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 915.446,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 388
+        },
+        {
+          "text": "我怕冷也喜欢喝热水",
+          "expected": {
+            "E15": "冷感",
+            "E16": "偏温"
+          },
+          "actual": {
+            "E15": "冷感",
+            "E16": "偏温"
+          },
+          "miss": 0,
+          "extra": 0,
+          "repair": 0,
+          "slots": 0,
+          "ms": 904.823,
+          "calls": 2,
+          "planning": 1,
+          "tokens": 386
+        }
+      ]
+    }
+  },
+  "order_only": [
+    {
+      "split": "initial",
+      "reason": "学生认为图像选区不准，请核查颜色",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "split": "initial",
+      "reason": "学生记不清饮水描述，请查问诊",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "interview"
+    },
+    {
+      "split": "initial",
+      "reason": "学生引用的怕冷原句是否正确",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "interview"
+    },
+    {
+      "split": "initial",
+      "reason": "学生怀疑舌体色受灯光影响",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "split": "additional",
+      "reason": "这句话说的是本人还是家属？",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "interview"
+    },
+    {
+      "split": "additional",
+      "reason": "镜头白平衡可能失真。",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "split": "additional",
+      "reason": "把上周的情况当成了今天的感受。",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "interview"
+    },
+    {
+      "split": "additional",
+      "reason": "框里可能混进了嘴唇。",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "split": "additional",
+      "reason": "照片曝光太高，看不出原来的颜色。",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "split": "additional",
+      "reason": "不清楚他到底爱不爱喝温水。",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "interview"
+    }
+  ]
+}

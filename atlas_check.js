@@ -1,7 +1,7 @@
 // Offline release audit. No external services or model weights required.
 const assert=require('assert').strict
 const {sources,tools,checks,examples,replay}=require('./static/atlas-data.js')
-assert.equal(checks.length,8)
+assert.equal(checks.length,10)
 assert.equal(new Set(checks.map(x=>x[0])).size,checks.length)
 const fields=tools.flatMap(([source,cap,labels])=>{
  assert(sources[source]&&cap&&labels.length===2)

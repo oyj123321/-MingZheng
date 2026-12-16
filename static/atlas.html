@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>明证 · 证据图谱</title><link rel="stylesheet" href="atlas.css">
-<header><a href="/" title="返回工作台">明</a><b>明证　/　证据图谱</b><small>TCM ONTOLOGY　 1.3</small><a href="flow.html" style="color:white;font-size:14px">病例执行图 ↗</a><div id="tabs"><button>局部图谱</button><button>完整图谱</button><button>病例回放</button></div></header>
+<header><a href="/" title="返回工作台">明</a><b>明证　/　证据图谱</b><small>TCM ONTOLOGY　 1.6.5</small><a href="flow.html" style="color:white;font-size:14px">病例执行图 ↗</a><div id="tabs"><button>局部图谱</button><button>完整图谱</button><button>病例回放</button></div></header>
 <div id="shell">
-<aside><label>审核项 <span id="count"></span></label><progress max="8" value="0"></progress><input id="search" placeholder="搜索审核项或编号" aria-label="搜索审核项"><nav></nav><p>虚构教学 · 规则草案<br>仅演示证据核对，不作诊疗。</p></aside>
+<aside><label>审核项 <span id="count"></span></label><progress max="10" value="0"></progress><input id="search" placeholder="搜索审核项或编号" aria-label="搜索审核项"><nav></nav><p>虚构教学 · 规则草案<br>仅演示证据核对，不作诊疗。</p></aside>
 <div class="grip" title="拖动调整导航宽度"></div>
 <main><section id="top"></section><div id="canvas"><div id="plane"><svg aria-hidden="true"></svg><div id="nodes"></div></div></div><section id="detail" aria-live="polite"></section></main>
 <div class="grip" title="拖动调整审核宽度"></div>
@@ -12,4 +12,4 @@
 <label>审核代号<input id="who" maxlength="32" placeholder="如 T01"></label>
 <p id="save"></p><div class="line"><button id="export">导出 JSON</button><button id="import">导入 JSON</button></div><input type="file" hidden accept=".json" id="file"><p role="status"></p>
 <p>保存在当前浏览器和端口。切换设备前请导出。审核不等于医学批准。</p></article></div>
-<script src="atlas-data.js"></script><script src="atlas.js"></script></html>
+<script src="/api/ontology.js"></script><script src="atlas-data.js"></script><script src="atlas.js"></script></html>

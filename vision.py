@@ -37,9 +37,9 @@ def digests():
     if has_coat():hashes[COAT]=coat_features.load(DIR/'coat02.json')[2]
     return hashes
 
-def ready():
+def ready(tasks=None):
     return importlib.util.find_spec('torch') is not None and all(
-        (k==COAT and has_coat()) or (DIR/(k+'.pth')).is_file() for k in TASKS)
+        (k==COAT and has_coat()) or (DIR/(k+'.pth')).is_file() for k in (tasks or TASKS))
 
 @lru_cache(maxsize=3)
 def weights(task):
@@ -90,7 +90,7 @@ def classify(crop,tasks=None,legacy=False):
     with torch.inference_mode():
         return {k:predict(k) for k in (tasks or TASKS)}
 
-def analyze(blob,roi,mask=None,*,compare_coat=False,details=False):
+def analyze(blob,roi,mask=None,*,compare_coat=False,details=False,only=None):
     im=Image.open(io.BytesIO(blob)).convert('RGB')
     box=[round(n*im.size[i%2]/1000) for i,n in enumerate(roi)]
     result=dict(version=active_version(),roi=roi,box=box,source=hashlib.sha256(blob).hexdigest())
@@ -107,10 +107,13 @@ def analyze(blob,roi,mask=None,*,compare_coat=False,details=False):
     if region is not None:
         crop=Image.composite(crop,Image.new('RGB',crop.size),region)
     crop.thumbnail((448,448))
-    if not ready():
+    if not (ready([only]) if only else ready()):
         return dict(result,warning='未配置本地 PyTorch 或权重，请参考 MODEL.md。')
     with lock:
         try:
+            if only:
+                digest=coat_features.load(DIR/'coat02.json')[2] if only==COAT and has_coat() else TASKS[only][0]
+                return dict(result,models=classify(crop,[only]),digests={only:digest})
             if compare_coat:
                 if not has_coat():raise ValueError('请训练 Coat-02')
                 return dict(result,models=classify(crop,[COAT]),baseline=classify(crop,[COAT],legacy=True))

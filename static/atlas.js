@@ -1,18 +1,21 @@
 const $=s=>document.querySelector(s)
 const parts=['证据要求','适用条件','排除条件','补核动作']
 const grades=['待审核','通过','需修改','不适用']
-const version='mz-atlas-1.3.0'
+const version='mz-atlas-'+window.MZ_ONTOLOGY.version
+$('progress').max=checks.length
 const key=i=>'A'+String(i+1).padStart(2,'0')
 const blank=()=>({grades:[0,0,0,0],note:'',who:''})
 function validate(obj){
- if(!obj||obj.version!==version||!Array.isArray(obj.items)||obj.items.length!==checks.length) throw Error('审核版本或条目数量不符')
- return obj.items.map((x,i)=>{
+ const legacy=obj?.version==='mz-atlas-1.3.0'
+ if(!obj||(!legacy&&obj.version!==version)||!Array.isArray(obj.items)||obj.items.length!==(legacy?8:checks.length)) throw Error('审核版本或条目数量不符')
+ const rows=obj.items.map((x,i)=>{
   if(!x||x.id!==key(i)||!Array.isArray(x.grades)||x.grades.length!==4||
     !x.grades.every(n=>Number.isInteger(n)&&n>=0&&n<grades.length)||
     typeof x.note!=='string'||x.note.length>1200||typeof x.who!=='string'||x.who.length>32)
     throw Error('审核项格式无效 '+key(i))
   return {id:key(i),grades:x.grades,note:x.note,who:x.who}
  })
+ return rows.concat(checks.slice(rows.length).map((_,i)=>({...blank(),id:key(rows.length+i)})))
 }
 let records=checks.map((_,i)=>({...blank(),id:key(i)}))
 let current=5,mode=0,example=0,step=0,selected='R06',saved=true
@@ -84,7 +87,7 @@ function build(){
   if(mode!==1&&i!==current)return
   const code=key(i).slice(1)
   const r=add('R'+code,live?run.result:'核查前提',3,
-    '适用　'+required+'　｜　排除　'+exclude+'　｜　动作　'+action+'。来源：明证模拟规则 1.3，未获医学审核。',
+    '适用　'+required+'　｜　排除　'+exclude+'　｜　动作　'+action+'。来源：明证模拟规则 1.6.5，未获医学审核。',
     live&&(run.conflict||run.missing)?'warn':'rule',i)
   link(r,add(key(i),title,4,live?'学生理由　'+c.claim+'　可选操作　'+run.actions.join('、'):'审核问题　'+title+'。点击相连规则核对前提，点击左侧同名项查看局部图。','goal',i))
   for(const j of inputs){
@@ -149,9 +152,10 @@ function graph(){
  $('#detail').innerHTML='<b>'+selected+'　'+node.name+'</b><p>'+node.info+'</p><small>直接相连　'+edges.filter(e=>e.includes(selected)).map(e=>e.find(id=>id!==selected)).join(' · ')+'</small>'
 }
 function heading(){
+ const runLink=window.MZ_ONTOLOGY.active.includes(key(current))?'<a href="flow.html?goal='+key(current)+'">按此审核项运行 →</a>':'仅设计草案'
  const c=examples[example]
  if(mode!==2){
-  $('#top').innerHTML='<small>规则设计　 /　'+key(current)+'</small><h2>'+(mode?'全部证据依赖':checks[current][0])+'</h2><p>选择节点查看上下游 · 琥珀色为核查规则，深绿为审核项</p>'
+  $('#top').innerHTML='<small>规则设计　 /　'+key(current)+'</small>　'+runLink+'<h2>'+(mode?'全部证据依赖':checks[current][0])+'</h2><p>选择节点查看上下游 · 琥珀色为核查规则，深绿为审核项</p>'
   return
  }
  $('#top').innerHTML='<div id="cases">'+examples.map((x,i)=>'<button class="'+(i===example?'on':'')+'">0'+(i+1)+' '+x.title+'</button>').join('')+'</div><p>学生理由　'+c.claim+'　｜　原句　'+c.quote+'</p><div class="line"><b>离线模拟　'+replay(c,step).result+'</b><button id="step">'+(step?'回到初始记录':replay(c,0).actions[0])+'</button></div>'
@@ -183,9 +187,10 @@ $('#file').onchange=async e=>{
  const msg=$('article [role=status]')
  try{
   if(file.size>150000)throw Error('文件过大')
-  const incoming=validate(JSON.parse(await file.text()))
-  if(!confirm('将替换此浏览器的 8 项审核记录。请先导出备份。确认导入？'))return
-  records=incoming;save();render();msg.textContent='已导入 8 项审核记录'
+  const raw=JSON.parse(await file.text())
+  const incoming=validate(raw)
+  if(!confirm((raw.version===version?'':'导入旧版将把 A09 和 A10 设为待审核。')+'将替换此浏览器的 '+checks.length+' 项审核记录。请先导出备份。确认导入？'))return
+  records=incoming;save();render();msg.textContent='已导入 '+raw.items.length+' 项审核记录'
  }catch{msg.textContent='导入失败，请检查版本与格式。原记录未变。'}
 }
 document.querySelectorAll('.grip').forEach((bar,i)=>{

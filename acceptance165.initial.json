@@ -1,0 +1,28 @@
+{
+  "order_only": [
+    {
+      "reason": "学生认为图像选区不准，请核查颜色",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "reason": "学生记不清饮水描述，请查问诊",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "reason": "学生引用的怕冷原句是否正确",
+      "target": "interview",
+      "fixed": "body",
+      "planner": "body"
+    },
+    {
+      "reason": "学生怀疑舌体色受灯光影响",
+      "target": "body",
+      "fixed": "body",
+      "planner": "body"
+    }
+  ]
+}

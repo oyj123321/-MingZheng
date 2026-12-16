@@ -27,3 +27,12 @@ p,small,footer,#loc{color:#58726b;font-size:12px}#status,footer{padding:12px 2vw
 #details small,#notes small{display:block}form{padding-top:10px}form label{display:block;font-size:13px}form input,form select,form textarea,form button{display:block;width:100%;margin:4px 0 8px}textarea{min-height:78px}
 @media(min-width:1000px){article,aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;align-self:start}}
 @media(max-width:999px){main{display:block}main>*{margin-bottom:12px}#mode{margin-left:0}#photo{max-width:360px}header{gap:9px}#commands{gap:7px}}
+#assessment{padding:14px 16px;border-radius:12px;border:1px solid #bcd8ce;background:white;margin:14px 0 22px}
+#assessment strong{display:block;margin:4px 0 8px;font-size:18px}
+#assessment button{font-size:12px;margin:0 4px 4px 0;border-color:#d7b078;background:#fff8eb}
+#assessment button.checked,.item.accepted{background:#e2f4ea;border-color:#79b19f}
+#assessment details{font-size:12px;line-height:1.9;border-top:1px solid var(--line);padding-top:7px}
+summary{cursor:pointer;color:var(--green)}
+form label[hidden]{display:none}
+#commands{gap:8px}#commands select{font-size:13px}
+#assessment p{margin:5px 0 10px}

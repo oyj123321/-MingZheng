@@ -25,7 +25,7 @@ def run():
         p.locator('[data-node=E15]').click()
         check('#detail','寒热自述')
         click('完整图谱')
-        assert p.locator('#nodes button').count()==49
+        assert p.locator('#nodes button').count()==53
         p.locator('[data-node=A08]').click()
         check('#scope','A08')
         click('局部图谱')
@@ -34,7 +34,7 @@ def run():
         for item in p.locator('select').all():item.select_option('1')
         check('#state','已审核')
         p.reload()
-        p.locator('nav button').last.click()
+        p.locator('nav button').nth(7).click()
         check('#state','已审核')
         with p.expect_download() as d:click('导出 JSON')
         f=Path(td)/'notes.json'
@@ -43,6 +43,10 @@ def run():
         assert data['items'][7]['note']=='仅合成示例'
         p.locator('select').first.select_option('2')
         p.on('dialog',lambda box:box.accept())
+        p.set_input_files('#file',str(f))
+        p.get_by_text('已导入 10 项审核记录').wait_for()
+        check('#state','已审核')
+        f.write_text(json.dumps(dict(version='mz-atlas-1.3.0',items=data['items'][:8])),encoding='utf8')
         p.set_input_files('#file',str(f))
         p.get_by_text('已导入 8 项审核记录').wait_for()
         check('#state','已审核')
@@ -69,8 +73,13 @@ def run():
             click('完整图谱')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
             click('局部图谱')
+        p.locator('nav button').last.click()
+        check('#state','待审核')
+        p.locator('#top a').click()
+        p.wait_for_selector('#goal option[value=A10]',state='attached')
+        assert p.input_value('#goal')=='A10'
         assert not errors,errors
-        print('Atlas: 49 nodes, replay, save, export, import, rollback and layout OK')
+        print('Atlas: 53 nodes, replay, save, export, import, rollback and layout OK')
         b.close()
         server.shutdown()
 

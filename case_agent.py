@@ -3,6 +3,7 @@ import hashlib
 import json
 import time
 from flask import abort, jsonify, request
+import assessment
 import planner_client
 import spans
 import vision
@@ -26,6 +27,11 @@ CREATE TABLE IF NOT EXISTS evidence_runs(
 CREATE TABLE IF NOT EXISTS evidence_notes(
  id INTEGER PRIMARY KEY, run INTEGER NOT NULL, eid TEXT NOT NULL,
  who TEXT NOT NULL, decision TEXT NOT NULL, note TEXT NOT NULL, stamp INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS evidence_changes(
+ id INTEGER PRIMARY KEY, run INTEGER NOT NULL, eid TEXT NOT NULL, who TEXT NOT NULL,
+ decision TEXT NOT NULL, value TEXT, note TEXT NOT NULL, stamp INTEGER NOT NULL,
+ before_state TEXT NOT NULL, after_state TEXT NOT NULL, source_start INTEGER, source_end INTEGER);
+CREATE INDEX IF NOT EXISTS ev_review ON evidence_changes(run,id);
 CREATE INDEX IF NOT EXISTS ev_case ON evidence_runs(cid,id);
 """
 
@@ -147,7 +153,65 @@ def execute(d,blob,policy,chooser=None):
                     image=hashlib.sha256(blob).hexdigest() if blob else None,roi=d.get('roi')),
         result='待教师补核' if alerts else '记录同向 · 待教师确认')
 
+def review_assessment(row,data,con,stale):
+    plan=data['plan']
+    history=[]
+    values={}
+    for rec in con.execute('SELECT * FROM evidence_changes WHERE run=? ORDER BY id',(row['id'],)):
+        rec=dict(rec)
+        for k in ('before_state','after_state'):rec[k]=json.loads(rec[k])
+        values[rec['eid']]=rec['value']
+        history.append(rec)
+    state=history[-1]['after_state'] if history else data['initial']
+    if request.method=='POST':
+        if stale:abort(409,description='旧版证据只读，需重新运行')
+        f=request.form
+        if f.get('sequence',type=int)!=len(history):abort(409,description='复核历史已更新，请刷新后重试')
+        item=next((i for i in data['items'] if i['id']==f.get('eid') and i.get('field')),None)
+        if not item:abort(400,description='只能复核已登记的字段')
+        who,note,decision=[f.get(k,'').strip() for k in ('who','note','decision')]
+        if not 1<=len(who)<=32 or len(note)>500 or (decision!='确认' and not note):
+            abort(400,description='请填写复核代号和必要依据')
+        field=item['field']
+        allowed={v for group in plan['groups'][field].values() for v in group}
+        a,b=item.get('start'),item.get('end')
+        if decision=='确认' and not item.get('missing'):value=item['value']
+        elif decision=='存疑':value=None
+        elif decision=='排除' and not item.get('missing'):value='排除'
+        elif decision in ('纠正','补录') and (decision=='补录')==bool(item.get('missing')):
+            value=f.get('value')
+            if value not in allowed:abort(400,description='超出词表')
+            if item.get('missing'):
+                if item['source']=='问诊':
+                    text=data['origin']['text']
+                    quote=f.get('quote','').strip()
+                    if not quote or len(quote)>240 or text.find(quote)<0 or text.find(quote,text.find(quote)+1)>=0:
+                        abort(400,description='请粘贴原文中唯一出现的完整引文。原文无依据时请改版重跑。')
+                    a=text.index(quote)
+                    b=a+len(quote)
+                elif not (item.get('roi') and data['origin']['image']):
+                    abort(400,description='没有选区，不能补造图像证据')
+        else:abort(400,description='该操作不适用')
+        if value not in allowed and value not in (None,'排除'):abort(400,description='字段不在审核词表')
+        values[item['id']]=value
+        after=assessment.assess(plan,data['items'],values)
+        rec=dict(run=row['id'],eid=item['id'],who=who,note=note,decision=decision,value=value,
+                 stamp=int(time.time()),before_state=state,after_state=after,source_start=a,source_end=b)
+        rec['id']=con.execute('''INSERT INTO evidence_changes
+            (run,eid,who,decision,value,note,stamp,before_state,after_state,source_start,source_end)
+            VALUES (:run,:eid,:who,:decision,:value,:note,:stamp,:before_state,:after_state,:source_start,:source_end)''',
+            dict(rec,before_state=json.dumps(state),after_state=json.dumps(after))).lastrowid
+        history.append(rec)
+        state=after
+    data.update(state=state,notes=history,result=state['result'],effective=values)
+    return jsonify(**data,id=row['id'],cid=row['cid'],rev=row['rev'],stamp=row['stamp'],stale=stale)
+
+
 def install(app,db,getcase):
+    @app.get('/api/ontology.js')
+    def ontology():
+        return app.response_class('window.MZ_ONTOLOGY='+json.dumps(assessment.SPEC)+';',mimetype='text/javascript')
+
     @app.get('/api/agent/<int:cid>')
     def history(cid):
         _,rev=getcase(cid)
@@ -162,7 +226,12 @@ def install(app,db,getcase):
         if request.form.get('rev',type=int)!=rev:abort(409,description='病例已变化，请刷新')
         mode=request.form.get('mode')
         if mode not in ('model','fixed') or request.form.get('confirm')!='yes':abort(400,description='请核对资料和选区')
-        data=execute(json.loads(row['data']),row['photo'],mode)
+        goal=request.form.get('goal')
+        if goal is None or goal=='legacy':
+            data=execute(json.loads(row['data']),row['photo'],mode)
+        elif goal in assessment.SPEC['active']:
+            data=assessment.execute(json.loads(row['data']),row['photo'],mode,goal)
+        else:abort(400,description='审核项未开放')
         data.update(requested=mode)
         with db() as con:
             con.execute('BEGIN IMMEDIATE')
@@ -179,6 +248,7 @@ def install(app,db,getcase):
             if not row:abort(404)
             data=json.loads(row['payload'])
             stale=row['rev']!=getcase(row['cid'])[1]
+            if 'plan' in data:return review_assessment(row,data,con,stale)
             if request.method=='POST':
                 if stale:abort(409,description='历史版本只读，请重新运行')
                 f=request.form
