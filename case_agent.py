@@ -4,6 +4,7 @@ import json
 import time
 from flask import abort, jsonify, request
 import assessment
+import teaching17
 import planner_client
 import spans
 import vision
@@ -216,7 +217,9 @@ def install(app,db,getcase):
     def history(cid):
         _,rev=getcase(cid)
         rows=db().execute('SELECT id,stamp,rev FROM evidence_runs WHERE cid=? ORDER BY id DESC',(cid,))
-        return jsonify(rev=rev,runs=[dict(r) for r in rows],configured=planner_client.configured())
+        current={g:teaching17.rules(db(),g) for g in assessment.SPEC['active']}
+        return jsonify(rev=rev,runs=[dict(r) for r in rows],configured=planner_client.configured(),
+                       reviews={g:r['revision'] for g,r in current.items() if r['status']=='通过'})
 
     @app.post('/api/agent/<int:cid>')
     def run(cid):
@@ -227,14 +230,22 @@ def install(app,db,getcase):
         mode=request.form.get('mode')
         if mode not in ('model','fixed') or request.form.get('confirm')!='yes':abort(400,description='请核对资料和选区')
         goal=request.form.get('goal')
+        rule=None
+        if 'review' in request.form:
+            rule=teaching17.published(db(),goal,request.form.get('review',type=int))
         if goal is None or goal=='legacy':
             data=execute(json.loads(row['data']),row['photo'],mode)
         elif goal in assessment.SPEC['active']:
             data=assessment.execute(json.loads(row['data']),row['photo'],mode,goal)
         else:abort(400,description='审核项未开放')
+        if rule:
+            data['plan']['review']=rule
+            data['initial']=assessment.assess(data['plan'],data['items'],{})
+            data.update(result=data['initial']['result'],version='MZ-1.7')
         data.update(requested=mode)
         with db() as con:
             con.execute('BEGIN IMMEDIATE')
+            if rule:teaching17.published(con,goal,rule['id'])
             if getcase(cid)[1]!=rev:abort(409,description='运行期间病例已变化，结果未写入')
             rid=con.execute('INSERT INTO evidence_runs(cid,rev,stamp,payload) VALUES(?,?,?,?)',
                 (cid,rev,int(time.time()),json.dumps(data,ensure_ascii=False))).lastrowid
@@ -248,6 +259,11 @@ def install(app,db,getcase):
             if not row:abort(404)
             data=json.loads(row['payload'])
             stale=row['rev']!=getcase(row['cid'])[1]
+            rule=data.get('plan',{}).get('review')
+            if rule:
+                latest=teaching17.rules(con,rule['plan']['goal'])
+                data['retired']=latest['revision']!=rule['id'] or latest['status']!='通过'
+                stale=stale or data['retired']
             if 'plan' in data:return review_assessment(row,data,con,stale)
             if request.method=='POST':
                 if stale:abort(409,description='历史版本只读，请重新运行')

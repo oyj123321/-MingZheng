@@ -7,6 +7,7 @@ from pathlib import Path
 from flask import Flask, request, abort, jsonify, render_template, send_file, g
 from PIL import Image, ImageOps, ImageDraw
 import case_agent
+import teaching17
 import vision, spans, interview, segment, blind, research, coat_review
 
 app = Flask(__name__)
@@ -30,6 +31,7 @@ def init():
     with app.app_context(), db() as con:
         con.executescript(blind.SCHEMA)
         con.executescript(case_agent.SCHEMA)
+        con.executescript(teaching17.SCHEMA)
         con.executescript("""
         CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, data TEXT NOT NULL, photo BLOB, rev INTEGER DEFAULT 1);
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, cid INTEGER, stamp INTEGER, action TEXT, snapshot TEXT);
@@ -219,6 +221,7 @@ blind.install(app,db,image_bytes,demo_image)
 research.install(app,db)
 coat_review.install(app,db)
 case_agent.install(app,db,getcase)
+teaching17.install(app,db)
 
 @app.post('/api/sandbox')
 def sandbox():

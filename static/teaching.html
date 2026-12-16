@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 教师审定与盲评</title><link rel="stylesheet" href="teaching.css">
+<header><div class="row wide"><a class="seal" href="/">明</a><b>明证　/　教师审定</b><small>1.7</small>
+<a class="push" href="atlas.html">证据图谱 ↗</a><a href="flow.html">执行图 ↗</a></div></header>
+<main class="wide">
+<div class="row intro"><div><small>教学研究　 /　 仅限虚构材料</small><h1>规则审定与独立评测</h1></div>
+<label class="push">教师代号　<input id="author" placeholder="如 T01" maxlength="32" autocomplete="off"></label>
+<button id="export">导出审核记录 ↓</button></div>
+<nav class="row"><button data-page="rules">01　规则审定</button><button data-page="blind">02　参考答案</button><button data-page="report">03　评测结果</button></nav>
+<div role="status" id="msg">加载中…</div>
+<section id="rules" hidden>
+<aside><h2>可执行规则</h2><div id="ruleList"></div>
+<p>审核前仅可模拟。教师代号为本人填写，保存后可在执行图中使用通过的版本。</p><a id="flow">前往病例执行图 →</a></aside>
+<article><div class="row"><h2 id="title"></h2><span class="push pill" id="state"></span></div>
+<div id="facts"></div>
+<h3>处理顺序</h3>
+<p>材料超限先转交。证据齐全且同组时采纳，齐全但分组冲突时转交。未知或未确认算缺项，缺项且无冲突时补核。</p>
+<label>分歧兼缺项时<select id="priority"><option value="">请选择</option><option>补核</option><option>转交</option></select></label>
+<details open><summary>版本记录</summary><div id="history"></div></details></article>
+<article><h2>逐项审核</h2><div id="votes"></div>
+<label>依据名称及版次<input id="source" maxlength="500" placeholder="教材或教学规范，填写实际出处"></label>
+<div class="pair"><label>页码或条款<input id="location" maxlength="500"></label><label>对应摘录<input id="excerpt" maxlength="500"></label></div>
+<label>审核理由<textarea id="reason" maxlength="500" placeholder="说明适用范围、修改意见或撤回原因"></textarea></label>
+<div class="row"><button id="approve" class="primary">通过并启用</button><button id="revise">退修</button><button id="withdraw" hidden>撤回版本</button></div>
+<p>通过需四项一致并注明出处。退修无需填写出处。甲乙仅为模拟分组，审定仅适用于教学演示。</p></article></section>
+<section id="blind" hidden>
+<aside><h2>盲评进度</h2><div class="number" id="count"></div><progress id="progress" max="30"></progress>
+<p id="gate"></p><button id="freeze" class="primary">锁定全部参考答案</button></aside>
+<article><small id="sample"></small><h2>问诊原句</h2><blockquote id="quote"></blockquote><div id="values"></div>
+<p>以上为预先构造的字段，舌体色为文字标记。请根据可用证据独立判断，未提供原始图像。</p>
+<fieldset id="answer"><div class="pair"><label>是否冲突<select id="conflict"><option value="">请选择</option><option value="yes">有冲突</option><option value="no">无冲突</option></select></label>
+<label>参考动作<select id="action"><option value="">请选择</option><option>采纳</option><option>补核</option><option>转交</option></select></label></div>
+<label>参考理由<textarea id="note" maxlength="500"></textarea></label>
+<button id="save" class="primary">保存，下一条 →</button></fieldset><p id="saved"></p></article>
+<article><h2>材料清单</h2><div id="numbers"></div><p>绿色为已填写。锁定前可修改，锁定后不能覆盖。系统预测在计分后显示。</p><small id="batch"></small></article></section>
+<section id="report" hidden><article><div class="row"><h2>B17　规则盲评</h2><button class="primary push" id="score">按锁定版本计分</button></div><div id="scores"></div></article>
+<article><h2>T24　问诊抽取对照</h2><p>独立编写的 24 句，48 个字段位置。参考值由开发者预设，未经过教师审定。仅测抽取，未测诊断与带教效率。</p><div id="textMetrics"></div></article></section>
+<footer>本地教学版　·　不得录入真实患者资料。审核记录与答案仅保存在当前服务的数据库中，导出文件请妥善保管。</footer>
+</main><script src="teaching.js"></script></html>

@@ -3,12 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>明证 · 病例执行图</title>
 <link rel="stylesheet" href="flow.css">
-<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.6.5</small><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
+<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.7</small><a href="teaching.html">教师审定 ↗</a><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
 <section id="commands">
 <label>病例 <select id="cases" aria-label="选择病例"></select></label>
 <button id="sample">新建合成示例</button>
 <label>运行记录 <select id="runs" aria-label="运行记录"></select></label>
 <label>新运行目标 <select id="goal" aria-label="新运行目标"></select></label>
+<label>规则 <select id="policy"><option value="">模拟演示</option></select></label>
 <label id="strategy">新运行策略 <select id="mode" aria-label="规划策略"><option value="fixed">固定清单</option><option value="model">27B 受限规划</option></select></label>
 <button id="run" class="primary">开始核查 →</button>
 </section>

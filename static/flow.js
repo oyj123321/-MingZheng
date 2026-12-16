@@ -6,6 +6,12 @@ const ontology=window.MZ_ONTOLOGY
 options('#goal',ontology.active.map(k=>[k,k+' · '+ontology.checks[Number(k.slice(1))-1][0]]).concat([['legacy','1.6 旧版对照']]))
 const wanted=new URLSearchParams(location.search).get('goal')
 if(ontology.active.includes(wanted))$('#goal').value=wanted
+let reviews={}
+function policies(){
+ const v=reviews[$('#goal').value]
+ options('#policy',v?[[v,'教师审核 #'+v],['','模拟演示']]:[['',$('#goal').value==='legacy'?'旧版演示':'模拟演示 · 无已审版']])
+}
+$('#goal').onchange=policies
 const current=()=>cases.find(c=>c.id===Number($('#cases').value))
 const tell=text=>$('#status').textContent=text
 function el(tag,text,parent,cls){
@@ -46,6 +52,7 @@ async function historyFor(){
  history.replaceState(null,'','?case='+c.id+'&goal='+$('#goal').value)
  const data=await api('agent/'+c.id)
  configured=data.configured
+ reviews=data.reviews||{};policies()
  options('#runs',data.runs.length?data.runs.map(r=>[r.id,'#'+r.id+' · v'+r.rev+' · '+when(r.stamp)]):[['','暂无记录']])
  if(data.runs.length)await openRun()
  else tell('仅限虚构资料。'+(configured?'27B 按需加载，首次启动可能需要数分钟。':'当前未配置 27B，可运行固定清单。'))
@@ -118,6 +125,9 @@ function renderPlan(r){
  const node=$('#assessment'),plan=r.plan,state=r.state
  node.hidden=false;node.replaceChildren()
  el('small',plan.goal+'  /  '+plan.name+'　·　'+plan.rule+'　'+plan.version,node)
+ const rev=plan.review
+ el('small',rev?'已审教学规则 #'+rev.id+' · '+rev.author+' · '+state.disposition:'模拟演示 · 未使用教师审定规则',node)
+ if(r.retired)el('p','此审核版已失效，仅供回放。',node)
  el('strong',state.result+(state.conflict&&state.missing.length?' · 已有分歧':''),node)
  for(const f of plan.fields){
   const btn=el('button',f+' '+plan.labels[f]+'　'+(state.groups[f]||'待核'),node,state.groups[f]?'checked':'')
@@ -131,6 +141,12 @@ function renderPlan(r){
  el('p',progress+'。'+(state.missing.length||state.conflict?plan.action+'。':'')+'甲乙为模拟分组，非医学结论。',node)
  const more=el('details','',node)
  el('summary','分组依据及重算记录（'+r.notes.length+'）',more)
+ if(rev){
+  el('div','出处 · '+rev.source+' · '+rev.location,more)
+  el('div','摘录 · '+rev.excerpt,more)
+  el('div','分歧兼缺项 · '+rev.priority+'　审核意见 · '+rev.reason,more)
+  el('small','审核摘要 '+rev.hash,more)
+ }
  el('div','完成条件 · '+plan.required,more)
  for(const f of plan.fields){
   el('div',f+'　'+Object.entries(plan.groups[f]).map(([k,v])=>k+'＝'+v.join('、')).join('　'),more)
@@ -193,7 +209,7 @@ $('#run').onclick=()=>task(async()=>{
  if(record?.stale){await load(c.id);record=null;draw();tell('已载入当前资料，请核对后再点击开始核查');return}
  if(!confirm('确认本次只使用虚构教学素材，已核对当前资料及可用选区？'+(mode==='model'?(configured?'将按需加载本机 27B。':'未配置模型，将使用固定回退。'):'')))return
  tell('正在运行，请勿重复提交。首次加载模型可能需要数分钟。')
- await api('agent/'+c.id,{mode,goal:$('#goal').value,rev:c.rev,confirm:'yes'})
+ await api('agent/'+c.id,{mode,goal:$('#goal').value,...($('#policy').value?{review:$('#policy').value}:{}),rev:c.rev,confirm:'yes'})
  await historyFor()
 })
 $('form').onsubmit=e=>{

@@ -108,7 +108,18 @@ def assess(plan,items,decisions):
     elif missing:out='缺前提 · 待补核'
     elif conflict:out='分组冲突 · 转教师'
     else:out='同组 · '+next(iter(groups.values()))
-    return dict(result=out,missing=missing,groups=groups,values=values,conflict=conflict)
+    state=dict(result=out,missing=missing,groups=groups,values=values,conflict=conflict)
+    if plan.get('review'):
+        # A reviewed teaching route never resolves a disagreement by majority vote.
+        if plan.get('incomplete'):decision='转交'
+        elif conflict and missing:decision=plan['review']['priority']
+        elif missing:decision='补核'
+        elif conflict:decision='转交'
+        else:decision='采纳'
+        state['disposition']=decision
+        if conflict and missing:
+            state['result']='分歧兼缺项 · '+decision
+    return state
 
 def execute(d,blob,policy,goal='A06',*,spec=None,choose=None,available=None,analyze=None):
     plan=compile_goal(SPEC if spec is None else spec,goal)
