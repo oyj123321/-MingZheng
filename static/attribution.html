@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 证据溯源与移除实验</title><link rel="stylesheet" href="teaching.css"><link rel="stylesheet" href="attribution.css">
+<header><div class="row wide"><a class="seal" href="/">明</a><b>明证　/　证据溯源</b><small>1.8</small>
+<a class="push" href="teaching.html">教师审定 ↗</a><a id="back" href="flow.html">病例执行图 ↗</a></div></header>
+<main class="wide">
+<div class="row intro"><div><small>来源核验　 /　 固定证据快照</small><h1>证据溯源与移除实验</h1></div>
+<label class="push">运行记录 <select id="runs"></select></label>
+<button id="export">导出本次记录 ↓</button></div>
+<nav class="row"><button data-tab="origin">01　证据链</button><button data-tab="experiment">02　移除实验</button><button data-tab="summary">03　评测汇总</button></nav>
+<div id="msg" role="status"></div>
+<article id="start" hidden><h2>从一条病例运行记录开始</h2><p>在病例执行图中新建合成示例，运行 A06、A09 或 A10。确认候选后可在这里锁定归因预期。</p><a href="flow.html">打开执行图 →</a></article>
+<section id="origin" hidden>
+<aside><h2 id="rule"></h2><p id="baseline"></p><div id="list"></div><button id="citation">查看规则出处</button><p id="coverage"></p><small id="finger"></small></aside>
+<article><div class="row"><h2 id="heading"></h2><span id="badge" class="push pill"></span></div>
+<div id="photo" hidden><img alt="本次运行的来源图"><div id="roi"></div></div>
+<div id="original"></div><div id="locator"></div><h3>记录路径</h3><div id="chain"></div></article>
+<article><h2>人工核验</h2><p id="hint"></p>
+<form id="check"><label>核验代号<input id="who" maxlength="32" required></label>
+<label>判断<select id="verdict" required><option value="">请选择</option><option>吻合</option><option>不符</option></select></label>
+<label>核验依据<textarea id="reason" required maxlength="500" placeholder="记录实际查到的位置或差异"></textarea></label>
+<button class="primary">追加核验记录</button></form>
+<div id="checks"></div></article>
+</section>
+<section id="experiment" hidden>
+<article><h2>固定基线</h2><div id="full"></div><div id="blocked"></div>
+<p>只移除已保存的证据，不重新调用模型。去舌图、去问诊会移除对应来源全部字段。学生理由只影响规划，作为无关对照。</p>
+<details><summary>怎样判断变化</summary><p>原先齐全、移除后有缺项，记为转待核。甲乙直接互换才算方向翻转。其余字段值、缺项或分歧变化记为候选变化。全部一致才记不变。</p></details>
+<a id="review" href="flow.html">回执行图复核 →</a></article>
+<article><h2 id="step">预先声明变化</h2><form id="declare"><div id="choices"></div>
+<label>预判人代号<input id="author" maxlength="32" required></label>
+<label>预判理由<textarea id="why" maxlength="500" required></textarea></label>
+<button class="primary">锁定预期</button></form>
+<div id="locked"></div><button id="score" class="primary" hidden>执行移除并计分</button>
+<div id="archive"></div></article></section>
+<section id="summary" hidden>
+<article><div class="row"><h2>C　来源核验</h2><button id="download" class="push">导出汇总 ↓</button></div><div id="stats"></div></article>
+<article><h2>D　归因一致性</h2><div id="comparison"></div></article>
+<article id="engineering"><h2>服务器工程对照 · 合成材料</h2><div id="bench"></div></article>
+</section>
+<footer>仅用于虚构教学复盘。定位检查不验证医学内容，移除实验反映固定规则对证据的依赖。导出记录含原句和审核代号，请妥善保管。</footer></main>
+<script src="attribution.js"></script></html>

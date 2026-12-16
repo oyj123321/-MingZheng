@@ -182,7 +182,8 @@ def execute(d,blob,policy,goal='A06',*,spec=None,choose=None,available=None,anal
                     info=analyze(blob,d['roi'],only=task)
                     if info.get('warning'):raise ValueError('图像质量或模型未通过')
                     pred=info['models'][task][0]
-                    add('舌图',names[field],pred['label'],roi=d['roi'],score=pred['score'],
+                    add('舌图',names[field],pred['label'],roi=info.get('roi',d['roi']),score=pred['score'],
+                        input_box=info.get('box'),input_hash=info.get('source'),
                         version=info['version'],digest=info['digests'][task],field=field)
                     if pred['score']<.8:alerts.append(names[field]+' 低分，请核对选区。')
                 except FAILURES:

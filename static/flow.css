@@ -36,3 +36,5 @@ summary{cursor:pointer;color:var(--green)}
 form label[hidden]{display:none}
 #commands{gap:8px}#commands select{font-size:13px}
 #assessment p{margin:5px 0 10px}
+
+#assessment a,#details a{display:inline-block;margin:5px 0;color:#146257;font-weight:600;text-decoration:underline;text-underline-offset:3px}

@@ -1,0 +1,7048 @@
+{
+  "engine": "evidence-removal-1.8.0",
+  "manifest": "cccf5be929d781f587f1465094df2372441a0ce63f48f84707c7b14156a7b427",
+  "ontology": "a8cdf22aa5239c555f66014e36dfb4fd21ea548199b554ffaae54105a7ec3898",
+  "weights": {
+    "E05": "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+    "E07": "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  },
+  "geometry_sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+  "locations": {
+    "image": [
+      60,
+      60
+    ],
+    "text": [
+      40,
+      40
+    ]
+  },
+  "summary": {
+    "all": {
+      "hits": 120,
+      "n": 120,
+      "counts": {
+        "转待核": 36,
+        "候选变化": 20,
+        "方向翻转": 0,
+        "不变": 64
+      }
+    },
+    "key": {
+      "hits": 60,
+      "n": 60,
+      "counts": {
+        "转待核": 36,
+        "候选变化": 20,
+        "方向翻转": 0,
+        "不变": 4
+      }
+    },
+    "absent": {
+      "hits": 20,
+      "n": 20,
+      "counts": {
+        "转待核": 0,
+        "候选变化": 0,
+        "方向翻转": 0,
+        "不变": 20
+      }
+    },
+    "control": {
+      "hits": 40,
+      "n": 40,
+      "counts": {
+        "转待核": 0,
+        "候选变化": 0,
+        "方向翻转": 0,
+        "不变": 40
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              95,
+              35,
+              905,
+              965
+            ],
+            "box": [
+              38,
+              10,
+              362,
+              270
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "现在我有些怕冷",
+            "sha256": "458ba58fb7debf8cc59541ea0550c4f4ef6e770d12095d32770f379a49da91b1"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝热水",
+            "sha256": "458ba58fb7debf8cc59541ea0550c4f4ef6e770d12095d32770f379a49da91b1"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 甲",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E15": "甲",
+          "E16": "甲"
+        },
+        "values": {
+          "E05": "淡白",
+          "E15": "冷感",
+          "E16": "偏温"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏温"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡白"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E15": "甲",
+              "E16": "甲"
+            },
+            "values": {
+              "E05": "淡白",
+              "E15": "冷感",
+              "E16": "偏温"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              97,
+              36,
+              904,
+              963
+            ],
+            "box": [
+              39,
+              10,
+              362,
+              270
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "近来我比较怕热",
+            "sha256": "6d7aec6bbbb855f87e653190ddc2550347d25c458cbaf5da343e0574297fe595"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝热水",
+            "sha256": "6d7aec6bbbb855f87e653190ddc2550347d25c458cbaf5da343e0574297fe595"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E15": "乙",
+          "E16": "甲"
+        },
+        "values": {
+          "E05": "红",
+          "E15": "热感",
+          "E16": "偏温"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "红"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E05": "红",
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              99,
+              37,
+              903,
+              961
+            ],
+            "box": [
+              40,
+              10,
+              361,
+              269
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "近来我比较怕热",
+            "sha256": "7317f544643e96c619caa9b2ca3d4361834ee76498ba761a65fb8dd4e2478476"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝凉水",
+            "sha256": "7317f544643e96c619caa9b2ca3d4361834ee76498ba761a65fb8dd4e2478476"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E15": "乙",
+          "E16": "乙"
+        },
+        "values": {
+          "E05": "淡红",
+          "E15": "热感",
+          "E16": "偏凉"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡红"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E05": "淡红",
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              101,
+              38,
+              902,
+              959
+            ],
+            "box": [
+              40,
+              11,
+              361,
+              269
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "现在我有些怕冷",
+            "sha256": "496ff97bff2019f84e51300db0b48b099fa88a6fe5c47bf2cd14efa4a6591dab"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝凉水",
+            "sha256": "496ff97bff2019f84e51300db0b48b099fa88a6fe5c47bf2cd14efa4a6591dab"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E15": "甲",
+          "E16": "乙"
+        },
+        "values": {
+          "E05": "绛",
+          "E15": "冷感",
+          "E16": "偏凉"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "绛"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E15": "甲",
+              "E16": "乙"
+            },
+            "values": {
+              "E05": "绛",
+              "E15": "冷感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              103,
+              39,
+              901,
+              957
+            ],
+            "box": [
+              41,
+              11,
+              360,
+              268
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "近来我比较怕热",
+            "sha256": "8feeead7dd04313315443afd781a5956cc7bbb02b1256b02a8cd5df425461dda"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝凉水",
+            "sha256": "8feeead7dd04313315443afd781a5956cc7bbb02b1256b02a8cd5df425461dda"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E15": "乙",
+          "E16": "乙"
+        },
+        "values": {
+          "E05": "淡白",
+          "E15": "热感",
+          "E16": "偏凉"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡白"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E05": "淡白",
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              105,
+              40,
+              900,
+              955
+            ],
+            "box": [
+              42,
+              11,
+              360,
+              267
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "近来我比较怕热",
+            "sha256": "25fd03153999d843272d99b61334374e5491cf7c4cf6ed530d3d4fc9a7388e36"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝热水",
+            "sha256": "25fd03153999d843272d99b61334374e5491cf7c4cf6ed530d3d4fc9a7388e36"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E15": "乙",
+          "E16": "甲"
+        },
+        "values": {
+          "E05": "红",
+          "E15": "热感",
+          "E16": "偏温"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "红"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E05": "红",
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              107,
+              41,
+              899,
+              953
+            ],
+            "box": [
+              43,
+              11,
+              360,
+              267
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "现在我有些怕冷",
+            "sha256": "c089ab7dcde22c9e6319c581ed3ca05af905445945bbb34a98ee957cf33af757"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝热水",
+            "sha256": "c089ab7dcde22c9e6319c581ed3ca05af905445945bbb34a98ee957cf33af757"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 甲",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E15": "甲",
+          "E16": "甲"
+        },
+        "values": {
+          "E05": "淡红",
+          "E15": "冷感",
+          "E16": "偏温"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏温"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡红"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E15": "甲",
+              "E16": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E15": "冷感",
+              "E16": "偏温"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              109,
+              42,
+              898,
+              951
+            ],
+            "box": [
+              44,
+              12,
+              359,
+              266
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "近来我比较怕热",
+            "sha256": "a970c78c41554247d4eee373e4c43aaf8e2b05cc99233ece456bf740a8c06e4c"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝凉水",
+            "sha256": "a970c78c41554247d4eee373e4c43aaf8e2b05cc99233ece456bf740a8c06e4c"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 乙",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E15": "乙",
+          "E16": "乙"
+        },
+        "values": {
+          "E05": "绛",
+          "E15": "热感",
+          "E16": "偏凉"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "绛"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 乙",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E05": "绛",
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              111,
+              43,
+              897,
+              949
+            ],
+            "box": [
+              44,
+              12,
+              359,
+              266
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 6,
+            "end": 13,
+            "quote": "近来我比较怕热",
+            "sha256": "d79790df089edcf04564657e3b7b253672e3f54f99a6bfa00267437cc4cd1fb2"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 14,
+            "end": 20,
+            "quote": "我喜欢喝凉水",
+            "sha256": "d79790df089edcf04564657e3b7b253672e3f54f99a6bfa00267437cc4cd1fb2"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E15": "乙",
+          "E16": "乙"
+        },
+        "values": {
+          "E05": "淡白",
+          "E15": "热感",
+          "E16": "偏凉"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡白"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E05": "淡白",
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              113,
+              44,
+              896,
+              947
+            ],
+            "box": [
+              45,
+              12,
+              358,
+              265
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "现在我有些怕冷",
+            "sha256": "d9913895a06dff45ef254ec41abf0e3bc355bf693568e9b407218861c9aae78a"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "d9913895a06dff45ef254ec41abf0e3bc355bf693568e9b407218861c9aae78a"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E15": "甲",
+          "E16": "乙"
+        },
+        "values": {
+          "E05": "红",
+          "E15": "冷感",
+          "E16": "偏凉"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "红"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E15": "甲",
+              "E16": "乙"
+            },
+            "values": {
+              "E05": "红",
+              "E15": "冷感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              115,
+              45,
+              895,
+              945
+            ],
+            "box": [
+              46,
+              13,
+              358,
+              265
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "a5f9fc1d8c6443960cb9f6025d3fe8dc5ba5eb0bc136fb27044298936eedd569"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝热水",
+            "sha256": "a5f9fc1d8c6443960cb9f6025d3fe8dc5ba5eb0bc136fb27044298936eedd569"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E15": "乙",
+          "E16": "甲"
+        },
+        "values": {
+          "E05": "淡红",
+          "E15": "热感",
+          "E16": "偏温"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡红"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              117,
+              46,
+              894,
+              943
+            ],
+            "box": [
+              47,
+              13,
+              358,
+              264
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "18f0b151bb5919b65df630bc097f6f9fca160607b5f2e4895045f83ad11539f3"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝热水",
+            "sha256": "18f0b151bb5919b65df630bc097f6f9fca160607b5f2e4895045f83ad11539f3"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E15": "乙",
+          "E16": "甲"
+        },
+        "values": {
+          "E05": "绛",
+          "E15": "热感",
+          "E16": "偏温"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "绛"
+            },
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E15": "乙",
+              "E16": "甲"
+            },
+            "values": {
+              "E05": "绛",
+              "E15": "热感",
+              "E16": "偏温"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 2,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              119,
+              47,
+              893,
+              941
+            ],
+            "box": [
+              48,
+              13,
+              357,
+              263
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "现在我有些怕冷",
+            "sha256": "3c49b9fdb7a06da23217efe99a5178efbd709ee4092f0f5a72d3b0f90e29ae2b"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "3c49b9fdb7a06da23217efe99a5178efbd709ee4092f0f5a72d3b0f90e29ae2b"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E15": "甲",
+          "E16": "乙"
+        },
+        "values": {
+          "E15": "冷感",
+          "E16": "偏凉"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E15",
+              "E16"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏凉"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              121,
+              48,
+              892,
+              939
+            ],
+            "box": [
+              48,
+              13,
+              357,
+              263
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "0c4e57692c3d116c871fefe11cdaa0b7f8db7668289f8d7f164a4602995558b2"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "0c4e57692c3d116c871fefe11cdaa0b7f8db7668289f8d7f164a4602995558b2"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E15": "乙",
+          "E16": "乙"
+        },
+        "values": {
+          "E15": "热感",
+          "E16": "偏凉"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E15",
+              "E16"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              123,
+              49,
+              891,
+              937
+            ],
+            "box": [
+              49,
+              14,
+              356,
+              262
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "1cfab97b7ea92a553792a60c3d2bcb8c8c1f6727f858d8664c4ab4e6d45d59a1"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "1cfab97b7ea92a553792a60c3d2bcb8c8c1f6727f858d8664c4ab4e6d45d59a1"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E15": "乙",
+          "E16": "乙"
+        },
+        "values": {
+          "E15": "热感",
+          "E16": "偏凉"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E15",
+              "E16"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "乙",
+              "E16": "乙"
+            },
+            "values": {
+              "E15": "热感",
+              "E16": "偏凉"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S16",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              125,
+              50,
+              890,
+              935
+            ],
+            "box": [
+              50,
+              14,
+              356,
+              262
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "现在我有些怕冷",
+            "sha256": "81994585b2f7c0c44ccb3753b9ec5493de1a895eca7dab7d717110c1d3e64b2a"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝热水",
+            "sha256": "81994585b2f7c0c44ccb3753b9ec5493de1a895eca7dab7d717110c1d3e64b2a"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E15": "甲",
+          "E16": "甲"
+        },
+        "values": {
+          "E15": "冷感",
+          "E16": "偏温"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏温"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E15",
+              "E16"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E15": "甲",
+              "E16": "甲"
+            },
+            "values": {
+              "E15": "冷感",
+              "E16": "偏温"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              127,
+              51,
+              889,
+              933
+            ],
+            "box": [
+              51,
+              14,
+              356,
+              261
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "12ebf894fbfa35aed6331ebbb5c5482e60de7f6416920c994986acd2fc01708d"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝热水",
+            "sha256": "12ebf894fbfa35aed6331ebbb5c5482e60de7f6416920c994986acd2fc01708d"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E16"
+        ],
+        "groups": {
+          "E05": "甲",
+          "E15": "乙"
+        },
+        "values": {
+          "E05": "淡白",
+          "E15": "热感"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E16"
+            ],
+            "groups": {
+              "E15": "乙"
+            },
+            "values": {
+              "E15": "热感"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡白"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲",
+              "E15": "乙"
+            },
+            "values": {
+              "E05": "淡白",
+              "E15": "热感"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S18",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              129,
+              52,
+              888,
+              931
+            ],
+            "box": [
+              52,
+              15,
+              355,
+              261
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "82eb5ac32178fabff76d4e51563940217b6677215c8923d91e6a75295700b0cc"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "82eb5ac32178fabff76d4e51563940217b6677215c8923d91e6a75295700b0cc"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E16"
+        ],
+        "groups": {
+          "E05": "乙",
+          "E15": "乙"
+        },
+        "values": {
+          "E05": "红",
+          "E15": "热感"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E16"
+            ],
+            "groups": {
+              "E15": "乙"
+            },
+            "values": {
+              "E15": "热感"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "红"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙",
+              "E15": "乙"
+            },
+            "values": {
+              "E05": "红",
+              "E15": "热感"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              131,
+              53,
+              887,
+              929
+            ],
+            "box": [
+              52,
+              15,
+              355,
+              260
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "现在我有些怕冷",
+            "sha256": "cc31d318f00c7acb5754216f5b696d530978a31863fbb5c93ff114735ca367a7"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "cc31d318f00c7acb5754216f5b696d530978a31863fbb5c93ff114735ca367a7"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E16"
+        ],
+        "groups": {
+          "E05": "甲",
+          "E15": "甲"
+        },
+        "values": {
+          "E05": "淡红",
+          "E15": "冷感"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E16"
+            ],
+            "groups": {
+              "E15": "甲"
+            },
+            "values": {
+              "E15": "冷感"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲"
+            },
+            "values": {
+              "E05": "淡红"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E16"
+            ],
+            "groups": {
+              "E05": "甲",
+              "E15": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E15": "冷感"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S20",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              133,
+              54,
+              886,
+              927
+            ],
+            "box": [
+              53,
+              15,
+              354,
+              260
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E15",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 7,
+            "end": 14,
+            "quote": "近来我比较怕热",
+            "sha256": "8e6ec9f1613102c7eacf707e158c535b18628317e2798321af71281b55a3720a"
+          }
+        },
+        {
+          "field": "E16",
+          "hit": true,
+          "locator": {
+            "kind": "text",
+            "start": 15,
+            "end": 21,
+            "quote": "我喜欢喝凉水",
+            "sha256": "8e6ec9f1613102c7eacf707e158c535b18628317e2798321af71281b55a3720a"
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E16"
+        ],
+        "groups": {
+          "E05": "乙",
+          "E15": "乙"
+        },
+        "values": {
+          "E05": "绛",
+          "E15": "热感"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E16"
+            ],
+            "groups": {
+              "E15": "乙"
+            },
+            "values": {
+              "E15": "热感"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [
+            "E002",
+            "E003"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E15",
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙"
+            },
+            "values": {
+              "E05": "绛"
+            },
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E16"
+            ],
+            "groups": {
+              "E05": "乙",
+              "E15": "乙"
+            },
+            "values": {
+              "E05": "绛",
+              "E15": "热感"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "key": {
+          "hits": 2,
+          "n": 2,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 2,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 0,
+          "n": 0,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S21",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              135,
+              55,
+              885,
+              925
+            ],
+            "box": [
+              54,
+              15,
+              354,
+              259
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              135,
+              55,
+              885,
+              925
+            ],
+            "box": [
+              54,
+              15,
+              354,
+              259
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 甲",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "淡白",
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡白",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡白",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S22",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              137,
+              56,
+              884,
+              923
+            ],
+            "box": [
+              55,
+              16,
+              354,
+              258
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              137,
+              56,
+              884,
+              923
+            ],
+            "box": [
+              55,
+              16,
+              354,
+              258
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 乙",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E07": "乙"
+        },
+        "values": {
+          "E05": "红",
+          "E07": "黄"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "同组 · 乙",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "红",
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 乙",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "红",
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S23",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              139,
+              57,
+              883,
+              921
+            ],
+            "box": [
+              56,
+              16,
+              353,
+              258
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              139,
+              57,
+              883,
+              921
+            ],
+            "box": [
+              56,
+              16,
+              353,
+              258
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 甲",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "淡红",
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S24",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              141,
+              58,
+              882,
+              919
+            ],
+            "box": [
+              56,
+              16,
+              353,
+              257
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              141,
+              58,
+              882,
+              919
+            ],
+            "box": [
+              56,
+              16,
+              353,
+              257
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "绛",
+          "E07": "白"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "绛",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "绛",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S25",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              143,
+              59,
+              881,
+              917
+            ],
+            "box": [
+              57,
+              17,
+              352,
+              257
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              143,
+              59,
+              881,
+              917
+            ],
+            "box": [
+              57,
+              17,
+              352,
+              257
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E07": "乙"
+        },
+        "values": {
+          "E05": "淡白",
+          "E07": "黄"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "淡白",
+              "E07": "黄"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "淡白",
+              "E07": "黄"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S26",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              145,
+              60,
+              880,
+              915
+            ],
+            "box": [
+              58,
+              17,
+              352,
+              256
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              145,
+              60,
+              880,
+              915
+            ],
+            "box": [
+              58,
+              17,
+              352,
+              256
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "红",
+          "E07": "白"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "红",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "红",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S27",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              147,
+              61,
+              879,
+              913
+            ],
+            "box": [
+              59,
+              17,
+              352,
+              256
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              147,
+              61,
+              879,
+              913
+            ],
+            "box": [
+              59,
+              17,
+              352,
+              256
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 甲",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "淡红",
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡红",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S28",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              149,
+              62,
+              878,
+              911
+            ],
+            "box": [
+              60,
+              17,
+              351,
+              255
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              149,
+              62,
+              878,
+              911
+            ],
+            "box": [
+              60,
+              17,
+              351,
+              255
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 乙",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E07": "乙"
+        },
+        "values": {
+          "E05": "绛",
+          "E07": "黄"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "同组 · 乙",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "绛",
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 乙",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "绛",
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S29",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              151,
+              63,
+              877,
+              909
+            ],
+            "box": [
+              60,
+              18,
+              351,
+              255
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              151,
+              63,
+              877,
+              909
+            ],
+            "box": [
+              60,
+              18,
+              351,
+              255
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "同组 · 甲",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "淡白",
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡白",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "同组 · 甲",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "淡白",
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S30",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              153,
+              64,
+              876,
+              907
+            ],
+            "box": [
+              61,
+              18,
+              350,
+              254
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              153,
+              64,
+              876,
+              907
+            ],
+            "box": [
+              61,
+              18,
+              350,
+              254
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "红",
+          "E07": "白"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "红",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "红",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S31",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              155,
+              65,
+              875,
+              905
+            ],
+            "box": [
+              62,
+              18,
+              350,
+              253
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              155,
+              65,
+              875,
+              905
+            ],
+            "box": [
+              62,
+              18,
+              350,
+              253
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "甲",
+          "E07": "乙"
+        },
+        "values": {
+          "E05": "淡红",
+          "E07": "黄"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "淡红",
+              "E07": "黄"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "甲",
+              "E07": "乙"
+            },
+            "values": {
+              "E05": "淡红",
+              "E07": "黄"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S32",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              157,
+              66,
+              874,
+              903
+            ],
+            "box": [
+              63,
+              18,
+              350,
+              253
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              157,
+              66,
+              874,
+              903
+            ],
+            "box": [
+              63,
+              18,
+              350,
+              253
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "分组冲突 · 转教师",
+        "missing": [],
+        "groups": {
+          "E05": "乙",
+          "E07": "甲"
+        },
+        "values": {
+          "E05": "绛",
+          "E07": "白"
+        },
+        "conflict": true
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "转待核",
+          "actual": "转待核",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "绛",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "分组冲突 · 转教师",
+            "missing": [],
+            "groups": {
+              "E05": "乙",
+              "E07": "甲"
+            },
+            "values": {
+              "E05": "绛",
+              "E07": "白"
+            },
+            "conflict": true
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 1,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S33",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              159,
+              67,
+              873,
+              901
+            ],
+            "box": [
+              64,
+              19,
+              349,
+              252
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              159,
+              67,
+              873,
+              901
+            ],
+            "box": [
+              64,
+              19,
+              349,
+              252
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "甲"
+        },
+        "values": {
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S34",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              161,
+              68,
+              872,
+              899
+            ],
+            "box": [
+              64,
+              19,
+              349,
+              252
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              161,
+              68,
+              872,
+              899
+            ],
+            "box": [
+              64,
+              19,
+              349,
+              252
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "乙"
+        },
+        "values": {
+          "E07": "黄"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "乙"
+            },
+            "values": {
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "乙"
+            },
+            "values": {
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S35",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              163,
+              69,
+              871,
+              897
+            ],
+            "box": [
+              65,
+              19,
+              348,
+              251
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              163,
+              69,
+              871,
+              897
+            ],
+            "box": [
+              65,
+              19,
+              348,
+              251
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "甲"
+        },
+        "values": {
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S36",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              165,
+              70,
+              870,
+              895
+            ],
+            "box": [
+              66,
+              20,
+              348,
+              251
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              165,
+              70,
+              870,
+              895
+            ],
+            "box": [
+              66,
+              20,
+              348,
+              251
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "甲"
+        },
+        "values": {
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S37",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              167,
+              71,
+              869,
+              893
+            ],
+            "box": [
+              67,
+              20,
+              348,
+              250
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              167,
+              71,
+              869,
+              893
+            ],
+            "box": [
+              67,
+              20,
+              348,
+              250
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "乙"
+        },
+        "values": {
+          "E07": "黄"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "乙"
+            },
+            "values": {
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "乙"
+            },
+            "values": {
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S38",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              169,
+              72,
+              868,
+              891
+            ],
+            "box": [
+              68,
+              20,
+              347,
+              249
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              169,
+              72,
+              868,
+              891
+            ],
+            "box": [
+              68,
+              20,
+              347,
+              249
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "甲"
+        },
+        "values": {
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S39",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              171,
+              73,
+              867,
+              889
+            ],
+            "box": [
+              68,
+              20,
+              347,
+              249
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              171,
+              73,
+              867,
+              889
+            ],
+            "box": [
+              68,
+              20,
+              347,
+              249
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "甲"
+        },
+        "values": {
+          "E07": "白"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "甲"
+            },
+            "values": {
+              "E07": "白"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "S40",
+      "sources": [
+        {
+          "field": "E05",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              173,
+              74,
+              866,
+              887
+            ],
+            "box": [
+              69,
+              21,
+              346,
+              248
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        },
+        {
+          "field": "E07",
+          "hit": true,
+          "locator": {
+            "kind": "image",
+            "roi": [
+              173,
+              74,
+              866,
+              887
+            ],
+            "box": [
+              69,
+              21,
+              346,
+              248
+            ],
+            "sha256": "0f285437e34e5ff1f9e3c50750dd15b1987f048b4a041a866f468e8640c2b7e8",
+            "size": [
+              400,
+              280
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "result": "缺前提 · 待补核",
+        "missing": [
+          "E05"
+        ],
+        "groups": {
+          "E07": "乙"
+        },
+        "values": {
+          "E07": "黄"
+        },
+        "conflict": false
+      },
+      "arms": [
+        {
+          "target": "image",
+          "removed": [
+            "E001",
+            "E002"
+          ],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05",
+              "E07"
+            ],
+            "groups": {},
+            "values": {},
+            "conflict": false
+          },
+          "expected": "候选变化",
+          "actual": "候选变化",
+          "hit": true
+        },
+        {
+          "target": "text",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "乙"
+            },
+            "values": {
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        },
+        {
+          "target": "student",
+          "removed": [],
+          "state": {
+            "result": "缺前提 · 待补核",
+            "missing": [
+              "E05"
+            ],
+            "groups": {
+              "E07": "乙"
+            },
+            "values": {
+              "E07": "黄"
+            },
+            "conflict": false
+          },
+          "expected": "不变",
+          "actual": "不变",
+          "hit": true
+        }
+      ],
+      "summary": {
+        "all": {
+          "hits": 3,
+          "n": 3,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 2
+          }
+        },
+        "key": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 1,
+            "方向翻转": 0,
+            "不变": 0
+          }
+        },
+        "absent": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        },
+        "control": {
+          "hits": 1,
+          "n": 1,
+          "counts": {
+            "转待核": 0,
+            "候选变化": 0,
+            "方向翻转": 0,
+            "不变": 1
+          }
+        }
+      }
+    }
+  ]
+}

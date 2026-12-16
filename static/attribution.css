@@ -1,0 +1,11 @@
+#experiment{grid-template-columns:34fr 66fr}#summary{grid-template-columns:1fr 1fr}#engineering{grid-column:1/-1}
+#runs{display:inline-block;width:auto;max-width:min(65vw,430px)}#list button,#citation{width:100%;margin-bottom:8px;text-align:left}#list small{display:block}
+#badge.bad,.warn{color:#8b451b;background:#fff1db}
+#photo{position:relative;margin:14px auto 6px;max-width:430px;overflow:hidden;border-radius:10px}
+#photo img{display:block;width:100%}#roi{position:absolute;border:2px solid #ffdd6e;box-shadow:0 0 0 500px #071b1b75}
+#original{white-space:pre-wrap;margin:15px 0;line-height:2}mark{background:#ffe0a1;padding:3px 0}
+#locator small,#finger{display:block;overflow-wrap:anywhere}#chain .line b{min-width:65px}#chain .line{align-items:start}
+#choices select{width:145px;margin:0}#review{display:block;margin-top:18px}.scoreline{font-size:18px;font-weight:600;color:#125e52}
+#locked .line{flex-wrap:wrap}#locked details p{margin:4px 0}#checks .info{white-space:pre-wrap}#list button.active,#citation.active{border-left:4px solid var(--green)}
+#summary summary{margin-bottom:10px}#stats button{margin:3px}#comparison .line small{white-space:normal}
+@media(max-width:850px){#experiment,#summary{grid-template-columns:1fr}#runs{width:100%;max-width:100%}.intro label{min-width:0;max-width:100%}}

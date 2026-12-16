@@ -6,6 +6,7 @@ const ontology=window.MZ_ONTOLOGY
 options('#goal',ontology.active.map(k=>[k,k+' · '+ontology.checks[Number(k.slice(1))-1][0]]).concat([['legacy','1.6 旧版对照']]))
 const wanted=new URLSearchParams(location.search).get('goal')
 if(ontology.active.includes(wanted))$('#goal').value=wanted
+let firstRun=new URLSearchParams(location.search).get('run')
 let reviews={}
 function policies(){
  const v=reviews[$('#goal').value]
@@ -54,6 +55,8 @@ async function historyFor(){
  configured=data.configured
  reviews=data.reviews||{};policies()
  options('#runs',data.runs.length?data.runs.map(r=>[r.id,'#'+r.id+' · v'+r.rev+' · '+when(r.stamp)]):[['','暂无记录']])
+ if(firstRun&&data.runs.some(r=>String(r.id)===firstRun))$('#runs').value=firstRun
+ firstRun=null
  if(data.runs.length)await openRun()
  else tell('仅限虚构资料。'+(configured?'27B 按需加载，首次启动可能需要数分钟。':'当前未配置 27B，可运行固定清单。'))
 }
@@ -76,6 +79,8 @@ function focusItem(item){
  el('strong',item.kind+' · '+item.value,d)
  if(item.field){
   addRow(d,'字段与当前采用值',item.field+' · '+(r.effective[item.id]||'未采用'))
+  const link=el('a','追溯本条证据 ↗',d)
+  link.href='attribution.html?run='+r.id+'&item='+item.id
   if(item.method)addRow(d,'结构化抽取',({model:'模型选项',lexical:'词表',fallback:'词表回退'})[item.method])
  }
  if(item.flags)addRow(d,'问诊语境',item.flags.join(' · '))
@@ -139,6 +144,8 @@ function renderPlan(r){
  }
  const progress='已满足 '+(plan.fields.length-state.missing.length)+' / '+plan.fields.length+' 项'
  el('p',progress+'。'+(state.missing.length||state.conflict?plan.action+'。':'')+'甲乙为模拟分组，非医学结论。',node)
+ const experiment=el('a','锁定预期与移除实验 →',node)
+ experiment.href='attribution.html?run='+r.id+'&tab=experiment'
  const more=el('details','',node)
  el('summary','分组依据及重算记录（'+r.notes.length+'）',more)
  if(rev){
@@ -159,6 +166,7 @@ function draw(){
  $('#photo').hidden=true
  $('#assessment').hidden=true
  const r=record,c=current()
+ $('#provenance').href=r?.plan?'attribution.html?run='+r.id:'attribution.html'
  for(const id of ['plot','details','alerts','notes','stats','loc'])$('#'+id).replaceChildren()
  $('form').hidden=true
  if(!c)return
