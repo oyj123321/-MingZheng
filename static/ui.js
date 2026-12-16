@@ -169,7 +169,7 @@ async function finish(){
 function render(){
  if(running){clearInterval(interval);sessionScreen();return}
  $('nav').hidden=false;$('nav').style.display=''
- $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评','科研评测','舌象复核'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')+btn('证据图谱 ↗',"location.href='/static/atlas.html'",'')
+ $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评','科研评测','舌象复核'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')+btn('证据图谱 ↗',"location.href='/static/atlas.html'",'')+btn('执行图 ↗',"location.href='/static/flow.html?case="+id+"'",'')
  if(tab===6){coatPage();return}
  if(tab===5){researchPage();return}
  if(tab===4){blindPage();return}

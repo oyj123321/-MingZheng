@@ -1,0 +1,159 @@
+const $=s=>document.querySelector(s)
+const labels={fixed:'固定顺序',forced:'单一动作',model:'模型选择',fallback:'固定回退'}
+let cases=[],record,selected,configured=false,busy=false
+const when=t=>new Date(t*1000).toLocaleString('zh-CN',{hour12:false})
+const current=()=>cases.find(c=>c.id===Number($('#cases').value))
+const tell=text=>$('#status').textContent=text
+function el(tag,text,parent,cls){
+ const x=document.createElement(tag)
+ x.textContent=text
+ if(cls)x.className=cls
+ parent.append(x);return x
+}
+function options(sel,list){
+ $(sel).replaceChildren(...list.map(([id,label])=>new Option(label,id)))
+}
+async function api(path,body){
+ const res=await fetch('/api/'+path,body?{method:'POST',headers:{'X-MZ':'local'},body:new URLSearchParams(body)}:{})
+ if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'读取失败，请刷新页面')
+ return res.json()
+}
+async function task(fn){
+ if(busy)return
+ busy=true
+ const controls=Array.from(document.querySelectorAll('button,select,textarea,input'))
+ controls.forEach(b=>b.disabled=true)
+ try{await fn()}catch(e){tell(e.message)}finally{
+  busy=false;controls.forEach(b=>b.disabled=false)
+  $('#run').disabled=!current()
+ }
+}
+async function load(id){
+ cases=(await api('data')).cases
+ options('#cases',cases.map(c=>[c.id,'#'+c.id+'　'+c.name+' · v'+c.rev]))
+ if(cases.some(c=>c.id===id))$('#cases').value=id
+ await historyFor()
+}
+async function historyFor(){
+ record=null;selected=null
+ draw()
+ const c=current()
+ if(!c)return
+ history.replaceState(null,'','?case='+c.id)
+ const data=await api('agent/'+c.id)
+ configured=data.configured
+ options('#runs',data.runs.length?data.runs.map(r=>[r.id,'#'+r.id+' · v'+r.rev+' · '+when(r.stamp)]):[['','暂无记录']])
+ if(data.runs.length)await openRun()
+ else tell('仅限虚构资料。'+(configured?'27B 按需加载，首次启动可能需要数分钟。':'当前未配置 27B，可运行固定清单。'))
+}
+async function openRun(){
+ record=await api('trace/'+$('#runs').value)
+ selected=record.items.find(e=>e.kind==='首项补核')||record.items[0]
+ draw()
+}
+function addRow(parent,name,value){
+ const box=el('div','',parent)
+ el('small',name,box);el('span',value,box)
+}
+function focusItem(item){
+ selected=item
+ const r=record,s=r.steps.find(x=>x.action===item.action)
+ const d=$('#details')
+ d.replaceChildren()
+ el('small',item.id+'　/　'+item.source,d)
+ el('strong',item.kind+' · '+item.value,d)
+ if(item.flags)addRow(d,'问诊语境',item.flags.join(' · '))
+ if(item.version)addRow(d,'抽取器',item.version)
+ if(item.score!==undefined)addRow(d,'候选分数（非可靠度）',item.score.toFixed(4))
+ if(item.digest)addRow(d,'权重 SHA-256',item.digest)
+ if(item.roi)addRow(d,'选区 · 千分比坐标',item.roi.join(' / '))
+ addRow(d,'动作依据',labels[s.method]+' · '+s.title)
+ if(s.meta.model)addRow(d,'规划模型',s.meta.model+' · '+s.meta.tokens+' tokens')
+ if(s.meta.reason)addRow(d,'回退原因',s.meta.reason)
+ addRow(d,'当步允许动作',s.options.map(k=>r.tools[k]).join(' / '))
+ $('#photo').classList.toggle('active',!!item.roi)
+ const text=r.origin.text, node=$('#text')
+ node.textContent=text
+ $('#loc').textContent=''
+ if(item.start!==undefined){
+  const a=Array.from(text)
+  node.textContent=a.slice(0,item.start).join('')
+  el('mark',a.slice(item.start,item.end).join(''),node)
+  node.append(a.slice(item.end).join(''))
+  $('#loc').textContent='原文区间 ['+item.start+', '+item.end+')'
+ }
+ for(const b of document.querySelectorAll('.item'))b.classList.toggle('active',b.dataset.id===item.id)
+ for(const ref of item.refs||[]){
+  const b=el('button','查 '+ref,d)
+  b.onclick=()=>focusItem(r.items.find(x=>x.id===ref))
+ }
+ $('form').hidden=r.stale
+ $('textarea').value=''
+ $('#decision').value='确认'
+ $('#notes').replaceChildren()
+ for(const n of r.notes.filter(n=>n.eid===item.id))
+  addRow($('#notes'),when(n.stamp)+' · '+n.who,n.decision+' '+n.note)
+}
+function draw(){
+ $('#photo').hidden=true
+ const r=record,c=current()
+ for(const id of ['plot','details','alerts','notes','stats','loc'])$('#'+id).replaceChildren()
+ $('form').hidden=true
+ if(!c)return
+ const o=r?r.origin:c
+ $('#identity').textContent=o.name+' · v'+(r?r.rev:c.rev)+(o.demo?'（虚构示例）':'')
+ $('#claim').textContent=o.student;$('#text').textContent=o.text
+ $('#photo').hidden=!(o.roi&&c.photo)
+ if(!$('#photo').hidden){
+  $('#photo img').src='/api/photo/'+c.id
+  const [x,y,right,bottom]=o.roi
+  $('#box').style.cssText='left:'+x/10+'%;top:'+y/10+'%;width:'+(right-x)/10+'%;height:'+(bottom-y)/10+'%'
+  $('#photo').classList.remove('active')
+ }
+ if(!r){
+  $('#stats').textContent='核对左侧资料后点击「开始核查」，或新建带图的合成示例。'
+  return
+ }
+ const choices=r.steps.filter(s=>s.method==='model')
+ const fallback=r.steps.some(s=>s.method==='fallback')
+ tell((r.stale?'历史版本只读 · ':'')+'记录 #'+r.id+'　'+when(r.stamp)+'　'+(fallback?'发生固定回退':choices.length?choices[0].meta.model+' 选择 '+choices.length+' 次':'固定清单')+'　/　'+r.result)
+ $('#stats').textContent=r.steps.length+' 步　·　'+r.items.length+' 条记录　·　'+(r.steps.reduce((v,s)=>v+s.ms,0)/1000).toFixed(2)+' 秒（含加载）　·　保存后回放不调用模型'
+ for(const a of r.alerts)el('div',a,$('#alerts'))
+ r.steps.forEach((s,i)=>{
+  const line=el('div','',$('#plot'),'step')
+  const action=el('div','',line,'action '+s.method)
+  el('small','0'+(i+1)+'　'+labels[s.method]+' · '+s.ms+' ms',action)
+  el('b',s.title,action)
+  const branch=el('div','',line,'branch')
+  for(const id of s.evidence){
+   const e=r.items.find(x=>x.id===id)
+   const b=el('button','',el('div','',branch),'item')
+   b.dataset.id=id
+   el('i',id,b);el('b',e.kind,b);el('span',e.value,b)
+   b.onclick=()=>{if(busy)return;focusItem(e);if(innerWidth<1000)$('article').scrollIntoView()}
+  }
+ })
+ focusItem(selected)
+}
+$('#cases').onchange=()=>task(historyFor)
+$('#runs').onchange=()=>task(openRun)
+$('#sample').onclick=()=>task(async()=>load((await api('sandbox',{})).id))
+$('#run').onclick=()=>task(async()=>{
+ const c=current(),mode=$('#mode').value
+ if(record?.stale&&!confirm('当前查看的是历史记录。是否加载最新资料供核查？'))return
+ if(record?.stale){await load(c.id);record=null;draw();tell('已载入当前资料，请核对后再点击开始核查');return}
+ if(!confirm('确认本次只使用虚构教学素材，已核对当前资料及可用选区？'+(mode==='model'?(configured?'将按需加载本机 27B。':'未配置模型，将使用固定回退。'):'')))return
+ tell('正在运行，请勿重复提交。首次加载模型可能需要数分钟。')
+ await api('agent/'+c.id,{mode,rev:c.rev,confirm:'yes'})
+ await historyFor()
+})
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ task(async()=>{
+  const id=selected.id
+  record=await api('trace/'+record.id,{eid:id,who:$('#who').value,decision:$('#decision').value,note:$('textarea').value})
+  focusItem(record.items.find(x=>x.id===id))
+  tell('复核已追加到记录 #'+record.id+' · '+id+'，原始输出保留。')
+ })
+}
+task(()=>load(Number(new URLSearchParams(location.search).get('case'))))
