@@ -26,3 +26,13 @@ dsct01.json
 coat04.json
 coat06*.json
 coat05*.json
+
+*.7z
+*.rar
+*.tar*
+*.xlsx
+*.jpg
+*.jpeg
+*.png
+*.webp
+datasets/

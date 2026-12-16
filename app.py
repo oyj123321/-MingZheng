@@ -154,7 +154,7 @@ def extract():
             return jsonify(mentions=interview.extract(text),version=interview.VERSION)
         except ValueError as err:
             abort(400,description=str(err) if str(err).startswith(('请分段','缺少本机')) else '模型配置或输出异常，请使用词表。')
-        except (OSError,ImportError,RuntimeError,KeyError,MemoryError):
+        except (OSError,ImportError,RuntimeError,KeyError,MemoryError,EOFError):
             abort(400,description='本机语言模型不可用，请检查配置或使用词表。')
     return jsonify(mentions=spans.extract(text),version=spans.VERSION)
 
@@ -304,4 +304,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5185,debug=False)
+    app.run(host='127.0.0.1',port=5186,debug=False)

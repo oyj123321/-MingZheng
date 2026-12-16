@@ -92,10 +92,10 @@ function renderResearch(key,mode='pred'){
  const src=r?`<footer><b>${esc(r.source)}</b>　${r.reference&&r.reference.startsWith('https://doi.org/')?'<a target="_blank" rel="noopener" href="'+esc(r.reference)+'">数据来源 ↗</a>':''}
  <p>${esc(r.model)}　·　${esc(r.created)}　·　数据 SHA-256　${esc(r.sha256.slice(0,12))}…</p></footer>`:''
  const body=key==='live'?localResults(report.live):r?drawRun(key,r,mode):'<p class="box">本机还没有此项报告。请按 RESEARCH.md 准备数据和离线运行结果。</p>'
- $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　08　·　探索性分析</div><h1>科研评测</h1></div>
+ $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　09　·　探索性分析</div><h1>科研评测</h1></div>
  <div class="rSwitch">${btn('导出全部 JSON','reportJSON()')}${r?btn('逐项 CSV ↓','reportCSV()','action'):''}${btn('打印全部报告','printResearch()','primary')}</div></div>
  <div class="rTabs">${Object.entries(titles).map(([k,name])=>btn(name,"renderResearch('"+k+"')",k===key?'selected':'')).join('')}</div>
- <div class="rPrint"><h2>明证 0.8　/　${titles[key]}</h2></div>
+ <div class="rPrint"><h2>明证 0.9　/　${titles[key]}</h2></div>
  ${report.errors.length?'<div class="box">部分结果文件不可读，请重新运行。</div>':''}${body}${src}
  <p class="mut">公开数据与虚构样本分开统计。不同样本是否来自同一对象尚未核实，结果仅供研究讨论，未经临床验证。</p>`
 }
