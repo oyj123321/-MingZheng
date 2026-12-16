@@ -1,0 +1,105 @@
+let report, reportTab='segmentation', reportMode='pred'
+const titles={segmentation:'舌体分割',coating:'苔色分类',stability:'选区敏感性',text:'问诊话题',synthetic:'虚构对照',live:'本机盲评'}
+const pct=x=>x==null?'—':(x*100).toFixed(1)+'%'
+const dec=x=>x==null?'—':x.toFixed(3)
+const cards=items=>'<div class="rStats">'+items.map(([title,value,sub])=>`<div><span>${title}</span><strong>${value}</strong><small>${sub}</small></div>`).join('')+'</div>'
+function rBars(series){
+ return series.map(([label,value,total])=>`<div class="rBar"><span>${esc(label)}</span><div><i style="width:${total?100*value/total:0}%"></i></div><b>${value}</b></div>`).join('')
+}
+function rTable(head,rows,cls=''){
+ return `<div class="scrollR"><table class="${cls}"><thead><tr>${head.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+}
+function matrixView(m){
+ if(!m.n)return '<p>暂无已完成的留出样本。</p>'
+ const rows=m.cells.map((row,i)=>`<tr><th>${esc(m.labels[i])}</th>${row.map((v,j)=>{
+   const p=v/(m.metrics[i].support||1)
+   return `<td style="background:rgba(${i===j?'30,130,111':'205,109,56'},${v ? .12+.48*p : 0})" title="${esc(m.labels[i])} → ${esc(m.columns[j])}　${v} 项">${v||'·'}</td>`
+ }).join('')}</tr>`).join('')
+ return `<div class="rGrid"><section><h3>混淆矩阵</h3><p>行是参考标签，列是预测。颜色深浅按行内占比计算。</p><div class="scrollR"><table class="heat"><thead><tr><th>参考 ↓</th>${m.columns.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div></section>
+ <section><h3>分类明细</h3><p>宏平均只包含有参考样本的类别。分母为零时显示横线。</p>
+ ${rTable(['类别','样本','精确率','召回率','F1'],m.metrics.filter(x=>x.support||x.predicted).map(x=>[x.label,x.support,pct(x.precision),pct(x.recall),dec(x.f1)]))}</section></div>`
+}
+function drawRun(key,r,mode){
+ const s=r.summary
+ if(key==='segmentation'){
+  const groups=[0,0,0,0,0]
+  r.rows.filter(x=>!x.error).forEach(x=>groups[Math.min(4,Math.floor(5*x.dice))]++)
+  return cards([['测试图',s.n,'按文件逐图平均'],['通过筛选',s.accepted+' / '+s.n,pct(s.accepted/s.n)+' 有输出'],['全量 Dice',dec(s.dice),'拒绝计零'],['全量 IoU',dec(s.iou),'拒绝计零']])+
+  `<div class="rGrid"><section><h3>逐图 Dice 分布</h3><p>通过筛选的图片分为五档，拒绝单列。</p>
+   ${rBars(['0 – 0.2','0.2 – 0.4','0.4 – 0.6','0.6 – 0.8','0.8 – 1'].map((x,i)=>[x,groups[i],s.n]).concat([['拒绝输出',s.n-s.accepted,s.n]]))}</section>
+   <section><h3>拒绝原因</h3>${rTable(['筛选条件','张数'],Object.entries(s.errors))}
+   <div class="box">仅通过样本的平均 Dice 为 <b>${dec(s.accepted_dice)}</b>。全量中位数为 ${dec(s.median)}。仅看通过样本会漏掉被拒绝的图片。</div>
+   <p>${s.unique} 个不同图像文件。按公开测试目录配对，参考轮廓灰度阈值为 128。</p></section></div>`
+ }
+ if(key==='stability'){
+  const field=k=>s.paired?pct(s.tasks[k]/s.paired):'—'
+  return cards([['配对完成',s.paired+' / '+s.n,'仅统计两次均有输出'],['舌色一致',field('tongue_color'),'两种选区'],['苔色一致',field('tongue_coat_color'),'两种选区']])+
+   `<section><h3>同一图像，分别使用公开轮廓和模型选区</h3><p>两次都把轮廓外置黑，比较得分最高的类别是否变化。此数据集没有颜色参考标签，无法得知哪个选区更准。</p>
+   ${rTable(['任务','相同','改变','一致比例'],['tongue_color','tongue_coat_color'].map((k,i)=>[i?'苔色':'舌色',s.tasks[k],s.paired-s.tasks[k],field(k)]))}</section>`
+ }
+ const coat=key==='coating', m=coat?s:s[mode]
+ const note=coat?`原始 ${s.total} 张。排除 ${s.skipped.unmapped} 张无法映射和 ${s.skipped.multiple} 张多标注图。映射白、黄，合并灰和黑。以检测标签近似整图标签，${s.rejected} 张未输出计为错误。若全部预测为白色，准确率为 ${pct(s.metrics[0].support/s.n)}。`:
+   key==='text'?`从 ${s.records} 条公开记录中选出 ${s.selected_records} 条，${s.invalid} 条参考格式无法解析。只对原文里能逐字找到且规则可归为单一话题的症状短语测试。映射由项目自定，未评估整段问诊抽取。`:
+   '每类 5 条自编短句，包含其他话题。仅用作功能对照。'
+ return cards([['评测项',m.n,s.unique+' 个不同输入'],['正确',m.correct,'未定按错误计'],['准确率',pct(m.accuracy),'逐项统计'],['宏平均 F1',dec(m.macro),'各类别等权']])+
+ `<div class="box">${note}</div>`+
+ (coat?'':`<div class="rSwitch">${['pred','rule'].map((k,i)=>btn((i?'词表单一命中':'本机 Qwen')+'　'+pct(s[k].accuracy),"renderResearch('"+key+"','"+k+"')",mode===k?'primary':'')).join('')}</div>`)+matrixView(m)
+}
+function localResults(live){
+ return `<section><h3>前两位教师的一致性</h3><p>按教师组合分别计算，第三票不参与。每项剔除无法判断的配对，分母为零时不显示 κ。</p>${live.pairs.length?rTable(['组合','任务','有效 / 双评','一致率','Cohen κ'],live.pairs.flatMap(x=>x.tasks.map((m,i)=>[x.pair,i?'苔色':'舌色',m.n+' / '+x.n,pct(m.rate),dec(m.kappa)]))):'<p class="box">还没有双人标注。请在颜色盲评中添加独立样本。</p>'}
+ ${btn('前往颜色盲评','go(4)','action')}</section>
+ ${Object.entries(live.results).map(([k,m])=>`<section><h3>留出组 · ${k==='tongue_color'?'舌色':'苔色'}　${m.n} / ${live.total}　准确率 ${pct(m.accuracy)}　宏平均 F1 ${dec(m.macro)}</h3>${matrixView(m)}</section>`).join('')}`
+}
+function renderResearch(key,mode='pred'){
+ reportTab=key;reportMode=mode
+ const r=report.runs[key]
+ const src=r?`<footer><b>${esc(r.source)}</b>　${r.reference&&r.reference.startsWith('https://doi.org/')?'<a target="_blank" rel="noopener" href="'+esc(r.reference)+'">数据来源 ↗</a>':''}
+ <p>${esc(r.model)}　·　${esc(r.created)}　·　数据 SHA-256　${esc(r.sha256.slice(0,12))}…</p></footer>`:''
+ const body=key==='live'?localResults(report.live):r?drawRun(key,r,mode):'<p class="box">本机还没有此项报告。请按 RESEARCH.md 准备数据和离线运行结果。</p>'
+ $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　05　·　探索性分析</div><h1>科研评测</h1></div>
+ <div class="rSwitch">${btn('导出全部 JSON','reportJSON()')}${r?btn('逐项 CSV ↓','reportCSV()','action'):''}${btn('打印全部报告','printResearch()','primary')}</div></div>
+ <div class="rTabs">${Object.entries(titles).map(([k,name])=>btn(name,"renderResearch('"+k+"')",k===key?'selected':'')).join('')}</div>
+ <div class="rPrint"><h2>明证 0.5　/　${titles[key]}</h2></div>
+ ${report.errors.length?'<div class="box">部分结果文件不可读，请重新运行。</div>':''}${body}${src}
+ <p class="mut">公开数据与虚构样本分开统计。训练数据重叠情况未知，结果仅供研究讨论，未经临床验证。</p>`
+}
+async function researchPage(){
+ const host=document.createElement('div')
+ host.id='research'
+ root.replaceChildren(host)
+ try{
+  const r=await fetch('/api/research')
+  if(!r.ok)throw Error()
+  const payload=await r.json()
+  if(!host.isConnected)return
+  report=payload
+  renderResearch(reportTab,reportMode)
+ }catch(e){host.textContent='读取报告失败，请检查本机报告文件。'}
+}
+function reportJSON(){saveFile('明证-科研评测.json',JSON.stringify(report,null,2),'application/json')}
+function reportCSV(){
+ const r=report.runs[reportTab],rows=r.rows
+ const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))]
+ const cell=x=>'"'+String(x??'').replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"'
+ saveFile('明证-'+titles[reportTab]+'.csv','\ufeff'+[keys,...rows.map(x=>keys.map(k=>x[k]))].map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+
+function printResearch(){
+ const host=$('research'),previous=[reportTab,reportMode],pages=[]
+ for(const k of Object.keys(titles)){
+  if(k!=='live'&&!report.runs[k])continue
+  renderResearch(k)
+  const page=document.createElement('article')
+  page.innerHTML=host.innerHTML
+  if(k==='text'||k==='synthetic'){
+   const m=report.runs[k].summary
+   page.querySelector('.rGrid').before(Object.assign(document.createElement('p'),{
+    textContent:'Qwen 准确率 '+pct(m.pred.accuracy)+'　/　词表单一命中 '+pct(m.rule.accuracy)+'　·　下表为 Qwen 结果'
+   }))
+  }
+  pages.push(page)
+ }
+ host.replaceChildren(...pages)
+ window.addEventListener('afterprint',()=>renderResearch(...previous),{once:true})
+ window.print()
+}

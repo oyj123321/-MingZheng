@@ -33,8 +33,12 @@ def propose(blob):
     best=1+stats[1:,4].argmax()
     x,y,w,h,area=map(int,stats[best])
     ratio=area/(im.width*im.height)
-    if not .03<=ratio<=.95 or min(w,h)<64:
-        raise ValueError('前景范围异常，请保留手动框选。')
+    if ratio<.03:
+        raise ValueError('前景范围不足 3%')
+    if ratio>.95:
+        raise ValueError('前景范围超过 95%')
+    if min(w,h)<64:
+        raise ValueError('前景范围短边不足 64 像素')
     mask=Image.fromarray((labels==best).astype('uint8')*255)
     roi=[round(v*1000/im.size[i%2]) for i,v in enumerate((x,y,x+w,y+h))]
     digest=hashlib.sha256(blob+mask.tobytes()).hexdigest()

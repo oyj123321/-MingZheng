@@ -2,7 +2,7 @@ import io, os, json, sqlite3, time
 from pathlib import Path
 from flask import Flask, request, abort, jsonify, render_template, send_file, g
 from PIL import Image, ImageOps, ImageDraw
-import vision, spans, interview, segment, blind
+import vision, spans, interview, segment, blind, research
 
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=9*1024*1024,
@@ -210,6 +210,7 @@ def demo_image():
     return buf.getvalue()
 
 blind.install(app,db,image_bytes,demo_image)
+research.install(app,db)
 
 @app.post('/api/sandbox')
 def sandbox():
@@ -290,4 +291,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5181,debug=False)
+    app.run(host='127.0.0.1',port=5182,debug=False)

@@ -8,9 +8,11 @@ import sqlite3
 import time
 from flask import request, abort, jsonify, send_file, Response
 import vision
+from werkzeug.security import generate_password_hash,check_password_hash
 from calibrate import evaluate
 
 SCHEMA="""
+CREATE TABLE IF NOT EXISTS raters(teacher TEXT PRIMARY KEY, verifier TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS samples(
  id INTEGER PRIMARY KEY, group_id TEXT NOT NULL UNIQUE, split TEXT NOT NULL,
  digest TEXT NOT NULL UNIQUE, photo BLOB NOT NULL, prediction TEXT);
@@ -93,9 +95,31 @@ def install(app,db,image_bytes,demo_image):
     def photo_blind(sid):
         return send_file(io.BytesIO(sample(sid)['photo']),mimetype='image/jpeg')
 
+    def password():
+        value=request.form.get('password','')
+        if not 8<=len(value)<=128:
+            abort(400,description='请填写 8 至 128 位本机评审密码。')
+        return value
+
+    @app.post('/api/blind/register')
+    def register():
+        who=code('who')
+        value=password()
+        if value!=request.form.get('repeat'):
+            abort(400,description='两次密码不一致。')
+        try:
+            with db() as con:
+                con.execute('INSERT INTO raters VALUES(?,?)',(who,generate_password_hash(value)))
+        except sqlite3.IntegrityError:
+            abort(409,description='该教师代号已注册。')
+        return jsonify(ok=True)
+
     @app.post('/api/blind/<int:sid>/vote')
     def vote(sid):
         who=code('who')
+        saved=db().execute('SELECT verifier FROM raters WHERE teacher=?',(who,)).fetchone()
+        if not saved or not check_password_hash(saved[0],password()):
+            abort(400,description='请先注册评审账号或检查代号和密码。')
         pair=[request.form.get(k) for k in TASKS]
         if any(x not in vision.TASKS[k][1]+['?'] for k,x in zip(TASKS,pair)):
             abort(400,description='请分别选择两项颜色。')

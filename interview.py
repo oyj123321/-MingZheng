@@ -1,5 +1,6 @@
 """Constrained offline topic suggestion; literal source spans only."""
 import re
+import os
 from functools import lru_cache
 import models, spans, vision
 
@@ -13,6 +14,8 @@ PREFIX=''.join(f'描述：{a}\n类别：{b}\n' for a,b in zip(EXAMPLES,KEYS))
 def load():
     import torch
     torch.set_num_threads(4)
+    # Keep weight conversion synchronous on memory-constrained Windows hosts.
+    os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD","1")
     from transformers import AutoTokenizer, AutoModelForCausalLM
     for key in models.FILES:
         if key.startswith('qwen/'):
@@ -20,7 +23,7 @@ def load():
     folder=vision.DIR/'qwen'
     tok=AutoTokenizer.from_pretrained(folder,local_files_only=True,trust_remote_code=False,padding_side='left')
     net=AutoModelForCausalLM.from_pretrained(folder,local_files_only=True,trust_remote_code=False,
-            dtype=torch.float32,use_safetensors=True,attn_implementation='eager').eval()
+            dtype=torch.float32,disable_mmap=(os.name=='nt'),use_safetensors=True,attn_implementation='eager').eval()
     return tok,net
 
 def classify(lines):

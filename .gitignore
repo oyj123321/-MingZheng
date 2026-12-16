@@ -8,3 +8,11 @@ __pycache__/
 uploads/
 weights/
 *.pth
+
+# Offline benchmark inputs
+*.parquet
+*.jsonl
+*.zip
+*.safetensors
+*.csv
+research-data/

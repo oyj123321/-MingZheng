@@ -69,7 +69,7 @@ async function blindPage(){
     ${btn('＋ 添加独立样本','enroll()','primary')}</div>
     <div class="lab"><div><b>先标注，再运行模型</b><div class="mut">两位老师分开看图。意见不同时请第三人独立判断。仅保留两人完全一致的标签组合。</div></div><span class="pill">全图分类　·　不使用病例框选</span></div>
     <div class="cases">${[['样本总数',queue.length],['待第三人复核',count(x=>x.state==='dispute')],['已排除',count(x=>x.state==='excluded')]].map(([label,n])=>`<div class="case">${label}<b class="kpi">${n}</b></div>`).join('')}</div>
-    <div class="blindGrid"><section class="panel pad"><h2>标注队列</h2>
+    <div class="blindGrid"><section class="panel pad"><div class="between"><h2>标注队列</h2><button onclick="registerRater()">注册评审账号</button></div>
     ${queue.map(x=>`<div class="between rule"><b>图 ${String(x.id).padStart(3,'0')}</b>
     <span class="pill ${x.state==='dispute'?'amber':''}">${blindState[x.state]}</span>
     ${x.state==='ready'?btn('运行分类','scoreSample('+x.id+')','action'):['done','excluded'].includes(x.state)?'<small>已结束</small>':btn('独立标注','vote('+x.id+','+x.count+')')} </div>`).join('')||'<p class="box">还没有独立图片。请添加已裁好的虚构教学图，试跑病例不会计入。</p>'}</section>
@@ -79,7 +79,7 @@ async function blindPage(){
       return `<div class="rule"><div class="between"><b>${label}</b>${done.length?`<a href="/api/blind/${k}.csv">导出 CSV ↓</a>`:''}</div>
       ${!r?'<p>两组均有结果后可计算覆盖率。</p>':r.small_calibration?'<p>校准组不足 9 张，算法会保留全部类别，暂不展示覆盖率。</p>':`<p>候选集包含参考颜色　${r.hits} / ${r.test_n}（${(r.observed_coverage*100).toFixed(1)}%）<br>平均候选数 ${r.mean_size.toFixed(2)}　空集 ${r.empty}　全集 ${r.all_labels}</p>`}</div>`
     }).join('')}
-    <p class="mut">目标覆盖率 90%。结果仅描述已完成且形成共识的样本，不能代表诊断准确率。教师代号不核验身份。</p></section></div>`
+    <p class="mut">目标覆盖率 90%。结果仅描述已完成且形成共识的样本，不能代表诊断准确率。账号只在本机核对，教师资质须由组织者确认。</p></section></div>`
  }catch(err){host.textContent=err.message}
 }
 function enroll(){
@@ -93,7 +93,7 @@ function enroll(){
 }
 function vote(sid,n){
  pop('独立标注 · 图 '+sid,`<img class="sample" src="/api/blind/${sid}/photo" alt="待标注图片"><form>
-  <input type="hidden" name="count" value="${n}"><label>教师代号<input name="who" required maxlength="24" placeholder="如 T01"></label>
+  <input type="hidden" name="count" value="${n}"><label>教师代号<input name="who" required maxlength="24" placeholder="如 T01"></label><label>本机评审密码<input type="password" name="password" autocomplete="off" minlength="8" maxlength="128" required></label>
   <div class="wrap">${blindLabels.map((ls,i)=>`<label>${i?'苔色':'舌色'}<select required name="${i?'tongue_coat_color':'tongue_color'}"><option value="">请选择</option>${ls.map(x=>'<option>'+x+'</option>').join('')}<option value="?">无法判断</option></select></label>`).join('')}</div>
   <p>请独立完成。提交后不可改签。</p><button type="submit" class="primary wide">提交标注</button></form>`)
  bind('/api/blind/'+sid+'/vote',blindPage)
@@ -101,4 +101,9 @@ function vote(sid,n){
 function scoreSample(sid){
  pop('全图分类 · 图 '+sid,'<form><p>参考标签已锁定。使用全图运行两项颜色分类，成功后计入对应分组。</p><button type="submit" class="wide primary">确认运行</button></form>')
  bind('/api/blind/'+sid+'/score',blindPage)
+}
+
+function registerRater(){
+ pop('注册本机评审账号','<form><p>每位老师注册一个代号，投票时单独验证。请使用此练习专用密码。</p><label>教师代号<input name="who" required maxlength="24" placeholder="如 T01"></label><label>评审密码<input type="password" required minlength="8" maxlength="128" name="password" autocomplete="new-password"></label><label>重复密码<input type="password" required minlength="8" maxlength="128" name="repeat" autocomplete="new-password"></label><button class="primary wide" type="submit">注册账号</button></form>')
+ bind('/api/blind/register',blindPage)
 }

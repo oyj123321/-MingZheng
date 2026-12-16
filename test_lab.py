@@ -25,7 +25,8 @@ class LabTests(unittest.TestCase):
         return self.post('blind',group=group,split=split,independent='yes',photo=(b,'img.png'))
 
     def vote(self,sid,n,who,color='红'):
-        return self.post(f'blind/{sid}/vote',who=who,count=n,tongue_color=color,tongue_coat_color='白')
+        self.post('blind/register',who=who,password='test-only',repeat='test-only')
+        return self.post(f'blind/{sid}/vote',who=who,password='test-only',count=n,tongue_color=color,tongue_coat_color='白')
 
     def status(self):
         return self.c.get('/api/blind').json

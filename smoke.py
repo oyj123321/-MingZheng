@@ -111,7 +111,14 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.check('[name=independent]')
     click('确认入库')
     for who in ('T01','T02'):
+        click('注册评审账号')
+        fill('who',who)
+        fill('password','test-only')
+        fill('repeat','test-only')
+        click('注册账号')
+        p.wait_for_selector('dialog',state='hidden')
         click('独立标注')
+        fill('password','test-only')
         fill('who',who)
         p.select_option('[name=tongue_color]','淡红')
         p.select_option('[name=tongue_coat_color]','白')
@@ -124,6 +131,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.wait_for_selector('text=已计入',timeout=30000)
         with p.expect_download() as dl:click('导出 CSV ↓')
         assert 'G001,cal,淡红,' in dl.value.path().read_text('utf-8-sig')
+    click('科研评测')
+    p.wait_for_selector('.rTabs')
+    click('本机盲评')
+    p.wait_for_selector('text=前两位教师的一致性')
+    assert p.locator('#research tbody tr').count()==2
+    with p.expect_download() as dl:click('导出全部 JSON')
+    assert 'test-only' not in dl.value.path().read_text('utf8')
     p.set_viewport_size({'width':390,'height':844})
     assert p.evaluate('document.documentElement.scrollWidth<=390')
     assert not errors,errors

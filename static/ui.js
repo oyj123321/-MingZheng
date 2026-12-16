@@ -38,8 +38,8 @@ function bind(path,next){
  catch(err){if($('error'))$('error').textContent=err.message;else alert(err.message)}
  finally{b.disabled=false}}
 }
-async function load(n){const r=await fetch('/api/data');if(!r.ok)throw Error('加载失败');data=await r.json();id=n||id||data.cases[0].id;render()}
-function go(n){tab=n;step='rule';render()}
+async function load(n){const r=await fetch('/api/data');if(!r.ok)throw Error('加载失败');data=await r.json();id=n||id||data.cases[0].id;if(!n&&location.hash==='#research')tab=5;render()}
+function go(n){history.replaceState(null,'',n===5?'#research':location.pathname);tab=n;step='rule';render()}
 function choose(n){id=Number(n);go(0)}
 function picture(d){
  if(!d.photo)return d.demo?'<div style="max-width:185px;margin:auto">'+drawTongue()+'</div><center class="mut">模拟舌图 · 非照片</center>':'<p>仅文字标注，未附图</p>'
@@ -169,7 +169,8 @@ async function finish(){
 function render(){
  if(running){clearInterval(interval);sessionScreen();return}
  $('nav').hidden=false;$('nav').style.display=''
- $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')
+ $('nav').innerHTML=['病例工作台','评测中心','规则库','审计记录','颜色盲评','科研评测'].map((s,i)=>btn(s,'go('+i+')',i===tab?'on':'')).join('')
+ if(tab===5){researchPage();return}
  if(tab===4){blindPage();return}
  if(!tab){root.innerHTML=workspace();return}
  root.innerHTML=`<div class="between bar"><h1>${['','评测中心','教学规则库','审计记录'][tab]}</h1>${btn('导出无图快照','exportAll()')}</div>`
