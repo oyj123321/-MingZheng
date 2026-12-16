@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p=b.new_page(viewport={'width':1400,'height':930})
     p.set_default_timeout(3500)
     errors=[]
+    p.on('response',lambda r:print('HTTP',r.status,r.url,flush=True) if r.status>=400 else None)
     p.on('pageerror',lambda e:errors.append(str(e)) or print(e))
     p.goto('http://127.0.0.1:'+str(server.server_port))
     def click(s):p.get_by_text(s,exact=True).first.click()
@@ -81,6 +82,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         click('按分割区域分析')
         p.wait_for_selector('.models')
         assert p.evaluate('current().vision.segment.fraction')>0
+        assert 'ROI-02' in p.evaluate('current().vision.segment.method')
+        if app.vision.has_coat():
+            assert 'Coat-02' in p.evaluate('current().vision.version')
+            assert p.evaluate('current().vision.digests.tongue_coat_color')==app.vision.digests()['tongue_coat_color']
         click('重新画框')
         p.wait_for_selector('#draw')
         c=p.locator('#draw').bounding_box()
@@ -94,7 +99,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         assert not p.evaluate('Boolean(current().vision.segment)')
         p.keyboard.press('Escape')
         click('本机模型分句 ↗')
-        p.wait_for_selector('#topicView .mention')
+        p.wait_for_function("document.querySelector('#topicView .mention')!==null || document.querySelector('#topicView')?.innerText.includes('不可用')")
+        assert p.locator('#topicView .mention').count(),p.inner_text('#topicView')
         assert p.locator('#topicView .mention').count()==4
         print(p.locator('#topicView .mention').all_inner_texts(),flush=True)
         p.locator('#topicView .mention').last.click()

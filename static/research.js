@@ -19,16 +19,33 @@ function matrixView(m){
  <section><h3>分类明细</h3><p>宏平均只包含有参考样本的类别。分母为零时显示横线。</p>
  ${rTable(['类别','样本','精确率','召回率','F1'],m.metrics.filter(x=>x.support||x.predicted).map(x=>[x.label,x.support,pct(x.precision),pct(x.recall),dec(x.f1)]))}</section></div>`
 }
+function comparison(s,seg){
+ if(!s.baseline)return ''
+ const b=s.baseline
+ const points=(x,y)=>{const v=(x-y)*100;return (v>=0?'+':'')+v.toFixed(1)+' 个百分点'}
+ const rows=seg?[
+  ['检出率 · IoU ≥ 0.5',pct(b.detected/b.n),pct(s.detected/s.n),points(s.detected/s.n,b.detected/b.n)],
+  ['有输出的图片',b.accepted,s.accepted,'+'+(s.accepted-b.accepted)+' 张'],
+  ['全量 Dice',dec(b.dice),dec(s.dice),dec(s.dice-b.dice)],
+  ['全量 IoU',dec(b.iou),dec(s.iou),dec(s.iou-b.iou)]
+ ]:[
+  ['分类准确率',pct(b.accuracy),pct(s.accuracy),points(s.accuracy,b.accuracy)],
+  ['宏平均 F1',dec(b.macro),dec(s.macro),dec(s.macro-b.macro)],
+  ...s.metrics.map((m,i)=>[m.label+' · 召回率',pct(b.metrics[i].recall),pct(m.recall),points(m.recall,b.metrics[i].recall)])
+ ]
+ return `<section class="beforeAfter"><h3>同一测试集 · 逐图对比</h3>${rTable(['指标','v0.5','v0.6','变化'],rows)}
+ <p>${seg?'检出要求预测轮廓与参考轮廓的交并比至少为 0.5。':'按单目标图片比较苔色首选标签。'}新增达标 ${s.gained} 张，原达标而本版未达标 ${s.lost} 张。</p></section>`
+}
 function drawRun(key,r,mode){
  const s=r.summary
  if(key==='segmentation'){
   const groups=[0,0,0,0,0]
   r.rows.filter(x=>!x.error).forEach(x=>groups[Math.min(4,Math.floor(5*x.dice))]++)
-  return cards([['测试图',s.n,'按文件逐图平均'],['通过筛选',s.accepted+' / '+s.n,pct(s.accepted/s.n)+' 有输出'],['全量 Dice',dec(s.dice),'拒绝计零'],['全量 IoU',dec(s.iou),'拒绝计零']])+
+  return cards([s.detected==null?['测试图',s.n,'按文件逐图平均']:['检出率',pct(s.detected/s.n),s.detected+' / '+s.n+'　IoU ≥ 0.5'],['通过筛选',s.accepted+' / '+s.n,pct(s.accepted/s.n)+' 有输出'],['全量 Dice',dec(s.dice),'拒绝计零'],['全量 IoU',dec(s.iou),'拒绝计零']])+comparison(s,true)+
   `<div class="rGrid"><section><h3>逐图 Dice 分布</h3><p>通过筛选的图片分为五档，拒绝单列。</p>
    ${rBars(['0 – 0.2','0.2 – 0.4','0.4 – 0.6','0.6 – 0.8','0.8 – 1'].map((x,i)=>[x,groups[i],s.n]).concat([['拒绝输出',s.n-s.accepted,s.n]]))}</section>
-   <section><h3>拒绝原因</h3>${rTable(['筛选条件','张数'],Object.entries(s.errors))}
-   <div class="box">仅通过样本的平均 Dice 为 <b>${dec(s.accepted_dice)}</b>。全量中位数为 ${dec(s.median)}。仅看通过样本会漏掉被拒绝的图片。</div>
+   <section><h3>筛选与定位</h3>${Object.keys(s.errors).length?rTable(['筛选条件','张数'],Object.entries(s.errors)):'<p>所有图片均有分割输出。'+(s.detected!=null?'其中 '+(s.n-s.detected)+' 张未达到检出标准。':'')+'</p>'}
+   <div class="box">仅通过样本的平均 Dice 为 <b>${dec(s.accepted_dice)}</b>。全量中位数为 ${dec(s.median)}。检出率仅衡量有目标图片上的定位表现，不能反映无目标图片的误报率。</div>
    <p>${s.unique} 个不同图像文件。按公开测试目录配对，参考轮廓灰度阈值为 128。</p></section></div>`
  }
  if(key==='stability'){
@@ -38,11 +55,12 @@ function drawRun(key,r,mode){
    ${rTable(['任务','相同','改变','一致比例'],['tongue_color','tongue_coat_color'].map((k,i)=>[i?'苔色':'舌色',s.tasks[k],s.paired-s.tasks[k],field(k)]))}</section>`
  }
  const coat=key==='coating', m=coat?s:s[mode]
+ const archived=['text','synthetic'].includes(key)&&r.model==='Qwen2.5-0.5B · 01 / SPAN-01'
  const note=coat?`原始 ${s.total} 张。排除 ${s.skipped.unmapped} 张无法映射和 ${s.skipped.multiple} 张多标注图。映射白、黄，合并灰和黑。以检测标签近似整图标签，${s.rejected} 张未输出计为错误。若全部预测为白色，准确率为 ${pct(s.metrics[0].support/s.n)}。`:
    key==='text'?`从 ${s.records} 条公开记录中选出 ${s.selected_records} 条，${s.invalid} 条参考格式无法解析。只对原文里能逐字找到且规则可归为单一话题的症状短语测试。映射由项目自定，未评估整段问诊抽取。`:
    '每类 5 条自编短句，包含其他话题。仅用作功能对照。'
  return cards([['评测项',m.n,s.unique+' 个不同输入'],['正确',m.correct,'未定按错误计'],['准确率',pct(m.accuracy),'逐项统计'],['宏平均 F1',dec(m.macro),'各类别等权']])+
- `<div class="box">${note}</div>`+
+ (coat?comparison(m,false):'')+`<div class="box">${archived?'v0.5 历史结果（FP32） · 未复测本版 Windows 问诊。 ':''}${note}</div>`+
  (coat?'':`<div class="rSwitch">${['pred','rule'].map((k,i)=>btn((i?'词表单一命中':'本机 Qwen')+'　'+pct(s[k].accuracy),"renderResearch('"+key+"','"+k+"')",mode===k?'primary':'')).join('')}</div>`)+matrixView(m)
 }
 function localResults(live){
@@ -56,12 +74,12 @@ function renderResearch(key,mode='pred'){
  const src=r?`<footer><b>${esc(r.source)}</b>　${r.reference&&r.reference.startsWith('https://doi.org/')?'<a target="_blank" rel="noopener" href="'+esc(r.reference)+'">数据来源 ↗</a>':''}
  <p>${esc(r.model)}　·　${esc(r.created)}　·　数据 SHA-256　${esc(r.sha256.slice(0,12))}…</p></footer>`:''
  const body=key==='live'?localResults(report.live):r?drawRun(key,r,mode):'<p class="box">本机还没有此项报告。请按 RESEARCH.md 准备数据和离线运行结果。</p>'
- $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　05　·　探索性分析</div><h1>科研评测</h1></div>
+ $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　06　·　探索性分析</div><h1>科研评测</h1></div>
  <div class="rSwitch">${btn('导出全部 JSON','reportJSON()')}${r?btn('逐项 CSV ↓','reportCSV()','action'):''}${btn('打印全部报告','printResearch()','primary')}</div></div>
  <div class="rTabs">${Object.entries(titles).map(([k,name])=>btn(name,"renderResearch('"+k+"')",k===key?'selected':'')).join('')}</div>
- <div class="rPrint"><h2>明证 0.5　/　${titles[key]}</h2></div>
+ <div class="rPrint"><h2>明证 0.6　/　${titles[key]}</h2></div>
  ${report.errors.length?'<div class="box">部分结果文件不可读，请重新运行。</div>':''}${body}${src}
- <p class="mut">公开数据与虚构样本分开统计。训练数据重叠情况未知，结果仅供研究讨论，未经临床验证。</p>`
+ <p class="mut">公开数据与虚构样本分开统计。不同样本是否来自同一对象尚未核实，结果仅供研究讨论，未经临床验证。</p>`
 }
 async function researchPage(){
  const host=document.createElement('div')

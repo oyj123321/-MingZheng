@@ -47,3 +47,12 @@
  main:has(#research){padding:0}
 }
 @media print{#research article+article{break-before:page}#research .rSwitch{display:none}}
+
+#research .beforeAfter tr:first-child td{color:#155e55;background:#ecf6ef;font-weight:600}
+#research .beforeAfter td:nth-child(3){font-weight:bold}
+@media print{
+ #research .beforeAfter{padding:8px}
+ #research .beforeAfter .scrollR{margin-top:4px}
+ #research .beforeAfter td,#research .beforeAfter th{padding:2px 4px}
+ #research .beforeAfter h3{font-size:14px}
+}

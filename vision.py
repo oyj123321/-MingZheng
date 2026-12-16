@@ -2,6 +2,7 @@
 Architecture reference and labels: see MODEL.md. No downloaded Python is run.
 """
 import hashlib
+import coat_features
 import importlib.util
 import io
 import os
@@ -20,9 +21,22 @@ TASKS = {
 }
 lock = threading.Lock()
 
+COAT='tongue_coat_color'
+
+def has_coat():
+    return (DIR/'coat02.json').is_file()
+
+def active_version():
+    return RELEASE+(' / '+coat_features.VERSION if has_coat() else ' / 原版苔色')
+
+def digests():
+    hashes={k:v[0] for k,v in TASKS.items()}
+    if has_coat():hashes[COAT]=coat_features.load(DIR/'coat02.json')[2]
+    return hashes
+
 def ready():
     return importlib.util.find_spec('torch') is not None and all(
-        (DIR/(k+'.pth')).is_file() for k in TASKS)
+        (k==COAT and has_coat()) or (DIR/(k+'.pth')).is_file() for k in TASKS)
 
 @lru_cache(maxsize=2)
 def weights(task):
@@ -32,7 +46,7 @@ def weights(task):
         raise ValueError('权重校验未通过')
     return torch.load(io.BytesIO(raw),map_location='cpu',weights_only=True)
 
-def classify(crop):
+def classify(crop,tasks=None,legacy=False):
     import torch
     from torch.nn import functional as F
     torch.set_num_threads(min(4,os.cpu_count() or 1))
@@ -40,6 +54,8 @@ def classify(crop):
     tensor=tensor.view(crop.height,crop.width,3).permute(2,0,1).float()[None]/255
     tensor=(tensor-torch.tensor([.29,.22,.23])[None,:,None,None])/torch.tensor([.34,.27,.28])[None,:,None,None]
     def predict(task):
+        if task==COAT and not legacy and has_coat():
+            return coat_features.predict(crop,coat_features.load(DIR/'coat02.json'))
         params=weights(task)
         def norm(x,conv,bn,stride=1):
             w=params[conv+'.weight']
@@ -69,12 +85,12 @@ def classify(crop):
         return [{'label':TASKS[task][1][i],'score':round(float(p[i]),6)}
                 for i in p.argsort(descending=True).tolist()]
     with torch.inference_mode():
-        return {k:predict(k) for k in TASKS}
+        return {k:predict(k) for k in (tasks or TASKS)}
 
-def analyze(blob,roi,mask=None):
+def analyze(blob,roi,mask=None,*,compare_coat=False):
     im=Image.open(io.BytesIO(blob)).convert('RGB')
     box=[round(n*im.size[i%2]/1000) for i,n in enumerate(roi)]
-    result=dict(version=RELEASE,roi=roi,box=box,source=hashlib.sha256(blob).hexdigest())
+    result=dict(version=active_version(),roi=roi,box=box,source=hashlib.sha256(blob).hexdigest())
     if min(box[2]-box[0],box[3]-box[1])<64:
         return dict(result,warning='框选区短边不足 64 像素，请换用更清晰的教学图。')
     crop=im.crop(box)
@@ -92,7 +108,10 @@ def analyze(blob,roi,mask=None):
         return dict(result,warning='未配置本地 PyTorch 或权重，请参考 MODEL.md。')
     with lock:
         try:
-            return dict(result,models=classify(crop),digests={k:v[0] for k,v in TASKS.items()})
+            if compare_coat:
+                if not has_coat():raise ValueError('请训练 Coat-02')
+                return dict(result,models=classify(crop,[COAT]),baseline=classify(crop,[COAT],legacy=True))
+            return dict(result,models=classify(crop),digests=digests())
         except (ValueError,OSError,ImportError,RuntimeError,KeyError) as err:
             return dict(result,warning='模型未能运行，请检查依赖和文件校验。'+type(err).__name__)
 

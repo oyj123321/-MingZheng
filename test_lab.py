@@ -58,7 +58,7 @@ class LabTests(unittest.TestCase):
 
     def test_export(self):
         models={k:[dict(label=l,score=float(l in ['白','红'])) for l in v[1]] for k,v in vision.TASKS.items()}
-        with patch('vision.analyze',return_value=dict(models=models)):
+        with patch('vision.analyze',return_value=dict(models=models,digests=vision.digests())):
             for n,split in enumerate(('cal','test'),1):
                 self.assertEqual(self.add('G'+str(n),split,n*80).status_code,200)
                 self.vote(n,0,'A')

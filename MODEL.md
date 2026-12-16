@@ -31,9 +31,17 @@ python -m pip install -r requirements-models.txt
 python models.py
 ~~~
 
-models.py 从固定版本下载 [TOM_S](https://huggingface.co/orangeshushu/TOM/tree/9d6d43fa5c65a138bd0e2d2aa41b411be0d3a3ee) 和 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775)，另需约 1.05 GB 磁盘。文件清单和 SHA-256 见脚本，已有文件同样校验。模型文件不随应用分发，TOM 权重许可和训练数据未独立确认。开发环境为 Windows、Python 3.10、PyTorch 2.12.1 CPU、torchvision 0.27.1。中文模型使用 float32，加载后仅参数就需约 2 GB 内存。
+models.py 从固定版本下载 [TOM_S](https://huggingface.co/orangeshushu/TOM/tree/9d6d43fa5c65a138bd0e2d2aa41b411be0d3a3ee) 和 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775)，另需约 1.05 GB 磁盘。文件清单和 SHA-256 见脚本，已有文件同样校验。模型文件不随应用分发，TOM 权重许可和训练数据未独立确认。开发环境为 Windows、Python 3.10、PyTorch 2.12.1 CPU、torchvision 0.27.1。中文模型在 Windows 使用 BF16（仅权重约 1 GB），其他系统使用 float32（仅权重约 2 GB）。数值精度可能影响话题结果。
 
-分割为实验适配。TOM_S 的 backbone 与 timm tiny_vit_5m_224 严格匹配。采用 224 方形输入和 ImageNet 归一化，对 7×7 特征应用权重中的单通道卷积头，将输出双线性放大，取正值最大连通区，外部置黑。未核实原作者的完整预处理和阈值，无法保证复现上游表现。掩膜占比低于 3% 或高于 95%、短边不足 64 时拒绝。预览后再次计算并核对图片与掩膜摘要，历史保存范围、摘要和方法。人工框选使用原始图片。
+分割为实验适配。TOM_S 的 backbone 与 timm tiny_vit_5m_224 严格匹配。采用 224 方形输入和 ImageNet 归一化，对 7×7 特征应用权重中的单通道卷积头，将输出双线性放大，取正值最大连通区，外部置黑。未核实原作者的完整预处理和阈值，无法保证复现上游表现。0.5 在掩膜占比低于 3% 或高于 95%、短边不足 64 时拒绝。0.6 的复核规则见下。预览后再次计算并核对图片与掩膜摘要，历史保存范围、摘要和方法。人工框选使用原始图片。
+
+## 0.6 视觉模型
+
+ROI-02 在初次前景占比 0.2% 至 8%（不含上界）时尝试二次定位。取第一次外接框长边的 3.5 倍作为正方形边长，在图像边界内移动或裁剪，再用同一网络分割。二次轮廓面积需在初次的 0.25 至 4 倍内，两次轮廓 Dice 至少 0.35。未通过复核仅可保留符合旧版要求的原始提议。最终面积比例限 0.3% 至 95%，短边至少 32 像素。颜色分析另保留 64 像素要求。两个步骤均可能误判，不能验证输入的解剖部位。
+
+Coat-02 采用五个重叠区域的 RGB、Lab、HSV、色差、亮度细节等 615 个统计特征，分辨率为 96×96。分类器为标准化后拟合的三类逻辑回归，C=0.1。训练导出时将标准化合并到线性系数，验证合并前后分类一致。weights/coat02.json 只保存数字系数、类别和训练摘要，推理无需 scikit-learn。按图片输出相对分数，未做临床概率校准。源数据见 [研究说明](RESEARCH.md)。原版两个颜色权重均应保留以复现对比。
+
+Windows 下问诊模型使用独立本机进程，以单线程加载模型原有的 BF16 权重后执行推理，服务退出时释放，未改话题或提示示例。
 
 ## 问诊与规则
 

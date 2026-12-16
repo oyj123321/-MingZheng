@@ -133,7 +133,7 @@ def data():
                          without={k:compute(dict(d,**{k:''})) for k in ('t','q')}))
     events=[dict(r,snapshot=json.loads(r['snapshot'])) for r in db().execute('SELECT * FROM events ORDER BY id DESC')]
     trials=[dict(r) for r in db().execute('SELECT * FROM trials ORDER BY id DESC')]
-    return jsonify(cases=rows,events=events,trials=trials,version=VERSION,vision=vision.ready())
+    return jsonify(cases=rows,events=events,trials=trials,version=VERSION,vision=vision.ready(),color_version=vision.active_version())
 
 @app.get('/api/photo/<int:cid>')
 def photo(cid):
@@ -291,4 +291,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5182,debug=False)
+    app.run(host='127.0.0.1',port=5183,debug=False)

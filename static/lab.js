@@ -10,7 +10,7 @@ async function tryMask(button){
   if(!slot.isConnected||!modal.open)return
   slot.innerHTML=`<img class="sample" alt="分割预览，高亮部分保留" src="data:image/jpeg;base64,${r.preview}">
    <p>${esc(r.method)}　·　保留 ${(r.fraction*100).toFixed(1)}% 画面</p>
-   <div class="box">只分析明亮区域。色块或背景也可能被选中，请逐一核对。重新分析将清空本版图像核对意见，历史保留。</div>
+   <div class="box">${r.refined?'已放大局部并复核两次定位。':''}${r.short<64?'选区短边不足 64 像素，建议换用清晰图或重新画框。':''}只分析明亮区域。色块或背景也可能被选中，请逐一核对。重新分析将清空本版图像核对意见，历史保留。</div>
    <form id="maskForm"><input type="hidden" name="rev" value="${d.rev}">
    <input type="hidden" name="digest" value="${r.digest}">
    <label class="ack"><input name="confirmed" type="checkbox" value="yes" required>已核对分割范围，仅限虚构素材</label>
@@ -72,7 +72,7 @@ async function blindPage(){
     <div class="blindGrid"><section class="panel pad"><div class="between"><h2>标注队列</h2><button onclick="registerRater()">注册评审账号</button></div>
     ${queue.map(x=>`<div class="between rule"><b>图 ${String(x.id).padStart(3,'0')}</b>
     <span class="pill ${x.state==='dispute'?'amber':''}">${blindState[x.state]}</span>
-    ${x.state==='ready'?btn('运行分类','scoreSample('+x.id+')','action'):['done','excluded'].includes(x.state)?'<small>已结束</small>':btn('独立标注','vote('+x.id+','+x.count+')')} </div>`).join('')||'<p class="box">还没有独立图片。请添加已裁好的虚构教学图，试跑病例不会计入。</p>'}</section>
+    ${x.state==='ready'?btn(x.prior?'按新版重算':'运行分类','scoreSample('+x.id+')','action'):['done','excluded'].includes(x.state)?'<small>已结束</small>':btn('独立标注','vote('+x.id+','+x.count+')')} </div>`).join('')||'<p class="box">还没有独立图片。请添加已裁好的虚构教学图，试跑病例不会计入。</p>'}</section>
     <section class="panel pad"><h2>留出集评测</h2><p>已计入　校准组 ${done.filter(x=>x.split==='cal').length}　/　留出组 ${done.filter(x=>x.split==='test').length}</p>
     ${tasks.map(([k,label])=>{
       const r=reports[k]
@@ -99,7 +99,7 @@ function vote(sid,n){
  bind('/api/blind/'+sid+'/vote',blindPage)
 }
 function scoreSample(sid){
- pop('全图分类 · 图 '+sid,'<form><p>参考标签已锁定。使用全图运行两项颜色分类，成功后计入对应分组。</p><button type="submit" class="wide primary">确认运行</button></form>')
+ pop('全图分类 · 图 '+sid,'<form><p>参考标签已锁定。使用全图运行两项颜色分类，成功后计入对应分组。旧模型的结果将单独保留。</p><button type="submit" class="wide primary">确认运行</button></form>')
  bind('/api/blind/'+sid+'/score',blindPage)
 }
 

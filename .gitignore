@@ -16,3 +16,6 @@ weights/
 *.safetensors
 *.csv
 research-data/
+
+*.npz
+coat02.json

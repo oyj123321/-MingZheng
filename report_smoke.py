@@ -9,7 +9,7 @@ def check():
     logging.getLogger('werkzeug').setLevel(logging.ERROR)
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         target=Path(tmp)/'research'
-        source=Path(app.app.config['DB']).parent/'research'
+        source=Path(os.getenv('MZ_REPORTS',Path(app.app.config['DB']).parent/'research'))
         target.mkdir()
         keys=['segmentation','coating','stability','text','synthetic']
         for key in keys:shutil.copyfile(source/(key+'.json'),target/(key+'.json'))
@@ -31,6 +31,10 @@ def check():
                 p.locator('.rTabs button').nth(idx).click()
                 p.wait_for_selector('.rStats')
                 assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),(key,width)
+                if key in ('coating','segmentation') and 'baseline' in json.loads((target/(key+'.json')).read_text(encoding='utf8'))['summary']:
+                    assert p.locator('.beforeAfter').count()==1
+                    if width==1400 and key=='coating' and os.getenv('MZ_COAT_VIEW'):
+                        p.screenshot(path=os.getenv('MZ_COAT_VIEW'),full_page=True)
                 if key in ('text','synthetic'):
                     p.get_by_text('词表单一命中',exact=False).first.click()
                     assert p.locator('table.heat').count()==1

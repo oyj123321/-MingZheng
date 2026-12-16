@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS raters(teacher TEXT PRIMARY KEY, verifier TEXT NOT NU
 CREATE TABLE IF NOT EXISTS samples(
  id INTEGER PRIMARY KEY, group_id TEXT NOT NULL UNIQUE, split TEXT NOT NULL,
  digest TEXT NOT NULL UNIQUE, photo BLOB NOT NULL, prediction TEXT);
+CREATE TABLE IF NOT EXISTS previous_scores(
+ sid INTEGER NOT NULL, stamp INTEGER NOT NULL, prediction TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS votes(
  sid INTEGER NOT NULL, teacher TEXT NOT NULL, color TEXT NOT NULL, coat TEXT NOT NULL,
  stamp INTEGER NOT NULL, PRIMARY KEY(sid,teacher));
@@ -34,6 +36,11 @@ def gold(votes):
         if votes.count(pair)>=2 and '?' not in pair:return dict(zip(TASKS,pair))
     return None
 
+def current_prediction(raw,active):
+    if not raw:return {}
+    pred=json.loads(raw)
+    return pred if pred.get('digests')==active else {}
+
 def install(app,db,image_bytes,demo_image):
     def sample(sid):
         row=db().execute('SELECT * FROM samples WHERE id=?',(sid,)).fetchone()
@@ -46,13 +53,14 @@ def install(app,db,image_bytes,demo_image):
     def results():
         rows={k:[] for k in TASKS}
         queue=[]
+        active=vision.digests()
         for s in db().execute('SELECT id,group_id,split,prediction FROM samples ORDER BY id'):
             sid=s['id']
             v=votes(sid)
             ref=gold(v)
-            pred=json.loads(s['prediction']) if s['prediction'] else {}
+            pred=current_prediction(s['prediction'],active)
             state=('done' if pred else 'ready') if ref else ['new','one','dispute','excluded'][len(v)]
-            queue.append(dict(id=sid,state=state,count=len(v),split=s['split']))
+            queue.append(dict(id=sid,state=state,count=len(v),split=s['split'],prior=bool(s['prediction'] and not pred)))
             if state=='done':
                 for k in TASKS:
                     rows[k].append(dict(group_id=s['group_id'],split=s['split'],gold=ref[k],
@@ -137,13 +145,15 @@ def install(app,db,image_bytes,demo_image):
     @app.post('/api/blind/<int:sid>/score')
     def score_blind(sid):
         s=sample(sid)
-        if s['prediction'] or not gold(votes(sid)):
+        if current_prediction(s['prediction'],vision.digests()) or not gold(votes(sid)):
             abort(409,description='仅限已达成一致、尚未运行模型的教学图。')
         result=vision.analyze(s['photo'],[0,0,1000,1000])
         if 'warning' in result:abort(400,description=result['warning'])
         with db() as con:
-            if not con.execute('UPDATE samples SET prediction=? WHERE id=? AND prediction IS NULL',
-                               (json.dumps(result),sid)).rowcount:abort(409)
+            if not con.execute('UPDATE samples SET prediction=? WHERE id=? AND prediction IS ?',
+                               (json.dumps(result),sid,s['prediction'])).rowcount:abort(409)
+            if s['prediction']:
+                con.execute('INSERT INTO previous_scores VALUES(?,?,?)',(sid,int(time.time()),s['prediction']))
         return jsonify(ok=True)
 
     @app.get('/api/blind/<task>.csv')

@@ -51,13 +51,15 @@ def live(con):
                            if '?' not in (a[j],b[j])) for j in (1,2)]))
     results={k:[] for k in vision.TASKS}
     import blind
+    active=vision.digests()
     total=0
     for row in con.execute("SELECT id,prediction FROM samples WHERE split='test'"):
         total+=1
-        if not row['prediction']:continue
+        result=blind.current_prediction(row['prediction'],active)
+        if not result:continue
         labels=blind.gold([v[1:] for v in groups[row['id']]])
         if labels:
-            pred=json.loads(row['prediction'])['models']
+            pred=result['models']
             for k in results:results[k].append((labels[k],pred[k][0]['label']))
     return dict(pairs=stats,total=total,results={k:matrix(vision.TASKS[k][1],v) for k,v in results.items()})
 

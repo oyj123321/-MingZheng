@@ -111,7 +111,7 @@ function review(){
 function workspace(){
  const d=current(),[code,status,labels]=d.result,rule=rules[Number(code.slice(1))-1],a={t:d.t,q:d.q,missing:code==='R01',conflict:code==='R03',labels,code:rules.indexOf(rule)}
  return `<div class="between bar"><div><div class="activecase">病例档案　/　${d.demo?'模拟示例':'教学录入'}　·　版本 ${d.rev}</div><h1>${esc(d.name)}</h1></div><div class="row"><select id="pick" aria-label="切换病例" onchange="choose(this.value)">${data.cases.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>#${c.id}　${esc(c.name)} · ${c.review?'已复核':c.result[1]}</option>`).join('')}</select>${btn('＋ 新建病例','caseForm()','primary')}</div></div>
- ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?'已检测到颜色模型文件':'图像模型未配置'}　·　分割预览 / 中文分句</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
+ ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?esc(data.color_version):'图像模型未配置'}　·　分割预览 / 中文分句</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
  <div class="grid"><section class="panel"><div class="head between"><h2>原始资料</h2>${btn('补核记录','caseForm(true)','link')}</div>
  <div class="source"><div class="between"><b>望　舌象</b>${btn('T01 ↗',"pick('t')",'link')}</div>${picture(d)}<p>${esc(d.obs||'无标注')}</p>${modelEntry(d)}</div>
  <div class="source"><div class="between"><b>问　问诊</b>${btn('Q01 ↗',"pick('q')",'link')}</div><p>${quote(d)}</p>${mentionEntry(d)}</div>
@@ -242,7 +242,7 @@ function outputs(v){
 function modelView(){
  const d=current(),v=d.vision,r=d.vision_review
  pop('图像证据 · '+(v?.models?'分类结果':'本机推理'),`<div class="box">${v?.segment?esc(v.segment.method)+" · 已按分割区域分析":"原始选区 · 可预览自动分割"} · 仅供教学<br>分数是模型在各颜色类别上的相对输出，不表示医学准确率。非舌图也可能得到高分。</div>
- <div class="wrap"><div>${picture(d)}</div><div><small>观察项 T01</small><p class="log">${esc(d.obs||'未标注')}</p><p>原始选区　${d.roi.join(' · ')}</p><small>${v?'本次模型 '+v.version:data.vision?'已检测到权重文件':'本机未安装模型或权重'}</small></div></div>
+ <div class="wrap"><div>${picture(d)}</div><div><small>观察项 T01</small><p class="log">${esc(d.obs||'未标注')}</p><p>原始选区　${d.roi.join(' · ')}</p><small>${v?'本次模型 '+v.version:data.vision?esc(data.color_version):'本机未安装模型或权重'}</small></div></div>
  ${v?.segment?`<div class="box">本次分割框　${v.roi.join(' · ')}　/　保留 ${(v.segment.fraction*100).toFixed(1)}%</div>`:''}
  ${running?'':btn('预览自动分割','tryMask(this)','wide action')+btn('重新画框','redraw()','wide')}
  <div id="maskSlot"></div><div id="manualArea">

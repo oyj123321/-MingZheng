@@ -49,6 +49,22 @@ def overlap(gold,pred):
     total=n+p.histogram()[255]
     return 2*both/total,both/(total-both)
 
+def attempt(raw,ref,scale):
+    try:mask,info=segment.propose(raw,scale)
+    except ValueError as err:
+        if not str(err).startswith(('前景范围','图像过小','没有找到')):raise
+        return dict(dice=0.,iou=0.,error=str(err),refined=False)
+    dice,iou=overlap(ref,mask)
+    return dict(dice=dice,iou=iou,error='',refined=info['refined'])
+
+def segment_metrics(rows):
+    valid=[r for r in rows if not r['error']]
+    return dict(n=len(rows),accepted=len(valid),detected=sum(r['iou']>=.5 for r in rows),
+                dice=statistics.mean(r['dice'] for r in rows),iou=statistics.mean(r['iou'] for r in rows),
+                median=statistics.median(r['dice'] for r in rows),
+                accepted_dice=statistics.mean(r['dice'] for r in valid) if valid else None,
+                errors=dict(Counter(r['error'] for r in rows if r['error'])))
+
 def segmentation(path,out):
     if sha(path)!=DIGEST:raise ValueError('TongueImage v1 SHA-256 mismatch')
     rows=[]
@@ -64,25 +80,21 @@ def segmentation(path,out):
             digest=hashlib.sha256(raw).digest()
             with Image.open(io.BytesIO(z.read(labels[key]))) as ref:
                 if Image.open(io.BytesIO(raw)).size!=ref.size:raise ValueError('unaligned label')
-                error=''
-                try:mask,_=segment.propose(raw)
-                except ValueError as err:
-                    if not str(err).startswith(('前景范围','图像过小','没有找到')):raise
-                    error=str(err)
-                    mask=None
-                dice,iou=overlap(ref,mask)
-                rows.append(dict(id=i,dice=dice,iou=iou,error=error,duplicate=digest in seen))
+                old=attempt(raw,ref,0)
+                current=attempt(raw,ref,3.5)
+                rows.append(dict(id=i,**current,old_iou=old['iou'],old_dice=old['dice'],
+                                 old_error=old['error'],duplicate=digest in seen))
             seen.add(digest)
             if i%25==0:print(i,'/117',flush=True)
-    valid=[r for r in rows if not r['error']]
-    summary=dict(n=len(rows),accepted=len(valid),unique=len(seen),dice=statistics.mean(r['dice'] for r in rows),
-                 iou=statistics.mean(r['iou'] for r in rows),median=statistics.median(r['dice'] for r in rows),
-                 accepted_dice=statistics.mean(r['dice'] for r in valid) if valid else None,
-                 errors=dict(Counter(r['error'] for r in rows if r['error'])))
+    summary=segment_metrics(rows)
+    summary.update(unique=len(seen),baseline=segment_metrics([
+        dict(iou=r['old_iou'],dice=r['old_dice'],error=r['old_error']) for r in rows]),
+        gained=sum(r['old_iou']<.5<=r['iou'] for r in rows),
+        lost=sum(r['iou']<.5<=r['old_iou'] for r in rows))
     print(summary)
     import cv2
     save(out,'segmentation',dict(source=CREDIT,reference=REFERENCE,sha256=DIGEST,
-         model='TOM-S · ROI-01',weights=models.FILES['TOM_S.pth'],opencv=cv2.__version__,
+         model=segment.METHOD,weights=models.FILES['TOM_S.pth'],opencv=cv2.__version__,
          split='test',summary=summary,rows=rows),['segment','models'],['torch','timm','numpy','pillow'])
 
 def stability(path,out):
@@ -91,8 +103,8 @@ def stability(path,out):
     summary,rows=color_check.compare(path)
     print(summary)
     save(out,'stability',dict(source=CREDIT,reference=REFERENCE,sha256=DIGEST,
-         model=vision.RELEASE+' / TOM-S',weights=[v[0] for v in vision.TASKS.values()]+[models.FILES['TOM_S.pth']],
-         split='test',summary=summary,rows=rows),['segment','vision','color_check'],['torch','timm','pillow'])
+         model=vision.active_version()+' / '+segment.METHOD,weights=[*vision.digests().values(),models.FILES['TOM_S.pth']],
+         split='test',summary=summary,rows=rows),['segment','vision','color_check','coat_features'],['torch','timm','pillow'])
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
