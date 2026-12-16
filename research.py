@@ -69,7 +69,7 @@ def install(app,db):
         folder=Path(app.config['DB']).parent/'research'
         runs={}
         errors=[]
-        for name in ('segmentation','text','synthetic','stability','coating'):
+        for name in ('segmentation','text','synthetic','stability','coating','crack'):
             p=folder/(name+'.json')
             if not p.is_file():continue
             try:

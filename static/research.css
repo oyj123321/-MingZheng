@@ -56,3 +56,10 @@
  #research .beforeAfter td,#research .beforeAfter th{padding:2px 4px}
  #research .beforeAfter h3{font-size:14px}
 }
+
+@media print{
+ #research article:has(.candidates) .rGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #research article:has(.candidates) section{padding:8px}
+ #research article:has(.candidates) h3{font-size:14px}
+ #research article:has(.candidates) td,#research article:has(.candidates) th{padding:2px 3px}
+}

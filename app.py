@@ -184,13 +184,13 @@ def infer(cid):
         mask,info=proposal(blob)
         if info['digest']!=request.form['digest']:
             abort(409,description='分割区域已变化，请重新预览。')
-        output=vision.analyze(blob,info['roi'],mask)
+        output=vision.analyze(blob,info['roi'],mask,details=True)
         output['segment']=info
     else:
         if 'roi' in request.form:
             d.update(roi=parse_roi(request.form),review=None)
-        output=vision.analyze(blob,d['roi'])
-    d.update(vision=output,vision_review=None)
+        output=vision.analyze(blob,d['roi'],details=True)
+    d.update(vision=output,vision_review=None,feature_review=None)
     with db() as con:
         if not con.execute('UPDATE cases SET data=?,rev=rev+1 WHERE id=? AND rev=?',
                            (json.dumps(d),cid,rev)).rowcount:
@@ -253,9 +253,17 @@ def update(cid,action):
                 abort(400)
             d['vision_review']=dict(who=field(f,'who',24),choice=choice,reason=field(f,'reason',500))
             title='图像人工核对'
+        elif action=='features':
+            if not d.get('vision',{}).get('models'):abort(400)
+            choices=dict(shape=('偏宽','适中','偏长'),notch=('有','无'),crack=('有','无'),thickness=('薄','厚'))
+            values={k:field(f,k,12) for k in choices}
+            if any(v not in (*choices[k],'无法判断') for k,v in values.items()):abort(400)
+            d['feature_review']=dict(who=field(f,'who',24),values=values,reason=field(f,'reason',500))
+            title='形态与苔厚薄人工核对'
         elif action=='edit':
             if d['obs']!=f.get('obs','').strip():
                 d['vision_review']=None
+                d['feature_review']=None
             d.update(t=field(f,'t',3,False),obs=field(f,'obs',300,False),review=None)
             if d['t'] and not d['obs']:abort(400,description='请填写舌象标注依据')
             labels(f,d)
@@ -291,4 +299,4 @@ def stop(cid):
 
 if __name__=='__main__':
     init()
-    app.run(host='127.0.0.1',port=5183,debug=False)
+    app.run(host='127.0.0.1',port=5184,debug=False)

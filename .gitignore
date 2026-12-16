@@ -19,3 +19,8 @@ research-data/
 
 *.npz
 coat02.json
+
+*.npy
+coat03.json
+dsct01.json
+coat04.json

@@ -1,5 +1,5 @@
 let report, reportTab='segmentation', reportMode='pred'
-const titles={segmentation:'舌体分割',coating:'苔色分类',stability:'选区敏感性',text:'问诊话题',synthetic:'虚构对照',live:'本机盲评'}
+const titles={segmentation:'舌体分割',coating:'苔色分类',crack:'裂纹轻重',stability:'选区敏感性',text:'问诊话题',synthetic:'虚构对照',live:'本机盲评'}
 const pct=x=>x==null?'—':(x*100).toFixed(1)+'%'
 const dec=x=>x==null?'—':x.toFixed(3)
 const cards=items=>'<div class="rStats">'+items.map(([title,value,sub])=>`<div><span>${title}</span><strong>${value}</strong><small>${sub}</small></div>`).join('')+'</div>'
@@ -33,11 +33,15 @@ function comparison(s,seg){
   ['宏平均 F1',dec(b.macro),dec(s.macro),dec(s.macro-b.macro)],
   ...s.metrics.map((m,i)=>[m.label+' · 召回率',pct(b.metrics[i].recall),pct(m.recall),points(m.recall,b.metrics[i].recall)])
  ]
- return `<section class="beforeAfter"><h3>同一测试集 · 逐图对比</h3>${rTable(['指标','v0.5','v0.6','变化'],rows)}
- <p>${seg?'检出要求预测轮廓与参考轮廓的交并比至少为 0.5。':'按单目标图片比较苔色首选标签。'}新增达标 ${s.gained} 张，原达标而本版未达标 ${s.lost} 张。</p></section>`
+ return `<section class="beforeAfter"><h3>同一测试集 · 逐图对比${seg?"（v0.6 复测）":""}</h3>${rTable(['指标',...(s.versions||['v0.5','v0.6']),'变化'],rows)}
+ <p>${seg?'检出要求预测轮廓与参考轮廓的交并比至少为 0.5。':'按单目标图片比较苔色首选标签。'}新增达标 ${s.gained} 张，原达标而后者未达标 ${s.lost} 张。</p></section>`
 }
 function drawRun(key,r,mode){
  const s=r.summary
+ if(key==='crack'){
+  return cards([['去重后图像',s.n,'已去除 '+s.duplicate+' 个重复项'],['折外正确',s.correct,'分层五折交叉验证'],['轻重分类准确率',pct(s.accuracy),'仅限已有裂纹的图像'],['宏平均 F1',dec(s.macro),'两组等权']])+
+   `<div class="box">本组仅包含已有裂纹的样本。每张图用未见过它的模型预测一次，参考为 DSCT 轻重标签。此处不衡量有无裂纹、暗线定位或齿痕识别。工作台使用全量拟合的模型，未做外部验证。</div>`+matrixView(s)
+ }
  if(key==='segmentation'){
   const groups=[0,0,0,0,0]
   r.rows.filter(x=>!x.error).forEach(x=>groups[Math.min(4,Math.floor(5*x.dice))]++)
@@ -56,11 +60,14 @@ function drawRun(key,r,mode){
  }
  const coat=key==='coating', m=coat?s:s[mode]
  const archived=['text','synthetic'].includes(key)&&r.model==='Qwen2.5-0.5B · 01 / SPAN-01'
+ const trials=coat&&s.experiments?Object.entries(s.experiments):[]
+ const detail=trials.length?`<section class="candidates"><h3>苔色候选对照 · 同一批 ${s.n} 张</h3>${rTable(['版本','正确','准确率','宏平均 F1'],[['默认 Coat-02',s],...trials].map(([name,t])=>[name,t.correct,pct(t.accuracy),dec(t.macro)]))}
+ <p>候选仅用于对照。默认模型首选分数低于 ${s.threshold.toFixed(2)} 或未输出的 ${s.priority} 张优先复核，其中 ${s.priority_errors} 张判错。总准确率包含全部样本。</p></section>`:''
  const note=coat?`原始 ${s.total} 张。排除 ${s.skipped.unmapped} 张无法映射和 ${s.skipped.multiple} 张多标注图。映射白、黄，合并灰和黑。以检测标签近似整图标签，${s.rejected} 张未输出计为错误。若全部预测为白色，准确率为 ${pct(s.metrics[0].support/s.n)}。`:
    key==='text'?`从 ${s.records} 条公开记录中选出 ${s.selected_records} 条，${s.invalid} 条参考格式无法解析。只对原文里能逐字找到且规则可归为单一话题的症状短语测试。映射由项目自定，未评估整段问诊抽取。`:
    '每类 5 条自编短句，包含其他话题。仅用作功能对照。'
  return cards([['评测项',m.n,s.unique+' 个不同输入'],['正确',m.correct,'未定按错误计'],['准确率',pct(m.accuracy),'逐项统计'],['宏平均 F1',dec(m.macro),'各类别等权']])+
- (coat?comparison(m,false):'')+`<div class="box">${archived?'v0.5 历史结果（FP32） · 未复测本版 Windows 问诊。 ':''}${note}</div>`+
+ (coat?comparison(m,false)+detail:'')+`<div class="box">${archived?'v0.5 历史结果（FP32） · 未复测本版 Windows 问诊。 ':''}${note}</div>`+
  (coat?'':`<div class="rSwitch">${['pred','rule'].map((k,i)=>btn((i?'词表单一命中':'本机 Qwen')+'　'+pct(s[k].accuracy),"renderResearch('"+key+"','"+k+"')",mode===k?'primary':'')).join('')}</div>`)+matrixView(m)
 }
 function localResults(live){
@@ -74,10 +81,10 @@ function renderResearch(key,mode='pred'){
  const src=r?`<footer><b>${esc(r.source)}</b>　${r.reference&&r.reference.startsWith('https://doi.org/')?'<a target="_blank" rel="noopener" href="'+esc(r.reference)+'">数据来源 ↗</a>':''}
  <p>${esc(r.model)}　·　${esc(r.created)}　·　数据 SHA-256　${esc(r.sha256.slice(0,12))}…</p></footer>`:''
  const body=key==='live'?localResults(report.live):r?drawRun(key,r,mode):'<p class="box">本机还没有此项报告。请按 RESEARCH.md 准备数据和离线运行结果。</p>'
- $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　06　·　探索性分析</div><h1>科研评测</h1></div>
+ $('research').innerHTML=`<div class="between bar"><div><div class="activecase">MINGZHENG　/　07　·　探索性分析</div><h1>科研评测</h1></div>
  <div class="rSwitch">${btn('导出全部 JSON','reportJSON()')}${r?btn('逐项 CSV ↓','reportCSV()','action'):''}${btn('打印全部报告','printResearch()','primary')}</div></div>
  <div class="rTabs">${Object.entries(titles).map(([k,name])=>btn(name,"renderResearch('"+k+"')",k===key?'selected':'')).join('')}</div>
- <div class="rPrint"><h2>明证 0.6　/　${titles[key]}</h2></div>
+ <div class="rPrint"><h2>明证 0.7　/　${titles[key]}</h2></div>
  ${report.errors.length?'<div class="box">部分结果文件不可读，请重新运行。</div>':''}${body}${src}
  <p class="mut">公开数据与虚构样本分开统计。不同样本是否来自同一对象尚未核实，结果仅供研究讨论，未经临床验证。</p>`
 }

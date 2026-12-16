@@ -5,6 +5,7 @@ from urllib.request import urlopen
 import benchmark,coating,topics
 
 FILES={
+    'crack':('dsct.zip','https://zenodo.org/records/5724045/files/data.zip?download=1','7a82927b5a37fb40c4db46474d98c2da6fadd8bb8caef1dbc838f0a93ccefdfd'),
     'segmentation':('tongue-study.zip',benchmark.URL,benchmark.DIGEST),
     'coating':('images.zip','https://zenodo.org/records/20970467/files/images.zip?download=1',coating.DIGEST),
     'text':('4.TCMeEE.jsonl','https://zenodo.org/records/20465629/files/4.TCMeEE.jsonl?download=1',topics.DIGEST)

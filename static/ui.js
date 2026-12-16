@@ -111,7 +111,7 @@ function review(){
 function workspace(){
  const d=current(),[code,status,labels]=d.result,rule=rules[Number(code.slice(1))-1],a={t:d.t,q:d.q,missing:code==='R01',conflict:code==='R03',labels,code:rules.indexOf(rule)}
  return `<div class="between bar"><div><div class="activecase">病例档案　/　${d.demo?'模拟示例':'教学录入'}　·　版本 ${d.rev}</div><h1>${esc(d.name)}</h1></div><div class="row"><select id="pick" aria-label="切换病例" onchange="choose(this.value)">${data.cases.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>#${c.id}　${esc(c.name)} · ${c.review?'已复核':c.result[1]}</option>`).join('')}</select>${btn('＋ 新建病例','caseForm()','primary')}</div></div>
- ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?esc(data.color_version):'图像模型未配置'}　·　分割预览 / 中文分句</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
+ ${running?'':`<aside class="lab"><div><b>双路证据实验</b>　<small>${data.vision?esc(data.color_version):'图像模型未配置'}　·　分割预览 / 形态复核 / 中文分句</small><div class="mut">用合成色块与虚构问诊走一遍提取、溯源与人工核对。示例不计入对照结果。</div></div>${btn('打开试跑病例 →','sandbox()','action')}</aside>`}
  <div class="grid"><section class="panel"><div class="head between"><h2>原始资料</h2>${btn('补核记录','caseForm(true)','link')}</div>
  <div class="source"><div class="between"><b>望　舌象</b>${btn('T01 ↗',"pick('t')",'link')}</div>${picture(d)}<p>${esc(d.obs||'无标注')}</p>${modelEntry(d)}</div>
  <div class="source"><div class="between"><b>问　问诊</b>${btn('Q01 ↗',"pick('q')",'link')}</div><p>${quote(d)}</p>${mentionEntry(d)}</div>
@@ -246,7 +246,9 @@ function modelView(){
  ${v?.segment?`<div class="box">本次分割框　${v.roi.join(' · ')}　/　保留 ${(v.segment.fraction*100).toFixed(1)}%</div>`:''}
  ${running?'':btn('预览自动分割','tryMask(this)','wide action')+btn('重新画框','redraw()','wide')}
  <div id="maskSlot"></div><div id="manualArea">
+ ${v?.models&&!running?btn(d.feature_review?'形态核对已记录 ↗':'舌形、齿痕、裂纹与苔厚薄 ↗','featureView()','wide primary'):''}
  ${outputs(v)}
+ ${v?.priority_review?'<div class="box warning">苔色优先复核 · 首选分数低于 0.80，请对照原图与选区。所有结果均需人工核对。</div>':''}
  ${r?'<div class="box log">'+esc(r.who)+' · '+esc(r.choice)+'<br>'+esc(r.reason)+'</div>':''}
  ${v?.models&&!running?btn('记录人工核对','checkColor()','wide primary'):''}
  ${!running&&(!v||v.warning||v.segment)?`<form><input name="rev" type="hidden" value="${d.rev}"><label class="ack"><input required name="confirmed" type="checkbox" value="yes">已核对原始选区，仅使用虚构教学素材</label><button type="submit" class="primary wide">${v?.segment?"改用原始选区分析":"运行本地模型"}</button><p class="mut">首次加载可能需要数秒。图片不会上传到第三方。</p></form>`:''}</div>`)

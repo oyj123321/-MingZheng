@@ -4,6 +4,7 @@ from PIL import Image
 
 LABELS=['白','黄','灰黑']
 VERSION='Coat-02'
+REVIEW_THRESHOLD=.80
 
 def features(im):
     import cv2

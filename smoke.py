@@ -86,6 +86,22 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         if app.vision.has_coat():
             assert 'Coat-02' in p.evaluate('current().vision.version')
             assert p.evaluate('current().vision.digests.tongue_coat_color')==app.vision.digests()['tongue_coat_color']
+        click('舌形、齿痕、裂纹与苔厚薄 ↗')
+        p.wait_for_selector('.anatomy polygon')
+        assert p.evaluate('current().vision.morphology.outline.ratio')>0
+        if (app.vision.DIR/'thickness.pth').exists():
+            assert len(p.evaluate('current().vision.thickness'))==2
+        if p.evaluate('Boolean(current().vision.morphology.crack)'):
+            assert 'DSCT' not in p.inner_text('#crackGroup')
+            p.select_option('[name=crack]','有')
+            assert 'DSCT' in p.inner_text('#crackGroup')
+            p.select_option('[name=crack]','无')
+            assert 'DSCT' not in p.inner_text('#crackGroup')
+        if os.getenv('MZ_FEATURES'):p.screenshot(path=os.getenv('MZ_FEATURES'))
+        for attr in ['shape','notch','crack','thickness']:
+            p.select_option('[name='+attr+']','无法判断')
+        fill('who','T07');fill('reason','合成图仅演示流程');click('保存形态核对')
+        p.wait_for_function('Boolean(current().feature_review)')
         click('重新画框')
         p.wait_for_selector('#draw')
         c=p.locator('#draw').bounding_box()
@@ -96,7 +112,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.check('[name=confirmed]')
         click('按新选区分析')
         p.wait_for_selector('.models')
-        assert not p.evaluate('Boolean(current().vision.segment)')
+        assert not p.evaluate('Boolean(current().vision.segment || current().feature_review)')
         p.keyboard.press('Escape')
         click('本机模型分句 ↗')
         p.wait_for_function("document.querySelector('#topicView .mention')!==null || document.querySelector('#topicView')?.innerText.includes('不可用')")

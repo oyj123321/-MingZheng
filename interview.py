@@ -81,6 +81,12 @@ def classify(lines):
     if os.name!='nt':return _predict(lines)
     if _worker is None or _worker.poll() is not None:
         close_worker()
+        # Loading both model families at once can exhaust the Windows commit limit.
+        # Caller holds vision.lock. Rebuild these caches on the next image request.
+        import gc,segment
+        vision.weights.cache_clear()
+        segment.load.cache_clear()
+        gc.collect()
         _worker=subprocess.Popen([sys.executable,'-u',__file__],stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
     try:
@@ -100,6 +106,6 @@ if __name__=='__main__':
     for line in sys.stdin.buffer:
         try:result=_predict(json.loads(line))
         except Exception as e:
-            print(type(e).__name__,file=sys.stderr)
+            print(type(e).__name__,getattr(e,'winerror',None),file=sys.stderr)
             result=None
         print(json.dumps(result),flush=True)

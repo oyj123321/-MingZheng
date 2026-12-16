@@ -7,7 +7,7 @@ from coating import DIGEST,MAP
 from coat_features import LABELS,from_bytes,VERSION
 from vision import DIR
 
-def dataset(path):
+def dataset(path,extractor=from_bytes):
     if sha(path)!=DIGEST:raise ValueError('Unexpected images.zip')
     import cv2
     cv2.setNumThreads(1)
@@ -27,7 +27,7 @@ def dataset(path):
                     duplicate+=1
                     continue
                 seen.add(digest)
-                features.append(from_bytes(raw))
+                features.append(extractor(raw))
                 targets.append(LABELS.index(MAP[rows[0].split()[0]]))
                 if len(targets)%500==0:print(split,len(targets),flush=True)
             print(split,len(targets),'duplicates removed',duplicate,flush=True)

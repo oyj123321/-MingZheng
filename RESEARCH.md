@@ -1,4 +1,4 @@
-# 明证 0.6 · 科研评测与标注手册
+# 明证 0.7 · 科研评测与标注手册
 
 本版用于方法探索。病例工作台与盲评库仅录入虚构素材。离线脚本从单独目录读取公开研究资料，不往工作台写入病例。不要录入真实个人资料。模型训练集与公开样本是否重叠、不同文件是否来自同一对象均未确认。本轮按图像文件或短语统计，不能推断独立受试者的表现，不能用于诊疗。
 
@@ -9,15 +9,16 @@
 | Zonghai Huang、Chuanbiao Wen、Haibei Song，[TongueImage v1](https://doi.org/10.17632/ch5j8c8vg3.1)，Mendeley Data，2023 | 仅使用 test 与 test label 的 117 对同名 PNG，阈值化与分割对比 | [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)，仅非商业研究，参考标注人员信息未核实 |
 | jack chen，[tongue](https://doi.org/10.5281/zenodo.20970467)，Zenodo，原包列出 [scasmt5 / oblidah v1](https://universe.roboflow.com/scasmt5/oblidah/dataset/1) | 对测试目录的检测标签重新映射，测试全图苔色分类 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，不假设标签经专家复核 |
 | [MTCMB 项目组及作者清单](https://doi.org/10.5281/zenodo.20465629)，Zenodo | TCMeEE 的 Symptoms 参考字段，提取原文中出现的片段并派生话题 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原发布方未提供本项目八类话题金标准 |
+| Yushuang Li、Ying Zhao，[DSCT](https://doi.org/10.5281/zenodo.5724045)，Zenodo | 从 expert data 取轻重两组，按解码后的 RGB 内容去重、提取暗线特征 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，没有无裂纹对照 |
 | 明证自行编写的虚构短句 | 每类 5 句，独立展示 | 仅用于功能回归 |
 
-外部数据不随项目分发。仅苔色分类在公开训练集上拟合。分割在非测试目录选择放大比例，问诊未训练。工作台不展示其原文或图像。原材料的来源、标注质量及使用条件仍需正式研究团队核实。模型另见 [MODEL.md](MODEL.md)。
+外部数据不随项目分发。苔色分类和裂纹轻重分组分别在公开数据上拟合。分割在非测试目录选择放大比例，问诊未训练。工作台不展示其原文或图像。原材料的来源、标注质量及使用条件仍需正式研究团队核实。模型另见 [MODEL.md](MODEL.md)。
 
 其余候选未用于计算。[TongueDx](https://github.com/tonguedx/tonguedx) 需申请，[TongueAtlas-4K](https://doi.org/10.5281/zenodo.17557646) 文件受限，[Dryad TMC-Tongue](https://doi.org/10.5061/dryad.1c59zw48r) 本次未能下载。[颜色五维标签集](https://huggingface.co/datasets/TongueProjectTCM/color-classification-opensource) 未核实标签顺序。MTCMB 的 CHGD 为对话到病历生成，不直接提供逐句八分类参考。
 
 ## 复现
 
-先按 MODEL.md 安装两个颜色权重、TOM 和 Qwen。按数据许可选择下载范围，可将 all 换为 segmentation、coating 或 text。输入包约 347 MB，下载和分析均验 SHA-256。也可从上表分别手动下载对应文件并按下列文件名放入 instance/datasets。下载失败时请保留原始压缩包，不要重新打包。
+先按 MODEL.md 安装两个颜色权重、TOM 和 Qwen。按数据许可选择下载范围，可将 all 换为 segmentation、coating、crack 或 text。下载和分析均验 SHA-256。也可从上表分别手动下载对应文件并按下列文件名放入 instance/datasets。下载失败时请保留原始压缩包，不要重新打包。
 
 ~~~sh
 python -m pip install -r requirements-train.txt
@@ -25,14 +26,34 @@ python fetch_research.py all
 python validate_seg.py instance/datasets/tongue-study.zip
 python train_coat.py instance/datasets/images.zip --compare
 python benchmark.py --images instance/datasets/tongue-study.zip --stability instance/datasets/tongue-study.zip
-python coating.py instance/datasets/images.zip
+python train_crack.py instance/datasets/dsct.zip
+python fetch_visual.py
+python train_transfer.py instance/datasets/images.zip
+python train_transfer.py instance/datasets/images.zip --local
+python coating.py instance/datasets/images.zip --experiments
 python topics.py --public instance/datasets/4.TCMeEE.jsonl
 python app.py
 ~~~
 
-仅跑虚构短句可执行 python topics.py。评测脚本支持 --out 自定结果目录，默认逐项替换 instance/research 下的同名 JSON。先备份前次结果，再做新实验。应用从数据库同目录的 research 文件夹读取，使用 MZ_DB 时需相应设置 --out。打开 http://127.0.0.1:5183/#research 查看，重新进入页面即可刷新。数据库目录与评测目录均限可信本机文件。
+仅跑虚构短句可执行 python topics.py。评测脚本支持 --out 自定结果目录，默认逐项替换 instance/research 下的同名 JSON。先备份前次结果，再做新实验。应用从数据库同目录的 research 文件夹读取，使用 MZ_DB 时需相应设置 --out。打开 http://127.0.0.1:5184/#research 查看，重新进入页面即可刷新。数据库目录与评测目录均限可信本机文件。
 
 每项报告记录生成时间、环境版本、模型标识、文件摘要、统计和匿名序号。图像编号对应测试文件名排序后的序号，症状编号按入选顺序。文件摘要受换行符影响。全部 JSON 包含所有任务和本机盲评汇总。逐项 CSV 包含参考、预测或分割指标，问诊同时包含词表基线。打印全部报告可保存为 PDF。没有任何真实教师试验数据时盲评显示空状态。
+
+## 0.7 实验记录
+
+若只对比上游模型与 Coat-02，跳过 fetch_visual.py、两条 train_transfer.py 命令，运行 coating.py 时省略 --experiments。实验权重与特征缓存分别写入 weights 和 instance。安装候选不改变工作台默认模型。
+
+| 苔色分类 | 验证正确 / 755 | 测试正确 / 352 | 测试准确率 | 测试宏平均 F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Coat-02 默认 | 519 | 251 | 71.3% | 0.662 |
+| Coat-03 冻结编码器与颜色统计 | 527 | 245 | 69.6% | 0.635 |
+| Coat-04 局部颜色差异 | 535 | 239 | 67.9% | 0.603 |
+
+沿用下方 0.6 的数据与划分。Coat-03 比较颜色统计与 DINOv2-S、MobileNetV3 的五组特征权重。Coat-04 用局部区域相对外周的色差、分位数、相关性及极端分组均值，对比单用局部特征和三种拼接权重。两轮都仅用训练集拟合标准化与逻辑回归，在验证集上按准确率与宏平均 F1 等权选择正则化强度及类别偏置。两轮都在同一测试集复测，第二轮在已知第一轮结果后开展。结果是探索性对照，仍需新的独立测试集。两个候选全量表现均下降，保留 Coat-02，未达 80% 目标。当前灰黑类仅正确 31/67，黄 70/106，白 150/179。
+
+Coat-02 首选分数不足 0.80 时提示优先复核。这个阈值只用于安排核对顺序。验证集有 332/755 张达到阈值，其中 283 张判对。测试集上 185 张被标为优先复核，其中 74 张判错。其余 167 张仍有 27 张判错。主指标保留所有 352 张，拒绝输出按错误计。分割和选区敏感性报告沿用 0.6，问诊报告沿用 0.5。没有形态或苔厚薄的独立留出验证。
+
+DSCT 仅使用两位标注者共同分组的 95 张已有裂纹图（0 较轻、1 较重）。去掉 3 张重复图，剩下 53 张较轻和 39 张较重。对整图提取 57 项多尺度暗线统计，按类别分层五折，随机种子 701。每折只用其余四折拟合标准化和类别平衡的逻辑回归（C=0.1）。折外判对 81/92，准确率 88.0%，宏平均 F1 为 0.879。工作台使用全量拟合的参数和自动分割选区。未验证选区变化的影响，不能把这项结果用于说明有无裂纹的检出率、定位准确率或临床效果。
 
 ## 0.6 视觉复测
 
@@ -78,4 +99,4 @@ python smoke.py
 python report_smoke.py
 ~~~
 
-浏览器验证需安装 Playwright 和 Chromium。设置 MZ_INFER=yes 与 MZ_FULL=yes 可在 smoke.py 里实际运行模型。report_smoke.py 需要五个离线结果文件，在临时库中测试视图、CSV 和打印，设置 MZ_PDF 可输出无真实盲评记录的演示报告。
+浏览器验证需安装 Playwright 和 Chromium。设置 MZ_INFER=yes 与 MZ_FULL=yes 可在 smoke.py 里实际运行模型。report_smoke.py 需要六个离线结果文件，在临时库中测试视图、CSV 和打印，设置 MZ_PDF 可输出无真实盲评记录的演示报告。

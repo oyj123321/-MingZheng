@@ -11,7 +11,7 @@ def check():
         target=Path(tmp)/'research'
         source=Path(os.getenv('MZ_REPORTS',Path(app.app.config['DB']).parent/'research'))
         target.mkdir()
-        keys=['segmentation','coating','stability','text','synthetic']
+        keys=['segmentation','coating','crack','stability','text','synthetic']
         for key in keys:shutil.copyfile(source/(key+'.json'),target/(key+'.json'))
         app.app.config['DB']=str(Path(tmp)/'demo.sqlite')
         app.init()
@@ -35,6 +35,8 @@ def check():
                     assert p.locator('.beforeAfter').count()==1
                     if width==1400 and key=='coating' and os.getenv('MZ_COAT_VIEW'):
                         p.screenshot(path=os.getenv('MZ_COAT_VIEW'),full_page=True)
+                if key=='coating' and json.loads((target/'coating.json').read_text(encoding='utf8'))['summary'].get('experiments'):
+                    assert 'Coat-04' in p.inner_text('#research')
                 if key in ('text','synthetic'):
                     p.get_by_text('词表单一命中',exact=False).first.click()
                     assert p.locator('table.heat').count()==1
@@ -44,7 +46,7 @@ def check():
         p.set_viewport_size(dict(width=1400,height=960))
         p.evaluate('window.print=()=>{}')
         p.get_by_text('打印全部报告').click()
-        assert p.locator('#research article').count()==6
+        assert p.locator('#research article').count()==7
         if os.getenv('MZ_PDF'):
             p.pdf(path=os.getenv('MZ_PDF'),format='A4',print_background=True,
                   margin={k:'14mm' for k in ('top','right','bottom','left')})

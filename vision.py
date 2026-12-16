@@ -22,6 +22,9 @@ TASKS = {
 lock = threading.Lock()
 
 COAT='tongue_coat_color'
+THICK='thickness'
+THICK_SHA='95c45d2e6b8e99a3eaae224fb1272f2f01fb12765603d8292971db265d0c313b'
+WEIGHTS={**TASKS,THICK:(THICK_SHA,['薄','厚'])}
 
 def has_coat():
     return (DIR/'coat02.json').is_file()
@@ -38,11 +41,11 @@ def ready():
     return importlib.util.find_spec('torch') is not None and all(
         (k==COAT and has_coat()) or (DIR/(k+'.pth')).is_file() for k in TASKS)
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def weights(task):
     import torch
     raw=(DIR/(task+'.pth')).read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=TASKS[task][0]:
+    if hashlib.sha256(raw).hexdigest()!=WEIGHTS[task][0]:
         raise ValueError('权重校验未通过')
     return torch.load(io.BytesIO(raw),map_location='cpu',weights_only=True)
 
@@ -80,14 +83,14 @@ def classify(crop,tasks=None,legacy=False):
                 z=(z+branch*gate[:,:,None,None]).relu()
                 i+=1
         p=F.linear(z.mean((2,3)),params['fc.weight'],params['fc.bias']).softmax(1)[0]
-        if len(p)!=len(TASKS[task][1]) or not torch.isfinite(p).all():
+        if len(p)!=len(WEIGHTS[task][1]) or not torch.isfinite(p).all():
             raise ValueError('模型输出异常')
-        return [{'label':TASKS[task][1][i],'score':round(float(p[i]),6)}
+        return [{'label':WEIGHTS[task][1][i],'score':round(float(p[i]),6)}
                 for i in p.argsort(descending=True).tolist()]
     with torch.inference_mode():
         return {k:predict(k) for k in (tasks or TASKS)}
 
-def analyze(blob,roi,mask=None,*,compare_coat=False):
+def analyze(blob,roi,mask=None,*,compare_coat=False,details=False):
     im=Image.open(io.BytesIO(blob)).convert('RGB')
     box=[round(n*im.size[i%2]/1000) for i,n in enumerate(roi)]
     result=dict(version=active_version(),roi=roi,box=box,source=hashlib.sha256(blob).hexdigest())
@@ -111,7 +114,22 @@ def analyze(blob,roi,mask=None,*,compare_coat=False):
             if compare_coat:
                 if not has_coat():raise ValueError('请训练 Coat-02')
                 return dict(result,models=classify(crop,[COAT]),baseline=classify(crop,[COAT],legacy=True))
-            return dict(result,models=classify(crop),digests=digests())
+            result.update(models=classify(crop),digests=digests())
+            if details:
+                if has_coat():
+                    result['priority_review']=result['models'][COAT][0]['score']<coat_features.REVIEW_THRESHOLD
+                import morphology
+                try:
+                    result['morphology']=morphology.measure(crop,region,DIR)
+                except (ValueError,OSError,ImportError,KeyError,RuntimeError,TypeError):
+                    result['morph_error']='形态分析不可用，请检查 OpenCV 与本地模型。'
+                if (DIR/'thickness.pth').is_file():
+                    try:
+                        result['thickness']=classify(crop,[THICK])[THICK]
+                        result['thickness_digest']=THICK_SHA
+                    except (ValueError,OSError,ImportError,KeyError,RuntimeError):
+                        result['thickness_error']='厚薄权重不可用'
+            return result
         except (ValueError,OSError,ImportError,RuntimeError,KeyError) as err:
             return dict(result,warning='模型未能运行，请检查依赖和文件校验。'+type(err).__name__)
 
