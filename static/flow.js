@@ -72,7 +72,7 @@ function focusItem(item){
   if(item.method)addRow(d,'结构化抽取',({model:'模型选项',lexical:'词表',fallback:'词表回退'})[item.method])
  }
  if(item.flags)addRow(d,'问诊语境',item.flags.join(' · '))
- if(item.version)addRow(d,'抽取器',item.version)
+ if(item.version)addRow(d,'抽取器',item.field==='E05'?item.version.split(' / ')[0]:item.version)
  if(item.score!==undefined)addRow(d,'候选分数（非可靠度）',item.score.toFixed(4))
  if(item.digest)addRow(d,'权重 SHA-256',item.digest)
  if(item.roi)addRow(d,'选区 · 千分比坐标',item.roi.join(' / '))
@@ -127,9 +127,11 @@ function renderPlan(r){
    if(innerWidth<1000)$('article').scrollIntoView()
   }
  }
- el('p',plan.required+'。'+(state.missing.length||state.conflict?plan.action+'。':'')+'甲乙为模拟分组，非医学结论。',node)
+ const progress='已满足 '+(plan.fields.length-state.missing.length)+' / '+plan.fields.length+' 项'
+ el('p',progress+'。'+(state.missing.length||state.conflict?plan.action+'。':'')+'甲乙为模拟分组，非医学结论。',node)
  const more=el('details','',node)
  el('summary','分组依据及重算记录（'+r.notes.length+'）',more)
+ el('div','完成条件 · '+plan.required,more)
  for(const f of plan.fields){
   el('div',f+'　'+Object.entries(plan.groups[f]).map(([k,v])=>k+'＝'+v.join('、')).join('　'),more)
  }
