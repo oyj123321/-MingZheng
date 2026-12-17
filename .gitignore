@@ -41,3 +41,11 @@ datasets/
 *.part
 *.incoming
 dx-summary.json
+# Private paired evaluations
+*-blind.json
+*-pred.json
+*-trace.json
+excluded.json
+dual-summary.json
+tmc.json
+dx.json

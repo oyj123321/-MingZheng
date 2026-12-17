@@ -1,0 +1,211 @@
+{
+  "version": "2.1.5",
+  "clean": {
+    "raw": 6719,
+    "unique": 6575,
+    "duplicate_groups": 134,
+    "cross_split": 80,
+    "conflicting_groups": 99,
+    "cross_db": 0,
+    "unknown_boxes": 7,
+    "excluded": 462,
+    "train": 5224,
+    "val": 482,
+    "test": 551,
+    "dx_test": 891
+  },
+  "tmc": {
+    "scores": {
+      "dx10": {
+        "n": 491,
+        "positive": 96,
+        "correct": 306,
+        "auc": 0.9418776371308016,
+        "ba": 0.7500527426160337
+      },
+      "coat02": {
+        "n": 491,
+        "positive": 96,
+        "correct": 437,
+        "auc": 0.8773206751054853,
+        "ba": 0.8015427215189874
+      },
+      "resnet": {
+        "n": 491,
+        "positive": 96,
+        "correct": 393,
+        "auc": 0.765743670886076,
+        "ba": 0.6709388185654008
+      },
+      "raw_dx10": {
+        "n": 491,
+        "positive": 96,
+        "correct": 307,
+        "auc": 0.690084388185654,
+        "ba": 0.6842958860759494
+      },
+      "raw_coat02": {
+        "n": 491,
+        "positive": 96,
+        "correct": 426,
+        "auc": 0.8666798523206751,
+        "ba": 0.7797336497890295
+      },
+      "teacher": {
+        "n": 485,
+        "positive": 93,
+        "correct": 420,
+        "auc": null,
+        "ba": 0.6587393021724819
+      },
+      "majority": {
+        "n": 485,
+        "positive": 93,
+        "correct": 419,
+        "auc": null,
+        "ba": 0.8337996488918148
+      },
+      "guided": {
+        "n": 485,
+        "positive": 93,
+        "correct": 426,
+        "auc": null,
+        "ba": 0.7156023699802502
+      },
+      "paired_coat02": {
+        "n": 485,
+        "positive": 93,
+        "correct": 431,
+        "auc": 0.8736559139784946,
+        "ba": 0.7957949308755761
+      },
+      "Crack": {
+        "n": 551,
+        "positive": 187,
+        "correct": 313,
+        "auc": 0.6996973614620673,
+        "ba": 0.6379723217958512
+      },
+      "Toothmark": {
+        "n": 551,
+        "positive": 43,
+        "correct": 330,
+        "auc": 0.49954220838674235,
+        "ba": 0.5057452847463835
+      }
+    },
+    "count": {
+      "total": 551,
+      "roi": 551,
+      "eligible": 491,
+      "verify": 59,
+      "agree": 426,
+      "missing": 0,
+      "abstain": 6
+    },
+    "delta": {
+      "low": -0.020618556701030927,
+      "high": 0.04742268041237113,
+      "change": 0.01443298969072165,
+      "improved": 38,
+      "worse": 31
+    }
+  },
+  "dx": {
+    "scores": {
+      "dx10": {
+        "n": 890,
+        "positive": 154,
+        "correct": 639,
+        "auc": 0.9343502964426877,
+        "ba": 0.8166466685488425
+      },
+      "coat02": {
+        "n": 890,
+        "positive": 154,
+        "correct": 785,
+        "auc": 0.8684359119141728,
+        "ba": 0.7104390175042349
+      },
+      "resnet": {
+        "n": 890,
+        "positive": 154,
+        "correct": 706,
+        "auc": 0.7038749294184077,
+        "ba": 0.6336638904573687
+      },
+      "raw_dx10": {
+        "n": 890,
+        "positive": 154,
+        "correct": 425,
+        "auc": 0.5129164313946922,
+        "ba": 0.5300589356295878
+      },
+      "raw_coat02": {
+        "n": 890,
+        "positive": 154,
+        "correct": 680,
+        "auc": 0.5988495200451722,
+        "ba": 0.5569505223037832
+      },
+      "teacher": {
+        "n": 851,
+        "positive": 152,
+        "correct": 728,
+        "auc": null,
+        "ba": 0.6108397334538063
+      },
+      "majority": {
+        "n": 851,
+        "positive": 152,
+        "correct": 737,
+        "auc": null,
+        "ba": 0.7743016339131089
+      },
+      "guided": {
+        "n": 851,
+        "positive": 152,
+        "correct": 732,
+        "auc": null,
+        "ba": 0.6342942925984489
+      },
+      "paired_coat02": {
+        "n": 851,
+        "positive": 152,
+        "correct": 749,
+        "auc": 0.8718375875310594,
+        "ba": 0.7108086740456291
+      },
+      "Crack": {
+        "n": 890,
+        "positive": 743,
+        "correct": 592,
+        "auc": 0.6911308264894114,
+        "ba": 0.6412136860127631
+      },
+      "Toothmark": {
+        "n": 890,
+        "positive": 539,
+        "correct": 568,
+        "auc": 0.6531933674790817,
+        "ba": 0.617329760186903
+      }
+    },
+    "count": {
+      "total": 891,
+      "roi": 890,
+      "eligible": 891,
+      "verify": 63,
+      "agree": 788,
+      "missing": 1,
+      "abstain": 39
+    },
+    "delta": {
+      "low": -0.02937720329024677,
+      "high": 0.01762632197414806,
+      "change": -0.005875440658049354,
+      "improved": 48,
+      "worse": 53
+    }
+  }
+}

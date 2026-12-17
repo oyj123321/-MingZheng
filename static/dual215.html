@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 双库评测</title>
+<link rel="stylesheet" href="review21.css"><link rel="stylesheet" href="dx213.css">
+<style>
+#report section{margin-top:16px}#switch{display:flex;gap:6px;flex-wrap:wrap}
+#switch button[aria-pressed=false]{background:#dfeae1;color:#135446}
+#switch button[aria-pressed=true]{background:#12584e;color:white}
+#delta{font-weight:600}#metrics div{font-size:14px}.scroll table{min-width:530px}
+#flow{display:flex;gap:10px;flex-wrap:wrap}#flow div{flex:1 1 135px;margin:0}#flow b{display:block;font-size:21px}
+td:nth-child(3){min-width:86px}#intro p{max-width:730px}
+</style></head><body>
+<header><div><a href="/" class="mark">明</a><b>明证</b><span>科研实验室　/　2.1.5</span><a href="dx213.html">八项属性基线 ↗</a></div></header>
+<main>
+<section id="intro"><small>双库评测　 /　 FROZEN MODELS</small>
+<h1>同一张舌图，大模型复核改变了什么？</h1>
+<p>用两套留出图像比较冻结的小模型，再检查视觉大模型与小模型意见不一致时，调取另一项证据会带来多少纠正和误改。</p>
+<div id="meta"><span>离线结果</span><span>仅展示汇总</span><span>非商业学术研究</span></div>
+</section>
+<p id="notice" role="status">正在核对分组和配对结果…</p>
+<div id="report" hidden>
+<div class="line"><div id="switch"><button data-key="tmc">TMC-Tongue</button><button data-key="dx">TongueDx2</button></div>
+<button id="export" class="light">导出当前汇总 ↓</button></div>
+<div id="metrics" aria-live="polite"></div>
+<p id="note" class="warn"></p>
+<section><small>01　/　独立小模型</small><h2>黄苔识别</h2>
+<p>前 3 行共用 TOM-S 选区。后 2 行对同一批图直接使用原图，以观察选区的影响。分数越高越好。</p>
+<div class="scroll" id="base"></div>
+<p class="muted">AUROC 衡量排序。平衡准确率是灵敏度与特异度的平均值。选区通过率不代表分割准确率。</p></section>
+<section><small>02　/　受限工具调用回放</small><h2>Qwen3-VL-8B 独立看图</h2>
+<p>大模型只看原图。与 Coat-02 意见相同时保留判断，分歧时读取已冻结的 ResNet 结果作为第三票。缺选区或大模型无法判断时交人工。下列计数只包括有黄苔参考的图。</p>
+<div id="flow"></div><p id="delta" class="box warm"></p>
+<div class="scroll" id="paired"></div>
+<p class="muted">只在同一批可判图上比较。差值为协作与三小模型多数票的准确率之差，区间来自 2,000 次按图配对重采样。弃权样本未计入，不能外推为教学或临床收益。</p></section>
+<section><small>03　/　其他属性</small><h2>DX10 对裂纹和齿痕的排序</h2><div class="scroll" id="shape"></div>
+<p class="muted">TMC 只评估是否出现标注框，缺框不保证该特征不存在。TongueDx2 使用发布方属性。两库分开解释。</p></section>
+<section><small>04　/　数据核验</small><h2>清洗时保留了哪些图？</h2><p id="clean"></p>
+<details><summary>查看排除依据和适用范围</summary>
+<p>每张图仅用一份 YOLO 标注，XML、COCO 用于交叉核对目标类别。重复组全组隔离，缺失、无效或目标类别不一致的记录单独保留。黑苔和灰黑合并类定义不同，本页不报告灰黑苔准确率。</p>
+<p>跨库比对已标注图的文件摘要，无法排除近似图、同人多图或预训练数据重叠。没有大模型蒸馏训练，教师模型输出不充当参考答案。</p></details></section>
+</div>
+</main><script src="dual215.js"></script></body></html>
