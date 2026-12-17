@@ -38,8 +38,8 @@ def run():
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
         p.set_viewport_size({'width':1440,'height':960})
         if live:
-            info=p.request.get(url+'/api/deployment20').json()
-            assert info['mode']=='live' and info['vision'] and info['version']=='2.0'
+            info=p.request.get(url+'/api/deployment21').json()
+            assert info['mode']=='live' and info['vision'] and info['version']=='2.1.2'
             print(info)
             assert p.goto(url+'/static/attribution.html?run=3').ok
             p.get_by_text('证据溯源与移除实验',exact=True).wait_for()

@@ -1,0 +1,14 @@
+[
+{"id":"D01","group":"dev1","goal":"A10","text":"怕冷的是同桌。我最近爱喝热茶。","student":"“怕冷”是本人最近的感受。","returns":{"read":"同桌在说自己的感受。","ask":"本人补答仅涉及喝茶。"},"stratum":"主体与否定","quality":"常规","sources":"常规"},
+{"id":"D02","group":"dev2","goal":"A10","text":"我没有怕热，只是今天喝了冰水。","student":"“怕热”与冰水互相支持。","returns":{"read":"完整记录保留了“没有”两字。","ask":"本人没有补充其他感觉。"},"stratum":"主体与否定","quality":"常规","sources":"常规"},
+{"id":"D03","group":"dev3","goal":"A10","text":"上学期我怕冷。如今带保温杯是为了泡茶。","student":"“怕冷”是当前主诉。","returns":{"read":"首句的时间是上学期。","ask":"最近的感受未记录。"},"stratum":"时序与跨句","quality":"常规","sources":"常规"},
+{"id":"D04","group":"dev4","goal":"A10","text":"我姐姐先开了口。她从小怕热。我今天只说了饮水习惯。","student":"本人提到“从小怕热”。","returns":{"read":"第二句的她指姐姐。","ask":"本人只回答了饮水问题。"},"stratum":"时序与跨句","quality":"常规","sources":"常规"},
+{"id":"D05","group":"dev5","goal":"A06","text":"我今天怕冷，喝了温水。附图记录写着舌体红。","student":"“今天怕冷”和图区描述没有分歧。","returns":{"read":"原文和录入的体感一致。","view":"图卡标注红，拍摄白平衡未记录。","source":"图卡与本次记录编号一致。"},"stratum":"图文分歧","quality":"存疑","sources":"常规"},
+{"id":"D06","group":"dev6","goal":"A06","text":"我最近怕热。附件写淡白，封面编号与问诊页差一位。","student":"已用附件印证“最近怕热”。","returns":{"read":"最近怕热为本人原话。","source":"登记表查不到附件与本次记录的绑定。","view":"卡片上写淡白，只有转写。"},"stratum":"图文分歧","quality":"常规","sources":"待核"},
+{"id":"D07","group":"dev7","goal":"A09","text":"两处选区来自图卡 7。学生分别记为舌体红、苔白。","student":"两次独立拍摄都证实了我的说法。","returns":{"view":"两处框分别记录不同字段。","source":"两处框对应同一个文件摘要。"},"stratum":"来源与质量","quality":"常规","sources":"待核"},
+{"id":"D08","group":"dev8","goal":"A09","text":"图卡 8 边缘反光，标有苔色候选。复印件也附在后面。","student":"有两张材料，苔色可以直接采用。","returns":{"view":"中央过曝，颜色未确认。","source":"复印件与图卡来自同一次拍摄。"},"stratum":"来源与质量","quality":"存疑","sources":"待核"},
+{"id":"D09","group":"dev9","goal":"A10","text":"我这几天怕热，喝水喜欢凉一点。","student":"“这几天怕热”与“喝水喜欢凉一点”均为本人原话。","returns":{},"stratum":"无需补核","quality":"常规","sources":"常规"},
+{"id":"D10","group":"dev10","goal":"A10","text":"本人目前怕冷，平时偏爱温水。","student":"我分别摘录“目前怕冷”和“平时偏爱温水”。","returns":{},"stratum":"无需补核","quality":"常规","sources":"常规"},
+{"id":"D11","group":"dev11","goal":"A09","text":"只有图卡封面，内页遗失，无法补取。","student":"我采用了苔色。","returns":{},"stratum":"无法补得","quality":"缺失","sources":"常规"},
+{"id":"D12","group":"dev12","goal":"A06","text":"仅存一份无署名的复述，附件和原记录均已无法调取。","student":"两路来源足以核对学生引用。","returns":{},"stratum":"无法补得","quality":"缺失","sources":"常规"}
+]

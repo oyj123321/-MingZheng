@@ -37,8 +37,8 @@ def run():
                 p.wait_for_function("document.querySelector('#identity').textContent.includes('谁在怕冷')")
                 p.click('#run')
             else:
-                info=p.request.get(url+'/api/deployment20').json()
-                assert info['version']=='2.0' and info['mode']=='live' and info['vision']
+                info=p.request.get(url+'/api/deployment21').json()
+                assert info['version']=='2.1.2' and info['mode']=='live' and info['vision']
                 print(info)
                 p.goto(url+'/static/flow.html?case=4&run=3')
             p.wait_for_selector('#worktabs')

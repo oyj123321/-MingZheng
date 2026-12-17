@@ -12,6 +12,7 @@ import attribution18
 import follow19
 import desk20
 import study20
+import review21
 import vision, spans, interview, segment, blind, research, coat_review
 
 app = Flask(__name__)
@@ -40,6 +41,7 @@ def init():
         con.executescript(follow19.SCHEMA)
         con.executescript(desk20.SCHEMA)
         con.executescript(study20.SCHEMA)
+        con.executescript(review21.SCHEMA)
         con.executescript("""
         CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, data TEXT NOT NULL, photo BLOB, rev INTEGER DEFAULT 1);
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, cid INTEGER, stamp INTEGER, action TEXT, snapshot TEXT);
@@ -234,6 +236,7 @@ attribution18.install(app,db)
 follow19.install(app,db)
 desk20.install(app,db)
 study20.install(app,db)
+review21.install(app,db)
 
 @app.get('/api/lab19')
 def lab19():

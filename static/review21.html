@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 科研实验与盲评</title>
+<link rel="stylesheet" href="review21.css">
+<header><div><a href="/" class="mark">明</a><b>明证</b><span>科研实验室　/　2.1.2</span><a href="flow.html">带教工作台 ↗</a></div></header>
+<main>
+<section id="intro">
+<small>RESEARCH　 /　 01　主动取证</small>
+<h1>两种策略，先核对哪条证据？</h1>
+<p>固定优先级与 27B 共用同一组候选动作，每例最多补核两步。图卡只有文字记录。这里使用虚构教学材料。</p>
+<div id="meta"></div>
+</section>
+<p id="notice" role="status" aria-live="polite">正在读取材料版本…</p>
+<div id="home" hidden>
+<div class="layout">
+<section>
+<small>01　/　运行记录</small><h2>配对实验</h2>
+<div id="stats"></div>
+<details><summary>查看 60 例盲测设计</summary>
+<p>下方为计划配额。正式题目由独立出题人准备，另行导入。每组使用不同原型。</p><div id="plan"></div>
+<p>前四类各有至少两个可选动作。后两类检验过度补查和错误采纳。首步全部合理的题不进入主要分母。</p></details>
+</section>
+<section>
+<small>02　/　独立参考</small><h2>进入评审席</h2>
+<p>两位评审各自锁定首步，再查看补充记录。两人全部完成后，第三人仲裁分歧并锁定参考。</p>
+<form id="login">
+<label>评审席位<select id="role"></select></label>
+<label>专用口令<input id="code" type="password" minlength="8" maxlength="100" placeholder="至少 8 位，请自行保管" autocomplete="off" required></label>
+<label id="claim"><input type="checkbox" id="bind"> 首次认领席位，确认已保存独立口令</label>
+<button>进入评审 →</button></form>
+<p class="muted">席位在本批次内使用，未核验人员身份。勿填写真实姓名或临床信息。仅在受控环境使用。</p>
+</section></div></div>
+<div id="work" hidden><div class="line"><b id="progress"></b><button id="leave" class="light">退出席位</button></div><div id="stage"></div></div>
+</main><script src="review21.js"></script></html>
