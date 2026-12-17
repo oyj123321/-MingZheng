@@ -1,0 +1,12 @@
+{
+ "version":"teaching-checks-2.0.0",
+ "checks":[
+  {"id":"A01","title":"舌图质量","all":["roi","image"],"optional":["body","coat"],"exclude":["poor"],"ask":"请核对原图、选区和拍摄质量。"},
+  {"id":"A02","title":"舌体描述","depends":["A01"],"all":["body"],"optional":["coat"],"exclude":["weakBody"],"ask":"请复看舌体选区，确认颜色描述有无依据。"},
+  {"id":"A03","title":"舌苔描述","depends":["A01"],"all":["coat"],"optional":["body"],"exclude":["weakCoat"],"ask":"请单独核对苔色，不能由舌体颜色代替。"},
+  {"id":"A04","title":"问诊语境","all":["text"],"any":["quote","self"],"exclude":["other","negative","uncertain"],"ask":"这句话说的是谁？请核对否定词与疑问范围。"},
+  {"id":"A05","title":"症状时序","all":["text"],"any":["current","past"],"optional":["quote"],"exclude":["pastOnly"],"ask":"请分开记录过去与现在的感受。"},
+  {"id":"A07","title":"学生引证","depends":["A04","A05"],"all":["student","quote"],"optional":["current"],"exclude":["broken","cross","opposite"],"ask":"请指出支持学生理由的完整原句，并补列相反信息。"},
+  {"id":"A08","title":"来源独立性","all":["text","image"],"optional":["quote"],"exclude":["repeat","sharedImage"],"ask":"请区分同一来源的重复提取与独立证据。"}
+ ]
+}

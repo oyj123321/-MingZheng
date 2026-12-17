@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>明证 · 病例执行图</title>
-<link rel="stylesheet" href="flow.css">
-<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.9</small><a href="lab19.html">四组评测 ↗</a><a id="provenance" href="attribution.html">证据溯源 ↗</a><a href="teaching.html">教师审定 ↗</a><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
+<title>明证 2.0 · 带教工作台</title>
+<link rel="stylesheet" href="flow.css"><link rel="stylesheet" href="desk20.css">
+<header><a href="/">明</a><b>明证　/　带教工作台</b><small>2.0</small><a href="study20.html">12 例带教试验 ↗</a><a href="lab19.html">四组评测 ↗</a><a id="provenance" href="attribution.html">证据溯源 ↗</a><a href="teaching.html">教师审定 ↗</a><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
 <section id="commands">
 <label>病例 <select id="cases" aria-label="选择病例"></select></label>
 <button id="sample">新建合成示例</button>
+<button id="create20">＋ 录入病例</button>
+<button id="exercise20">语境练习</button>
 <label>运行记录 <select id="runs" aria-label="运行记录"></select></label>
 <label>新运行目标 <select id="goal" aria-label="新运行目标"></select></label>
 <label>规则 <select id="policy"><option value="">模拟演示</option></select></label>
@@ -14,6 +16,7 @@
 <button id="run" class="primary">开始核查 →</button>
 </section>
 <div role="status" id="status"></div>
+<nav id="strip" aria-label="复盘进度"></nav>
 <main>
 <aside><h3>01　原始资料</h3><div id="identity"></div>
 <div id="photo"><img alt="原图与选区"><div id="box"></div></div>
@@ -21,9 +24,11 @@
 <h4>问诊原文</h4><div id="text"></div><p id="loc"></p>
 <h4>本轮提示</h4><div id="alerts"></div>
 </aside>
-<section id="middle"><h3>02　实际执行路径</h3><div id="stats"></div>
-<div id="follow" hidden></div><div id="assessment" hidden></div><div id="plot"></div>
-<p>点击字段回到原句或图区。候选须经复核后才参与分组。每条连线指向该步记录，分组只验证工程逻辑。</p></section>
+<section id="middle"><h3>02　病例执行图</h3><div id="stats"></div>
+<nav id="worktabs" hidden><button data-view="path" class="current">取证与补核</button><button data-view="checks20">本体检查</button><button data-view="feedback20">教学反馈</button><button data-view="remove20">移除对照</button></nav>
+<div id="path"><div id="follow" hidden></div><div id="assessment" hidden></div><div id="plot"></div>
+<p>点击字段回到原句或图区。候选须经复核后才参与分组。每条连线指向该步记录，分组只验证工程逻辑。</p></div>
+<div id="checks20" hidden></div><div id="feedback20" hidden></div><div id="remove20" hidden></div></section>
 <article><h3>03　证据与复核</h3>
 <div id="details"></div>
 <form hidden><label>审核代号<input id="who" maxlength="32" required placeholder="如 T01"></label>
@@ -35,4 +40,5 @@
 <div id="notes"></div></article>
 </main>
 <footer>仅供虚构教学资料复盘。分数未经临床校准，模型不直接裁决。教师记录仅用于该次核查，不自动改写病例或训练模型。</footer>
-<script src="/api/ontology.js"></script><script src="follow19.js"></script><script src="flow.js"></script></html>
+<dialog id="panel20"></dialog>
+<script src="/api/ontology.js"></script><script src="follow19.js"></script><script src="desk20.js"></script><script src="flow.js"></script></html>

@@ -10,6 +10,8 @@ import case_agent
 import teaching17
 import attribution18
 import follow19
+import desk20
+import study20
 import vision, spans, interview, segment, blind, research, coat_review
 
 app = Flask(__name__)
@@ -36,6 +38,8 @@ def init():
         con.executescript(teaching17.SCHEMA)
         con.executescript(attribution18.SCHEMA)
         con.executescript(follow19.SCHEMA)
+        con.executescript(desk20.SCHEMA)
+        con.executescript(study20.SCHEMA)
         con.executescript("""
         CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, data TEXT NOT NULL, photo BLOB, rev INTEGER DEFAULT 1);
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, cid INTEGER, stamp INTEGER, action TEXT, snapshot TEXT);
@@ -228,6 +232,8 @@ case_agent.install(app,db,getcase)
 teaching17.install(app,db)
 attribution18.install(app,db)
 follow19.install(app,db)
+desk20.install(app,db)
+study20.install(app,db)
 
 @app.get('/api/lab19')
 def lab19():
@@ -269,6 +275,9 @@ def sandbox():
            text='以前偶有失眠。今天否认口渴，怕冷，喜欢喝热水。',
            quote='',student='请核对否定词和既往描述，比较原始材料与提取结果。',
            demo=True,roi=[120,30,880,975])
+    if request.form.get('exercise')=='context20':
+        d.update(name='语境练习 · 谁在怕冷',text='室友最近怕冷。我现在喜欢喝温水，其他情况没说。',
+                 student='我引用“怕冷”说明本人现在怕冷，饮水偏温也证明了这一点。')
     with db():cid=create(d,demo_image())
     return jsonify(id=cid)
 

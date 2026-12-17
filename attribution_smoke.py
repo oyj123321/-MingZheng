@@ -23,7 +23,8 @@ def run():
         p.click('#sample')
         p.wait_for_selector('#photo img')
         p.click('#run')
-        p.wait_for_selector('#assessment strong')
+        # The first image invocation includes a cold PyTorch import on Windows.
+        p.wait_for_selector('#assessment strong',timeout=60000)
         def wait(sel,text):p.wait_for_function('([s,t])=>document.querySelector(s).textContent.includes(t)',arg=[sel,text])
         p.locator('#assessment button').nth(1).click()
         p.fill('#who','TEMP')

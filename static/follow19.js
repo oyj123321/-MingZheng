@@ -5,7 +5,7 @@ function renderFollow(r){
  el('b','优先核查　·　'+v.owner,head)
  el('small','追加 '+v.used+' / '+v.limit,head)
  if(r.edition!=='1.9'){
-  el('p','历史记录保留当时的判断。点击「开始核查」生成 1.9 记录。',root)
+  el('p','历史记录保留当时的判断。点击「开始核查」新建记录。',root)
   return
  }
  const focus=id=>{
