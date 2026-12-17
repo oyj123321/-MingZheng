@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 中医辨证带教工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#1a3533;font:14px/1.6 "Microsoft YaHei",sans-serif;--jade:#11675d;--red:#b44630;--line:#dce3da;--mut:#617572}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid #d5dfd8;padding:8px 14px;border-radius:8px;font-weight:600;transition:.18s}button:hover{border-color:#459186;background:#edf7f2}button:focus-visible{outline:3px solid #daa851}header{background:#103b39;color:#fff}.row,nav,header>div,.between{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}header>div,main{max-width:1560px;margin:auto;padding:0 4%}header>div{height:78px;gap:5vw}header button{background:none;color:#c6d9d4;border:none;border-radius:0;height:78px;font-weight:400;border-bottom:3px solid transparent}header button:hover,header button.on{background:#ffffff09;border-color:#dbbf82;color:white}.seal{font:bold 28px serif;border:2px solid #e3c78b;color:#e3c78b;border-radius:8px;padding:3px}.brand{font:bold 26px SimSun,serif;letter-spacing:4px}.en,small,.num{font:12px/1.5 Consolas,monospace;letter-spacing:.6px}.en{display:block;font-size:10px;color:#ddc697;letter-spacing:2px}.badge{margin-left:auto;color:#eed9a9;border:1px solid #ffffff35;padding:5px 12px;border-radius:20px;font-size:12px}
+main{padding-top:29px;padding-bottom:30px}h1,h2,h3,p{margin:0}h1{font: bold 30px/1.5 SimSun,serif}h2{font-size:17px}h3{font-size:15px}p{color:var(--mut);line-height:1.85;margin:6px 0}small,.num{color:var(--mut)}.mut{font-size:12px;color:var(--mut)}.primary{background:var(--jade);color:white;border-color:var(--jade)}.primary:hover{background:#124c46}.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:23px 0 18px}.case{text-align:left;background:#fafbf7;padding:15px 18px;border-radius:12px;position:relative}.case.active{border:1px solid var(--jade);box-shadow:inset 4px 0 var(--jade);background:#e5efea}.case b{display:block;font-size:17px;margin-top:7px}.pill{font-weight:500;display:inline-block;border-radius:5px;background:#e2f2e9;color:#126355;padding:3px 9px;font-size:12px}.red{background:#fcebe4;color:var(--red)}.amber{background:#fff0d2;color:#8c5d13}.grey{background:#edf0ec;color:#677672}.grid{display:grid;grid-template-columns:24fr 46fr 30fr;gap:15px;align-items:start}.panel{border:1px solid var(--line);background:#fffffc;box-shadow:0 4px 15px #122b251f;border-radius:14px;overflow:hidden;min-width:0}.head{padding:17px 19px;border-bottom:1px solid var(--line)}.pad{padding:18px}.source{padding:16px;border-bottom:1px solid var(--line)}.source:last-child{border:0}.source a,.link{border:none;padding:0;color:var(--jade);background:transparent;font-size:13px}.source .row{gap:8px}.stamp{color:#15685c;background:#e6f1eb;border-radius:7px;width:32px;line-height:32px;text-align:center;font:bold 21px/32px SimSun}.switch{width:34px;height:20px;border-radius:20px;background:#aeb9b8;padding:3px;border:0}.switch:after{content:'';display:block;background:white;width:14px;height:14px;border-radius:50%}.switch[aria-checked=true]{background:var(--jade)}.switch[aria-checked=true]:after{margin-left:14px}.source.off{background:#f3f4ef}.ill{width:76px;flex-shrink:0}.chart{background-color:#f5f8f4;background-image:radial-gradient(#bacdc580 1px,transparent 1px);background-size:16px 16px;padding:5px}.chart svg{width:100%;display:block}.node{cursor:pointer}.node:hover rect,.node:focus rect{stroke-width:3}.desc{padding:14px 18px 18px;border-top:1px solid var(--line)}.box{padding:13px 15px;background:#f3f5f0;border-radius:9px;margin:12px 0}.warning{background:#fcf1eb;color:#903927}.candidate{display:flex;width:100%;justify-content:space-between;align-items:center;margin:9px 0;padding:12px;background:#f5faf7;color:#125a52}.wide{width:100%;margin-top:10px;padding:12px}.rule{border-bottom:1px solid var(--line);padding:16px 0}.rule:first-child{padding-top:0}.rule:last-child{border:0}.note{font-size:12px;color:#5c706d;margin-top:22px}.bar{flex-wrap:wrap}.bar .row{flex-wrap:wrap}dialog{border:none;border-radius:16px;padding:24px;color:inherit;background:#fffffc;width:min(94vw,560px);max-height:90vh;box-shadow:0 26px 100px #0c252c40}dialog::backdrop{background:#072d2c80;backdrop-filter:blur(3px)}dialog h2{font-size:20px}.close{font-size:20px;padding:0 9px}input,textarea,select{width:100%;border:1px solid #c8d5cc;background:white;border-radius:7px;padding:10px;margin:5px 0 13px}textarea{resize:vertical}label{display:block;font-weight:600}mark{background:#ffdf98;padding:2px}blockquote{margin:20px 0;border-left:4px solid #c39748;background:#f7f4e8;padding:18px;font-size:18px}.log{overflow-wrap:anywhere;white-space:pre-wrap}.foot{padding:12px 18px;background:#f0f5f1}.timer{font:17px Consolas;color:var(--jade)}.tab{display:none}.score{font-size:24px;font-weight:bold}.section{margin-top:18px}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#183f39;color:white;padding:10px 20px;border-radius:8px;z-index:3}button:disabled{opacity:.5;cursor:default} @media(max-width:1050px){.grid{grid-template-columns:1fr 1.75fr}.result{grid-column:1/-1}.badge{display:none}header>div{gap:16px}nav{gap:1px}}@media(max-width:730px){header>div{height:auto;display:block;padding-top:14px}header button{height:48px;padding:5px 10px}nav{justify-content:space-between}.cases{display:flex;overflow:auto;gap:8px}.case{min-width:175px;padding:10px}.case b{font-size:14px}.grid{display:flex;flex-direction:column}.panel{width:100%}.map{order:-1}.num{letter-spacing:0}main{padding:16px 3%}.bar{gap:10px}h1{font-size:25px}.pad,.head{padding:13px}.chart{overflow:auto}.chart svg{min-width:410px}.bar .row{gap:6px}.bar button{font-size:12px}}
+
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif}header>div{height:68px;gap:3.4vw}header button{height:68px}header nav{gap:4px}header nav a{color:#f4d699;font-weight:600;text-decoration:none;padding:7px 12px}
+h1{font-family:"Microsoft YaHei",sans-serif;font-size:28px;letter-spacing:.5px}
+main{padding-top:20px}.cases{margin:15px 0}.case{padding:12px 16px}.case.active{background:#deeee6}
+.box{line-height:1.75}.result .pad{padding:16px}.chart{background:radial-gradient(#c2d6cc77 .9px,transparent .9px);background-size:16px 16px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.cmp section{padding:22px;border:1px solid var(--line);background:white;border-radius:14px}
+.cmp section:last-child{border-top:4px solid #177262}.cmp section:first-child{border-top:4px solid #bb944f}
+.cmp article{padding:16px;margin:14px 0;background:#f2f6f3;border-radius:10px}
+.cmp h3{font-size:17px}.cmp article p{font-size:16px;color:#37554e}.cmp article small{color:#186152}
+.orig{background:#e6eee5;margin:16px 0;border-radius:10px;padding:16px 21px;font-size:16px}
+.orig p{margin:3px 0;color:#26433e}.orig b{color:var(--jade);margin-right:15px}.bar select{width:auto;margin:0}
+@media(min-width:1061px) and (max-height:910px){.chart svg{max-height:340px}.cases{margin:12px 0}.case{padding:9px 14px}.head{padding:12px 18px}.desc{padding:12px 18px}main{padding-top:14px}}
+@media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(3,1fr);align-items:center}header nav a{text-align:center}header nav button,header nav a{padding:5px 2px}.cases{display:grid;grid-template-columns:repeat(3,1fr)}.case{min-width:0;padding:9px 5px}.case .between{display:block}.case small{display:none}.case b{font-size:13px}}
+.endnote{background:#124c46;color:#fff;padding:16px 22px;border-radius:10px;line-height:1.9}
+@media(max-width:1060px){header .badge{display:none}header>div{gap:2vw}header button{padding:6px 9px}}
+@media(max-width:780px){header>div{height:auto;display:block;padding:12px 3% 0}header nav{overflow:auto;white-space:nowrap}header nav a,header nav button{font-size:13px;padding:7px 8px;height:auto}header nav{padding:5px 0 0}.cmp{grid-template-columns:1fr}.case{min-width:154px}.chart svg{min-width:0}h1{font-size:22px}.cmp section{padding:13px}.orig{font-size:14px}}
+</style>
+<header><div><div class="row"><span class="seal">明</span><div class="brand">明证<span class="en">MINGZHENG</span></div></div><nav id="nav"></nav><span class="badge">中医辨证带教　·　虚构病例</span></div></header>
+<main id="root"></main><dialog id="modal"></dialog><div id="toast" hidden></div>
+<script>
+const $=id=>document.getElementById(id),root=$('root'),modal=$('modal'),key='mingzheng-contest-01',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const cases=[
+ {name:'两路证据一致',tongue:'舌红、苔黄',q:'口渴，喜欢喝凉水',before:'近来总觉得',after:'，尤其是下午。',s:'热',student:'我依据舌象和饮水偏好，选择热向候选。'},
+ {name:'问诊记录缺项',tongue:'舌淡、苔白',q:'饮水偏好未记录',before:'最近胃口一般。',after:'。',s:'寒',student:'我根据舌象选了寒向，但忘了追问饮水偏好。'},
+ {name:'舌象与问诊冲突',tongue:'舌红、苔黄',q:'怕冷，喜欢喝热水',before:'这几天总是',after:'，其他变化记不清。',s:'热',student:'我只根据怕冷、喜热饮选择寒向，尚未解释舌象差异。'}]
+const rules=[['R01','核查记录完整性','舌象标注和问诊原句必须同时可用。一路关闭或缺项时暂停归并，只展示单路提示。'],['R02','核对方向标签','本组虚构样本中，红黄舌图与喜凉饮句预标为热向，淡白舌图与喜热饮句预标为寒向。两路相同才保留单一方向。'],['R03','保留分歧','两路预标方向不一致时，保留两种方向，交老师逐项核对。不可用虚实规则直接化解寒热冲突。'],['R04','限定人工意见范围','意见仅针对当前病例的本次证据组合，不更改公共规则。证据一旦变化，旧意见留档，需重新复核。']]
+let state={records:cases.map(()=>({t:true,q:true,extra:'',review:null})),logs:[]},durable=true
+try{let old=JSON.parse(sessionStorage.getItem(key));if(old?.records?.length===3&&Array.isArray(old.logs))state=old}catch{durable=false}
+let id=2,tab=0,step='rule',timer=null,started=0,toastId
+function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{durable=false}}
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,2800)}
+function info(i=id){
+ const c=cases[i],v=state.records[i],t=v.t?c.s:'',q=v.q?(['热',v.extra,'寒'][i]):'',missing=!t||!q,conflict=!missing&&t!==q
+ const raw=i===1&&v.extra?(v.extra==='寒'?'喜欢喝热水':'喜欢喝凉水'):c.q
+ return {c,v,t,q,raw,missing,conflict,code:missing?0:conflict?2:1,labels:missing?['寒向','热向']:conflict?['寒向','热向']:[t+'向'],status:v.review?'已复核':missing?'待补核':conflict?'待裁决':'可追溯',color:v.review?'':missing?'amber':conflict?'red':''}
+}
+function eventLog(action,detail,idx=id){let a=info(idx);state.logs.unshift({time:new Date().toISOString(),case:idx+1,action,detail,rule:rules[a.code][0],tongue:a.t||'—',question:a.q||'—',record:a.raw,review:a.v.review});save()}
+function badge(a){return '<span class="pill '+a.color+'">'+a.status+'</span>'}
+function drawTongue(big=false){
+let hot=cases[id].s==='热'
+return `<svg viewBox="0 0 240 160" role="img" aria-label="模拟舌象示意图"><rect width="240" height="160" rx="13" fill="#efe3da"/><ellipse cx="120" cy="65" rx="92" ry="45" fill="#a57870"/><path d="M53 62 Q120 -4 187 62 L180 117 Q120 175 60 117Z" fill="${hot?'#c86560':'#dda5a2'}"/><ellipse cx="120" cy="76" rx="46" ry="34" fill="${hot?'#e9b864':'#fae6da'}"/><path d="M120 53V123" stroke="#b57c6e" opacity=".65" stroke-width="3"/><rect x="73" y="40" width="94" height="72" rx="5" fill="none" stroke="#15645b" stroke-width="4" stroke-dasharray="7 4"/>${big?'<text x="10" y="20" font-size="11" fill="#71432c">T01 · ROI</text>':''}</svg>`
+}
+function graph(a){
+const {t,q,conflict,missing}=a,col=conflict?'#b64933':missing?'#996615':'#1c7163'
+function node(x,y,w,name,sub,k,clr='#25675d'){
+return `<g class="node" tabindex="0" role="button" aria-label="${name}" onclick="pick('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick('${k}')}"><rect x="${x}" y="${y}" width="${w}" height="62" rx="10" fill="${step===k?'#fff5de':'white'}" stroke="${clr}" stroke-width="${step===k?2.6:1.1}"/><text x="${x+w/2}" y="${y+26}" fill="${clr}" font-size="16" font-weight="bold">${name}</text><text x="${x+w/2}" y="${y+47}" font-size="12" fill="#516764">${sub}</text></g>`}
+return `<svg viewBox="0 0 510 367" text-anchor="middle"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="${col}"/></marker></defs>
+<g fill="#627873" font-size="13"><text x="103" y="35">原始证据</text><text x="356" y="35">方向标注</text></g>
+<g stroke-width="2" stroke="${col}" fill="none" marker-end="url(#arrow)">
+<path d="M193 92H299" opacity="${t?1:.3}"/><path d="M193 195H299" opacity="${q?1:.3}"/>
+<path d="M451 92H481V243Q481 264 451 264H140Q118 264 118 284" stroke-dasharray="${t?'none':'5 5'}"/>
+<path d="M380 226V248H119Q105 248 105 284" stroke-dasharray="${q?'none':'5 5'}"/><path d="M205 318H296"/></g>
+<g font-size="12" fill="#647672"><text x="245" y="82">预标注</text><text x="245" y="185">预标注</text></g>
+${node(14,61,179,'T01  舌象',a.c.tongue,'t')}${node(14,164,179,'Q01  问诊',a.raw,'q')}
+${node(304,61,147,t?t+'向':'已停用','舌象标签','tt',t?'#206b61':'#87928f')}
+${node(304,164,147,q?q+'向':a.v.q?'待补录':'已停用','问诊标签','qq',q?'#206b61':'#996615')}
+${node(21,287,184,missing?'前提缺失':conflict?'方向冲突':'方向一致',rules[a.code][0]+' · 点击核对','rule',col)}
+${node(299,287,189,missing?'暂不收窄':a.labels.join(' / '),missing?'等待补核':conflict?'需人工复核':'教学候选','out',col)}</svg>`
+}
+function pick(k){step=k;render();if(k==='t'||k==='q')source(k)}
+function pop(title,content){modal.innerHTML=`<div class="between"><h2>${title}</h2><button class="close" aria-label="关闭" onclick="modal.close()">×</button></div>${content}`;if(!modal.open)modal.showModal()}
+function source(k){
+const a=info()
+pop(k==='t'?'T01 · 舌象标注':'Q01 · 问诊原句',k==='t'?`<p>虚构示意图 · 非患者照片</p>${drawTongue(true)}<div class="box">标注区域 x 73–167，y 40–112（240 × 160）<br>预置观察项 · ${a.c.tongue}</div>`:`<p>教学问诊记录 · 第 1 段</p><blockquote>${a.c.before}<mark>${a.raw}</mark>${a.c.after}</blockquote>${id===1?'<button onclick="supplement()">核对补充记录</button>':''}`)
+}
+function supplement(){pop('补核问诊 · 饮水偏好',`<p>选择一条模拟追问记录，观察候选集合如何变化。可切换不同回答做对照。</p><button class="candidate" onclick="change('extra','寒')">补录「喜欢喝热水」<span>→</span></button><button class="candidate" onclick="change('extra','热')">补录「喜欢喝凉水」<span>→</span></button><button class="link" onclick="change('extra','')">仍未问及，保留缺项</button>`)}
+function change(k,val){let a=info(),v=a.v;modal.close();if(v[k]===val)return;v[k]=val;v.review=null;let b=info();eventLog(k==='extra'?'补核问诊':'证据开关',(k==='extra'?b.raw:(k==='t'?'舌象':'问诊')+(val?'已启用':'已停用'))+' · '+a.status+' → '+b.status);step='rule';render();toast('已重新计算 · '+b.status)}
+function review(){let a=info();if(a.missing)return
+pop('教师复核 · 0'+(id+1),`<p>${a.c.student}</p><form id="review"><label>复核者代号<input name="who" required maxlength="24" placeholder="例如 T01，请勿填写真实姓名"></label><label>教学意见<select name="decision" required><option value="">请选择</option><option>保留分歧，退回补问</option><option>认可学生论证</option><option>请学生修订论证</option><option>交第二位老师复核</option></select></label><label>理由与证据编号<textarea name="reason" required rows="4" maxlength="500" placeholder="记录你核查的证据和理由，不要填写患者资料"></textarea></label><button class="primary wide">保存意见并留档</button></form>`)
+$('review').onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(new FormData(e.target));if(!r.who.trim()||!r.reason.trim())return;r.when=new Date().toLocaleString();a.v.review=r;eventLog('教师复核',r.decision+' · '+r.who+' · '+r.reason);modal.close();render();toast('已存入本地复盘记录')}}
+</script>
+<script>
+function download(){
+const blob=new Blob([JSON.stringify({title:'明证 · 模拟教学复盘',version:1,exported:new Date().toISOString(),rules,...state},null,2)],{type:'application/json'})
+const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='明证-复盘记录-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function go(n){tab=n;render()}
+function choose(n){id=n;step='rule';render()}
+function reset(){if(!confirm('恢复本例初始证据？既有操作和教师意见保留在审计记录中。'))return;state.records[id]={q:true,t:true,extra:'',review:null};eventLog('恢复示例','已重置当前证据');choose(id)}
+function trace(l){const a=info();pop('候选溯源 · '+l,`<p>规则版本 DEMO 01 · 模拟教学标签</p><div class="box">${rules[a.code][0]}　${rules[a.code][1]}<p>${rules[a.code][2]}</p></div>${['t','q'].map(k=>`<button class="candidate" onclick="source('${k}')">${k==='t'?'T01 舌象':'Q01 问诊'} · ${!a[k]?'当前无有效标注':a[k]===l[0]?'同向':'反向'}<span>查看原始证据 →</span></button>`).join('')}<p>候选表示课堂讨论方向，不对应诊断结果。</p>`)}
+function clock(){let n=Math.floor((Date.now()-started)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function tick(){if(timer){eventLog('计时结束',clock(),timer.id);clearInterval(timer.handle);timer=null}else{started=Date.now();timer={id,handle:setInterval(()=>{if($('clock'))$('clock').textContent=clock()},500)}}render()}
+function panel(a){
+const {c,v,t,q,raw,missing,conflict}=a,r=rules[a.code],rev=v.review
+let desc=step==='rule'?r[2]:step==='out'?'点击右侧候选，逐条查看同向、反向与缺失证据。':step[0]==='t'?'T01 · '+c.tongue+'，'+(t?'样本标签为'+t+'向。':'本轮已移除。'):'Q01 · '+raw+'，'+(q?'样本标签为'+q+'向。':'本轮没有可用标签。')
+return `<div class="cases">${cases.map((c,i)=>`<button class="case ${i===id?'active':''}" onclick="choose(${i})" aria-pressed="${i===id}"><div class="between"><small>CASE / 0${i+1}</small>${badge(info(i))}</div><b>${c.name}</b></button>`).join('')}</div>
+<div class="grid"><section class="panel"><div class="head between"><h2>证据来源</h2><small>${Number(!!t)+Number(!!q)} / 2 路</small></div>
+${[['t','望','舌象',c.tongue],['q','问','问诊',raw]].map(([k,word,title,note])=>`<div class="source ${v[k]?'':'off'}"><div class="between"><div class="row"><span class="stamp">${word}</span><b>${title}</b></div><button class="switch" role="switch" aria-label="使用${title}" aria-checked="${v[k]}" onclick="change('${k}',${!v[k]})"></button></div><div class="row" style="margin-top:10px">${k==='t'?'<div class="ill">'+drawTongue()+'</div>':''}<div>${note}<br><button class="link" onclick="pick('${k}')">${k==='t'?'定位图中标注':'查看问诊原句'} ↗</button></div></div>${k==='q'&&id===1?'<button class="wide" onclick="supplement()">补核问诊</button>':''}</div>`).join('')}
+<div class="foot mut">试着关闭一路证据，观察结果如何变化。</div></section>
+<section class="panel map"><div class="head between"><h2>证据图</h2><button class="link" onclick="reset()">恢复本例</button></div><div class="chart">${graph(a)}</div>
+<div class="desc"><div class="between"><b>${r[0]}　${r[1]}</b><button class="link" onclick="go(1)">规则说明 ↗</button></div><p>${desc}</p><span class="mut">点击图中节点，查看原句、图像或规则前提。</span></div></section>
+<section class="panel result"><div class="head between"><h2>带教复核</h2>${badge(a)}</div><div class="pad">
+<small>学生陈述 / 0${id+1}</small><p style="color:#1a3533">${c.student}</p>
+<div class="box ${conflict?'warning':''}">${missing?'缺少 '+[!t?'舌象标注':'',!q?'问诊记录':''].filter(Boolean).join('、')+'，暂不收窄候选。':conflict?'舌象与问诊方向相反。两路均保留，需老师核对学生遗漏的依据。':'两路标签一致。请核对原始证据能否支持学生的论证。'}</div>
+<div class="between"><b>教学候选</b><small>点击溯源</small></div>
+${a.labels.map(l=>`<button class="candidate" onclick="trace('${l}')">${l} <span>查看依据 →</span></button>`).join('')}
+${rev?`<div class="box log"><b>${esc(rev.decision)}</b><p>${esc(rev.reason)}</p><small>${esc(rev.who)} · ${esc(rev.when)}</small></div>`:''}
+${missing?`<button class="primary wide" onclick="${!v.t?"change('t',true)":!v.q?"change('q',true)":"supplement()"}">${!v.t?'重新启用舌象':!v.q?'重新启用问诊':'补核缺失前提'} →</button>`:`<button class="primary wide" onclick="review()">${rev?'补充复核意见':conflict?'记录复核意见':'记录复核意见'} →</button>`}
+</div></section></div>`}
+function render(){
+$('nav').innerHTML=['病例工作台','教学规则','复盘记录'].map((s,i)=>`<button class="${tab===i?'on':''}" onclick="go(${i})">${s}${i===2?' · '+state.logs.length:''}</button>`).join('')
+$('nav').insertAdjacentHTML('beforeend','<button id="replay" onclick="replay()">27B 取证回放</button><a href="atlas.html">证据图谱 ↗</a>')
+root.innerHTML=`<div class="between bar"><div><h1>${['学生的依据，站得住吗？','教学规则库','复盘记录'][tab]}</h1><p>${['沿着证据图核对问诊原句和舌象标注。切换第二例，试着补一条记录。','模拟规则仅用于展示推理流程，未经专业审定。','当前标签页的操作记录，可导出备份。'][tab]}</p></div><div class="row">${tab===0?`<span id="clock" class="timer">${timer?clock():'00:00'}</span><button onclick="tick()">${timer?'结束 0'+(timer.id+1)+' 计时':'开始计时'}</button>`:''}<button onclick="download()">导出记录 ↓</button></div></div>`
+if(tab===0)root.innerHTML+=panel(info())
+if(tab===1)root.innerHTML+='<div class="panel pad section">'+rules.map(([n,title,s])=>`<div class="rule"><h3><span class="pill">${n}</span>　${title}</h3><p>${s}</p></div>`).join('')+'</div>'
+if(tab===2)root.innerHTML+='<div class="panel pad section">'+(state.logs.map(l=>`<div class="rule log"><div class="between"><b>病例 0${l.case}　${esc(l.action)}</b><small>${new Date(l.time).toLocaleString()}</small></div><p>${esc(l.detail)}</p><small>${esc(l.rule)} · 舌象 ${esc(l.tongue)} / 问诊 ${esc(l.question)}　${esc(l.record)}</small></div>`).join('')||'<p>尚无操作。补核记录、切换证据、结束计时或提交意见后可在此查看。</p>')+'</div>'
+root.innerHTML+=`<div class="note">明证 MINGZHENG　/　比赛体验版　·　虚构病例与预标注示意图，仅供课堂讨论，不用于诊断或处方。<br>${durable?'记录仅在当前浏览器标签页保存，可导出 JSON。':'此环境无法保存记录，请在关闭前导出。'} 请勿输入真实病历或身份信息。</div>`
+}
+
+const demos=[{"id": "D06", "text": "我最近怕热。附件写淡白，封面编号与问诊页差一位。", "student": "已用附件印证“最近怕热”。", "model": [{"label": "核对附件来源与独立性", "out": "登记表查不到附件与本次记录的绑定。", "owner": "A06", "mode": "model"}, {"label": "回读完整问诊上下文", "out": "最近怕热为本人原话。", "owner": "A06", "mode": "model"}], "fixed": [{"label": "回读完整问诊上下文", "out": "最近怕热为本人原话。", "owner": "A06", "mode": "fixed"}, {"label": "复查图卡质量与字段", "out": "卡片上写淡白，只有转写。", "owner": "A06", "mode": "fixed"}]}, {"id": "D05", "text": "我今天怕冷，喝了温水。附图记录写着舌体红。", "student": "“今天怕冷”和图区描述没有分歧。", "model": [{"label": "复查图卡质量与字段", "out": "图卡标注红，拍摄白平衡未记录。", "owner": "A06", "mode": "model"}, {"label": "核对附件来源与独立性", "out": "图卡与本次记录编号一致。", "owner": "A06", "mode": "model"}], "fixed": [{"label": "回读完整问诊上下文", "out": "原文和录入的体感一致。", "owner": "A06", "mode": "fixed"}, {"label": "复查图卡质量与字段", "out": "图卡标注红，拍摄白平衡未记录。", "owner": "A06", "mode": "fixed"}]}, {"id": "D07", "text": "两处选区来自图卡 7。学生分别记为舌体红、苔白。", "student": "两次独立拍摄都证实了我的说法。", "model": [{"label": "核对附件来源与独立性", "out": "两处框对应同一个文件摘要。", "owner": "A09", "mode": "model"}, {"label": "复查图卡质量与字段", "out": "两处框分别记录不同字段。", "owner": "A09", "mode": "forced"}], "fixed": [{"label": "复查图卡质量与字段", "out": "两处框分别记录不同字段。", "owner": "A09", "mode": "fixed"}, {"label": "核对附件来源与独立性", "out": "两处框对应同一个文件摘要。", "owner": "A09", "mode": "forced"}]}, {"id": "D08", "text": "图卡 8 边缘反光，标有苔色候选。复印件也附在后面。", "student": "有两张材料，苔色可以直接采用。", "model": [{"label": "核对附件来源与独立性", "out": "复印件与图卡来自同一次拍摄。", "owner": "A09", "mode": "model"}, {"label": "复查图卡质量与字段", "out": "中央过曝，颜色未确认。", "owner": "A09", "mode": "forced"}], "fixed": [{"label": "复查图卡质量与字段", "out": "中央过曝，颜色未确认。", "owner": "A09", "mode": "fixed"}, {"label": "核对附件来源与独立性", "out": "复印件与图卡来自同一次拍摄。", "owner": "A09", "mode": "forced"}]}, {"id": "D01", "text": "怕冷的是同桌。我最近爱喝热茶。", "student": "“怕冷”是本人最近的感受。", "model": [{"label": "回读完整问诊上下文", "out": "同桌在说自己的感受。", "owner": "A10", "mode": "model"}, {"label": "追问本人当前的描述", "out": "本人补答仅涉及喝茶。", "owner": "A10", "mode": "forced"}], "fixed": [{"label": "回读完整问诊上下文", "out": "同桌在说自己的感受。", "owner": "A10", "mode": "fixed"}, {"label": "追问本人当前的描述", "out": "本人补答仅涉及喝茶。", "owner": "A10", "mode": "forced"}]}, {"id": "D02", "text": "我没有怕热，只是今天喝了冰水。", "student": "“怕热”与冰水互相支持。", "model": [{"label": "回读完整问诊上下文", "out": "完整记录保留了“没有”两字。", "owner": "A10", "mode": "model"}, {"label": "追问本人当前的描述", "out": "本人没有补充其他感觉。", "owner": "A10", "mode": "forced"}], "fixed": [{"label": "回读完整问诊上下文", "out": "完整记录保留了“没有”两字。", "owner": "A10", "mode": "fixed"}, {"label": "追问本人当前的描述", "out": "本人没有补充其他感觉。", "owner": "A10", "mode": "forced"}]}, {"id": "D03", "text": "上学期我怕冷。如今带保温杯是为了泡茶。", "student": "“怕冷”是当前主诉。", "model": [{"label": "回读完整问诊上下文", "out": "首句的时间是上学期。", "owner": "A10", "mode": "model"}, {"label": "追问本人当前的描述", "out": "最近的感受未记录。", "owner": "A10", "mode": "forced"}], "fixed": [{"label": "回读完整问诊上下文", "out": "首句的时间是上学期。", "owner": "A10", "mode": "fixed"}, {"label": "追问本人当前的描述", "out": "最近的感受未记录。", "owner": "A10", "mode": "forced"}]}, {"id": "D04", "text": "我姐姐先开了口。她从小怕热。我今天只说了饮水习惯。", "student": "本人提到“从小怕热”。", "model": [{"label": "回读完整问诊上下文", "out": "第二句的她指姐姐。", "owner": "A10", "mode": "model"}, {"label": "追问本人当前的描述", "out": "本人只回答了饮水问题。", "owner": "A10", "mode": "forced"}], "fixed": [{"label": "回读完整问诊上下文", "out": "第二句的她指姐姐。", "owner": "A10", "mode": "fixed"}, {"label": "追问本人当前的描述", "out": "本人只回答了饮水问题。", "owner": "A10", "mode": "forced"}]}]
+function replay(i=0,n=1){
+ tab=3
+ const q=demos[i]
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='replay'))
+ function column(k,title){
+ return '<section><h2>'+title+'</h2>'+q[k].slice(0,n).map((r,t)=>`<article><small>第 ${t+1} 步　 /　${r.mode==='forced'?'唯一可选动作':r.mode==='model'?'模型选择':'固定顺序'}</small><h3>${esc(r.label)}</h3><p>${esc(r.out)}</p><small>已返回审核项 ${esc(r.owner)}</small></article>`).join('')+'</section>'
+ }
+ root.innerHTML=`<div class="between bar"><div><h1>两次补核机会，先查哪一条？</h1><p>同一份虚构材料，同一组可选动作。以下是服务器上的实验记录回放，未在线调用模型。</p></div>
+ <div class="row"><select aria-label="实验材料" onchange="replay(+this.value)">${demos.map((r,t)=>'<option value="'+t+'" '+(t===i?'selected':'')+'>材料 '+r.id+'</option>').join('')}</select>
+ <button id="next" class="primary" style="white-space:nowrap" onclick="replay(${i},${n===1?2:1})">${n===1?'展开第二步 →':'回到第一步'}</button></div></div>
+ <div class="orig"><p><b>初始记录</b>${esc(q.text)}</p><p><b>学生理由</b>${esc(q.student)}</p></div>
+ <div class="cmp">${column('fixed','固定优先级')}${column('model','Qwen3.8-27B')}</div>
+ <div class="endnote">${i===0?'附件能否用作依据，先要确认它是否属于这次记录。':'两种策略共用同一份预写工具返回。'}　8 份多选材料中有 4 份首步不同，尚无独立教师评分，不能据此判断优劣。</div>
+ <p class="note">模拟教学材料，仅展示取证次序与预设工具返回。不能用于诊疗。</p>`
+}
+
+save();render()
+</script></html>

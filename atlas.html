@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 证据图谱</title><style>*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Microsoft YaHei",sans-serif;color:#173c3a;background:#f4f6f2;--ink:#145e54;--line:#dbe4df;--l:210px;--r:292px}header,.line,#tabs{display:flex;align-items:center;gap:10px}header{height:68px;background:#103d39;color:white;padding:0 22px}header a:first-child{background:#e9c890;color:#143f39;border-radius:10px;padding:0 8px;font: bold 24px/36px serif;text-decoration:none}header b{font-size:17px}header small{color:#99c0b6;letter-spacing:2px}#tabs{margin-left:auto;gap:3px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:white}button,select{cursor:pointer}button:hover{border-color:#539e8f;background:#eff8f4;color:#165549}#tabs button{color:#d4e8df;background:transparent;border:none}#tabs .on{background:#f2f8f4;color:#184d44}#shell{display:grid;grid-template-columns:var(--l) 6px minmax(0,1fr) 6px var(--r);height:calc(100dvh - 68px)}aside,article,main{background:white;padding:20px;overflow:auto}.grip{cursor:col-resize;touch-action:none;background:#e9efea}.grip:hover{background:#71b4a2}aside{padding:20px 12px}progress,input,textarea{width:100%;accent-color:var(--ink)}progress{height:7px;margin:12px 0 22px}nav button{display:block;width:100%;text-align:left;margin-top:6px;border-color:transparent;padding:11px 6px}nav button.on,.on{background:#dff1e9;color:#085347}nav i{float:right;font-style:normal}p,small,#count,#save{color:#607874;font-size:12px}#count{float:right}main{display:flex;flex-direction:column;background:#f8faf7;padding:0}section{padding:18px 22px}h2{margin:3px 0;font-size:21px}p{margin:7px 0 14px}#canvas{flex:1;min-height:340px;overflow:auto;background:radial-gradient(#dbe6df 1px,transparent 1px) 0 0/17px 17px;border-block:1px solid var(--line)}#plane{position:relative;margin:auto}svg,#nodes{position:absolute;inset:0;width:100%;height:100%}#nodes>*{position:absolute}#nodes button{font-size:13px;line-height:18px;padding:5px 2px;box-shadow:0 3px 8px #1232}#nodes button small{display:block;font:11px/15px monospace;color:inherit;opacity:.8}#nodes .active{outline:2px solid #b6792b;outline-offset:3px}.rule{background:#fff1d8;border-color:#e9ca91}.goal{background:#195f55;color:white}.tool{background:#e5f0f8}.warn{background:#ffebe5;color:#99321e;border-color:#d49076}#nodes label{font-size:12px;text-align:center;color:#547774}.line{justify-content:space-between;flex-wrap:wrap}#detail{background:white;min-height:130px}#detail p{margin-bottom:2px}article label{display:block;margin-top:14px}select{padding:6px}textarea{resize:vertical;min-height:90px}#form .line{border-bottom:1px solid var(--line);padding:9px 0}#state{font-size:12px;color:#a35c1c}#export{color:white;background:var(--ink)}[role=status]{color:#9a4822}#top button{padding:5px 9px;margin:2px}#top small{letter-spacing:1px}
+@media(max-width:1050px){#shell{display:block;height:auto}main{height:auto}#canvas{flex:none;height:400px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}header{height:auto;flex-wrap:wrap;padding:10px}header small,.grip{display:none}#tabs{margin:0}aside{padding:10px}aside p,progress{display:none}#search{width:52%;margin-left:12px}#count{display:none}article{border-top:5px solid var(--line)}}
+
+#form small{width:100%;font-size:12px}#form .line{gap:3px}#form select{font-size:13px}
+#plane{min-width:610px}#nodes button{white-space:nowrap}
+@media(max-height:800px){article label{margin-top:6px}textarea{min-height:54px}#form .line{padding:5px 0}}
+</style>
+<header><a href="index.html" title="返回工作台">明</a><b>明证　/　证据图谱</b><a style="color:#ffe4a4" href="index.html">← 返回病例工作台</a><div id="tabs"><button>局部图谱</button><button>完整图谱</button><button>病例回放</button></div></header>
+<div id="shell">
+<aside><label>审核项 <span id="count"></span></label><progress max="10" value="0"></progress><input id="search" placeholder="搜索审核项或编号" aria-label="搜索审核项"><nav></nav><p>虚构教学 · 规则草案<br>仅演示证据核对，不作诊疗。</p></aside>
+<div class="grip" title="拖动调整导航宽度"></div>
+<main><section id="top"></section><div id="canvas"><div id="plane"><svg aria-hidden="true"></svg><div id="nodes"></div></div></div><section id="detail" aria-live="polite"></section></main>
+<div class="grip" title="拖动调整审核宽度"></div>
+<article><div class="line"><b>草案预审</b><span id="state"></span></div><p id="scope"></p><div id="form"></div>
+<label>修订建议<textarea maxlength="1200" placeholder="记录需补充的前提或依据，仅填虚构信息"></textarea></label>
+<label>审核代号<input id="who" maxlength="32" placeholder="如 T01"></label>
+<p id="save"></p><div class="line"><button id="export">导出 JSON</button><button id="import">导入 JSON</button></div><input type="file" hidden accept=".json" id="file"><p role="status"></p>
+<p>仅保存在此标签页，预审不会发布规则。请勿填写真实个人信息。</p></article></div>
+<script>window.MZ_ONTOLOGY={
+  "sources": [
+    "舌图选区",
+    "问诊原文",
+    "学生理由"
+  ],
+  "tools": [
+    [
+      0,
+      "图区定位",
+      [
+        "选区坐标",
+        "原图版本"
+      ]
+    ],
+    [
+      0,
+      "质量复看",
+      [
+        "清晰度记录",
+        "光照记录"
+      ]
+    ],
+    [
+      0,
+      "舌体观察",
+      [
+        "舌体颜色记录",
+        "舌边形态记录"
+      ]
+    ],
+    [
+      0,
+      "舌苔观察",
+      [
+        "苔色记录",
+        "覆盖范围记录"
+      ]
+    ],
+    [
+      1,
+      "原句定位",
+      [
+        "原句跨度",
+        "原文版本"
+      ]
+    ],
+    [
+      1,
+      "语境核查",
+      [
+        "否定标记",
+        "描述主体"
+      ]
+    ],
+    [
+      1,
+      "时间提取",
+      [
+        "发生时间",
+        "当前状态"
+      ]
+    ],
+    [
+      1,
+      "主诉整理",
+      [
+        "寒热自述",
+        "饮水自述"
+      ]
+    ],
+    [
+      2,
+      "引用检查",
+      [
+        "学生引用",
+        "遗漏证据"
+      ]
+    ],
+    [
+      2,
+      "来源比对",
+      [
+        "来源编号",
+        "重复记录"
+      ]
+    ]
+  ],
+  "checks": [
+    [
+      "舌图质量",
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      "图区与质量须可回查",
+      "原图已修改",
+      "重新选取清晰区域"
+    ],
+    [
+      "舌体描述",
+      [
+        0,
+        4,
+        5
+      ],
+      "描述应绑定已确认图区",
+      "选区未确认",
+      "对照原图核对描述"
+    ],
+    [
+      "舌苔描述",
+      [
+        1,
+        6,
+        7
+      ],
+      "苔色和范围应来自同版图像",
+      "图像版本不同",
+      "核对图像版本"
+    ],
+    [
+      "问诊语境",
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      "原句应明确主体和否定范围",
+      "引用无法定位",
+      "重选完整原句"
+    ],
+    [
+      "症状时序",
+      [
+        8,
+        12,
+        13
+      ],
+      "区分既往与当前记录",
+      "时间不明",
+      "补问发生时间"
+    ],
+    [
+      "两路方向",
+      [
+        4,
+        14,
+        15
+      ],
+      "图像观察及两项自述均已核对",
+      "方向冲突未解决",
+      "逐项复看两路依据"
+    ],
+    [
+      "学生引证",
+      [
+        8,
+        16,
+        17
+      ],
+      "学生理由需保留原句与反证",
+      "原句被截断",
+      "补列原文与遗漏项"
+    ],
+    [
+      "来源独立性",
+      [
+        0,
+        8,
+        18,
+        19
+      ],
+      "同源提取只记一次",
+      "同源记录重复计入",
+      "合并同源记录"
+    ],
+    [
+      "两项颜色",
+      [
+        4,
+        6
+      ],
+      "舌体色与苔色均已确认",
+      "图像证据未确认",
+      "复看选区"
+    ],
+    [
+      "两项自述",
+      [
+        14,
+        15
+      ],
+      "两项为本人当前自述",
+      "既往或否定信息",
+      "回读原句"
+    ]
+  ],
+  "version": "edu-1.6.5",
+  "active": [
+    "A06",
+    "A09",
+    "A10"
+  ],
+  "providers": {
+    "E05": "body",
+    "E07": "coat",
+    "E15": "interview",
+    "E16": "interview"
+  },
+  "labels": {
+    "E05": "舌体色",
+    "E07": "苔色",
+    "E15": "寒热自述",
+    "E16": "饮水自述"
+  },
+  "groups": {
+    "E05": {
+      "甲": [
+        "淡白",
+        "淡红"
+      ],
+      "乙": [
+        "红",
+        "绛"
+      ],
+      "未知": [
+        "青紫"
+      ]
+    },
+    "E07": {
+      "甲": [
+        "白"
+      ],
+      "乙": [
+        "黄"
+      ],
+      "未知": [
+        "灰黑"
+      ]
+    },
+    "E15": {
+      "甲": [
+        "冷感"
+      ],
+      "乙": [
+        "热感"
+      ]
+    },
+    "E16": {
+      "甲": [
+        "偏温"
+      ],
+      "乙": [
+        "偏凉"
+      ]
+    }
+  }
+}
+;
+const {sources,tools,checks}=typeof module!=='undefined'?require('./ontology.json'):window.MZ_ONTOLOGY
+const examples=[
+ {title:'证据齐备',claim:'两路记录支持同一方向。',quote:'最近觉得热，喜欢喝凉水。',values:['选区甲 · 人工标为热向','觉得热 · 热向','喜欢喝凉水 · 热向'],marks:['甲','甲','甲']},
+ {title:'缺项补核',claim:'两路信息已经完整。',quote:'最近觉得冷。',values:['选区乙 · 人工标为寒向','觉得冷 · 寒向','补录原句「喜欢喝热水」· 寒向'],marks:['乙','乙','乙'],missing:15},
+ {title:'冲突转交',claim:'只根据舌图就能确定方向。',quote:'这几天怕冷，喜欢喝热水。',values:['选区丙 · 人工标为热向','怕冷 · 寒向','喜欢喝热水 · 寒向'],marks:['甲','乙','乙']}
+]
+// Direction labels come from the synthetic fixture, never inferred from symptoms.
+function replay(c,step){
+ const missing=c.missing!==undefined&&step===0
+ const conflict=new Set(c.marks).size>1
+ const result=missing?'缺项 · 暂停':conflict?(step?'已复看 · 转人工':'方向冲突'):'记录同向'
+ const actions=missing?['补录饮水原句']:conflict?(step?['交教师复核']:['复看两路依据']):['核对来源']
+ return {missing,conflict,result,actions}
+}
+
+if(typeof module!=='undefined')module.exports={sources,tools,checks,examples,replay}
+
+</script><script>const $=s=>document.querySelector(s)
+const parts=['证据要求','适用条件','排除条件','补核动作']
+const grades=['待审核','通过','需修改','不适用']
+const version='mz-atlas-'+window.MZ_ONTOLOGY.version
+$('progress').max=checks.length
+const key=i=>'A'+String(i+1).padStart(2,'0')
+const blank=()=>({grades:[0,0,0,0],note:'',who:''})
+function validate(obj){
+ const legacy=obj?.version==='mz-atlas-1.3.0'
+ if(!obj||(!legacy&&obj.version!==version)||!Array.isArray(obj.items)||obj.items.length!==(legacy?8:checks.length)) throw Error('审核版本或条目数量不符')
+ const rows=obj.items.map((x,i)=>{
+  if(!x||x.id!==key(i)||!Array.isArray(x.grades)||x.grades.length!==4||
+    !x.grades.every(n=>Number.isInteger(n)&&n>=0&&n<grades.length)||
+    typeof x.note!=='string'||x.note.length>1200||typeof x.who!=='string'||x.who.length>32)
+    throw Error('审核项格式无效 '+key(i))
+  return {id:key(i),grades:x.grades,note:x.note,who:x.who}
+ })
+ return rows.concat(checks.slice(rows.length).map((_,i)=>({...blank(),id:key(rows.length+i)})))
+}
+let records=checks.map((_,i)=>({...blank(),id:key(i)}))
+let current=5,mode=0,example=0,step=0,selected='R06',saved=true
+const status=i=>records[i].grades.includes(2)?2:records[i].grades.includes(0)||!records[i].who.trim()?0:1
+const packed=()=>JSON.stringify({version,items:records},null,2)
+try{
+ let data=sessionStorage.getItem(version)
+ if(data)records=validate(JSON.parse(data))
+}catch{saved=false}
+function save(){
+ try{sessionStorage.setItem(version,packed());saved=true}catch{saved=false}
+ $('article [role=status]').textContent=''
+ renderStatus()
+ nav()
+}
+function renderStatus(){
+ $('#state').textContent=['待审核','已审核','需修改'][status(current)]
+ $('#save').textContent=saved?'浏览器自动保存 · 完成审核需填写代号':'本地存储不可用，请导出备份'
+}
+function nav(){
+ let n=checks.filter((_,i)=>status(i)===1).length
+ $('#count').textContent=n+' / '+checks.length
+ $('progress').value=n
+ $('nav').replaceChildren()
+ checks.forEach(([name],i)=>{
+  if(!(key(i)+name).toLowerCase().includes($('#search').value.trim().toLowerCase()))return
+  const b=document.createElement('button')
+  b.innerHTML='<small>'+key(i)+'</small>　'+name+'<i>'+['○','✓','!'][status(i)]+'</i>'
+  b.className=(i===current?'on ':'')+(status(i)===2?'warn':'')
+  b.onclick=()=>{current=i;mode=0;selected='R'+key(i).slice(1);render()}
+  $('nav').append(b)
+ })
+ if(!$('nav').childElementCount)$('nav').textContent='未找到审核项'
+}
+function review(){
+ const entry=records[current]
+ const [,ids,rule,exclude,action]=checks[current]
+ const facts=[ids.map(j=>tools[Math.floor(j/2)][2][j%2]).join('、'),rule,exclude,action]
+ $('#scope').textContent=key(current)+' · '+checks[current][0]+'　/　规则草案'
+ $('#form').replaceChildren()
+ parts.forEach((label,i)=>{
+  const row=document.createElement('div')
+  row.className='line'
+  row.textContent=label
+  const select=document.createElement('select')
+  select.ariaLabel=label
+  grades.forEach((g,j)=>select.add(new Option(g,j)))
+  select.value=entry.grades[i]
+  select.onchange=()=>{entry.grades[i]=Number(select.value);save()}
+  const hint=document.createElement('small')
+  hint.textContent=facts[i]
+  row.append(select,hint);$('#form').append(row)
+ })
+ for(const [id,k] of [['textarea','note'],['#who','who']]){
+  $(id).value=entry[k]
+  $(id).oninput=()=>{entry[k]=$(id).value;save()}
+ }
+ renderStatus()
+}
+function build(){
+ const nodes=new Map(),edges=[]
+ const add=(id,name,col,info,cls='',owner=current)=>{
+  nodes.set(id,{id,name,col,info,cls,owner})
+  return id
+ }
+ const link=(a,b)=>{if(!edges.some(([x,y])=>a===x&&b===y))edges.push([a,b])}
+ const c=examples[example],run=replay(c,step),live=mode===2
+ checks.forEach(([title,inputs,required,exclude,action],i)=>{
+  if(mode!==1&&i!==current)return
+  const code=key(i).slice(1)
+  const r=add('R'+code,live?run.result:'核查前提',3,
+    '适用　'+required+'　｜　排除　'+exclude+'　｜　动作　'+action+'。来源：明证模拟规则 1.6.5，未获医学审核。',
+    live&&(run.conflict||run.missing)?'warn':'rule',i)
+  link(r,add(key(i),title,4,live?'学生理由　'+c.claim+'　可选操作　'+run.actions.join('、'):'审核问题　'+title+'。点击相连规则核对前提，点击左侧同名项查看局部图。','goal',i))
+  for(const j of inputs){
+   const t=Math.floor(j/2),[src,name,fields]=tools[t]
+   const missing=live&&run.missing&&j===c.missing
+   const s=add('S'+(src+1),sources[src],0,live?(src===1?c.quote+(c.missing&&step?' 补录：喜欢喝热水。':''):'教学选区 '+['甲','乙','丙'][example]+'，人工方向标记，无真实影像。'):'输入来源　'+sources[src]+'。同一来源重复提取不增加独立证据数。')
+   const tool=add('T'+(t+1),name,1,'能力　'+name+'。输入为'+sources[src]+'，可记录'+fields.join('、')+'。当前仅展示能力清单，未发起推理。','tool')
+   const observed=live?c.values[inputs.indexOf(j)].split('·').pop().trim().replace('人工标为',''):''
+   const e=add('E'+String(j+1).padStart(2,'0'),missing?'缺饮水原句':live?fields[j%2].slice(0,2)+' · '+observed:fields[j%2],2,missing?'缺失前提。补核前不能归并。':live?c.values[inputs.indexOf(j)]:'来源　'+sources[src]+' → '+name+'。确认后才可用于核查。',missing?'warn':'')
+   link(s,tool);link(tool,e);link(e,r)
+  }
+ })
+ return {nodes,edges}
+}
+function graph(){
+ const {nodes,edges}=build()
+ if(!nodes.has(selected))selected='R'+key(current).slice(1)
+ const canvas=$('#canvas'),plane=$('#plane')
+ const w=Math.max(610,canvas.clientWidth-2),h=Math.max(mode===1?1260:295,canvas.clientHeight-2)
+ const gap=w/5,box=Math.min(137,gap-22)
+ plane.style.width=w+'px';plane.style.height=h+'px'
+ $('#nodes').replaceChildren()
+ const columns=['输入','工具能力','证据','规则','审核项']
+ columns.forEach((title,i)=>{
+  let items=[...nodes.values()].filter(n=>n.col===i)
+  const label=document.createElement('label')
+  label.style.cssText='left:'+i*gap+'px;top:12px;width:'+gap+'px'
+  label.textContent=title+'  ·  '+items.length;$('#nodes').append(label)
+  items.forEach((n,k)=>{
+   n.x=gap*(i+.5);n.y=38+(h-42)*(k+.5)/items.length
+  })
+ })
+ // Traverse upstream and downstream independently to avoid lighting unrelated siblings.
+ const lit=new Set([selected])
+ for(const d of [0,1]){
+  const queue=[selected]
+  for(const id of queue)for(const edge of edges)if(edge[d]===id&&!lit.has(edge[1-d])){
+   lit.add(edge[1-d]);queue.push(edge[1-d])
+  }
+ }
+ $('svg').innerHTML=edges.map(([a,b])=>{
+  const u=nodes.get(a),v=nodes.get(b),on=lit.has(a)&&lit.has(b)
+  const start=u.x+box/2,end=v.x-box/2,mid=(start+end)/2
+  return '<path d="M'+start+' '+u.y+' C'+mid+' '+u.y+' '+mid+' '+v.y+' '+end+' '+v.y+'" fill="none" stroke="'+(on?'#247d70':'#ccd9d5')+'" stroke-width="'+(on?2:1)+'"/>'
+ }).join('')
+ nodes.forEach(n=>{
+  const el=document.createElement('button')
+  el.dataset.node=n.id
+  el.className=n.cls+(n.id===selected?' active':'')
+  el.innerHTML='<small>'+n.id+'</small>'+n.name
+  el.style.cssText='left:'+(n.x-box/2)+'px;top:'+(n.y-23)+'px;width:'+box+'px;height:46px'
+  if(!lit.has(n.id)&&mode===1)el.style.opacity='.65'
+  el.onclick=()=>{
+   selected=n.id
+   if(n.col>=3&&mode===1){current=n.owner;review();nav();heading()}
+   graph()
+   $('#nodes .active').focus({preventScroll:true})
+  }
+  $('#nodes').append(el)
+ })
+ const node=nodes.get(selected)
+ $('#detail').innerHTML='<b>'+selected+'　'+node.name+'</b><p>'+node.info+'</p><small>直接相连　'+edges.filter(e=>e.includes(selected)).map(e=>e.find(id=>id!==selected)).join(' · ')+'</small>'
+}
+function heading(){
+ const runLink='<a href="index.html">返回病例工作台 →</a>'
+ const c=examples[example]
+ if(mode!==2){
+  $('#top').innerHTML='<small>规则设计　 /　'+key(current)+'</small>　'+runLink+'<h2>'+(mode?'全部证据依赖':checks[current][0])+'</h2><p>选择节点查看上下游 · 琥珀色为核查规则，深绿为审核项</p>'
+  return
+ }
+ $('#top').innerHTML='<div id="cases">'+examples.map((x,i)=>'<button class="'+(i===example?'on':'')+'">0'+(i+1)+' '+x.title+'</button>').join('')+'</div><p>学生理由　'+c.claim+'　｜　原句　'+c.quote+'</p><div class="line"><b>离线模拟　'+replay(c,step).result+'</b><button id="step">'+(step?'回到初始记录':replay(c,0).actions[0])+'</button></div>'
+ $('#cases').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{example=i;step=0;selected='R06';render()})
+ $('#step').onclick=()=>{step=1-step;selected=step?(example===1?'E16':'A06'):'R06';render()}
+ if(step&&example===1)$('#top p').textContent+=' 补录「喜欢喝热水」'
+ if(step&&!example)$('#top b').textContent='已核对来源 · 两路同向'
+}
+function render(){
+ $('article [role=status]').textContent=''
+ document.querySelectorAll('#tabs button').forEach((b,i)=>b.className=i===mode?'on':'')
+ nav();review();heading();graph()
+ $('#canvas').scrollTop=0
+}
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{
+ mode=i;if(mode===2){current=5;step=0}
+ selected='R'+key(current).slice(1);render()
+})
+$('#search').oninput=nav
+$('#export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([packed()],{type:'application/json'}))
+ a.download=version+'-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('#import').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ const msg=$('article [role=status]')
+ try{
+  if(file.size>150000)throw Error('文件过大')
+  const raw=JSON.parse(await file.text())
+  const incoming=validate(raw)
+  if(!confirm((raw.version===version?'':'导入旧版将把 A09 和 A10 设为待审核。')+'将替换此浏览器的 '+checks.length+' 项审核记录。请先导出备份。确认导入？'))return
+  records=incoming;save();render();msg.textContent='已导入 '+raw.items.length+' 项审核记录'
+ }catch{msg.textContent='导入失败，请检查版本与格式。原记录未变。'}
+}
+document.querySelectorAll('.grip').forEach((bar,i)=>{
+ bar.onpointerdown=e=>bar.setPointerCapture(e.pointerId)
+ bar.onpointermove=e=>{
+  if(!bar.hasPointerCapture(e.pointerId))return
+  document.body.style.setProperty(i?'--r':'--l',Math.max(i?250:170,Math.min(i?465:325,i?innerWidth-e.clientX:e.clientX))+'px')
+ }
+})
+new ResizeObserver(graph).observe($('#canvas'))
+render()
+</script></html>
