@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · 教师模型筛选</title><link rel="stylesheet" href="review21.css"><link rel="stylesheet" href="dx213.css">
+<header><div><a class="mark" href="/">明</a><b>明证</b><span>科研实验室　/　2.1.6</span><a href="dual215.html">小模型对照 ↗</a></div></header>
+<main><section id="intro"><small>教师筛选　 /　 黄苔属性</small><h1 id="choice">正在读取验证集…</h1>
+<p>仅用 TMC 验证集筛选。覆盖率至少 90%，两类召回均值至少 70%，达标后优先选择均值高者。候选仅供研究复核，未用于自动改标或临床诊断。</p></section>
+<div id="report" hidden>
+<div class="line"><label>查看分组<select id="split"><option value="val">TMC · 验证筛选</option><option value="tmc">TMC · 留出测试</option><option value="dx">TongueDx2 · 留出测试</option></select></label><a href="teachers216.json" download>下载统计 ↓</a></div>
+<section><small>01　/　同图盲审</small><h2 id="size"></h2><div id="matrix" class="scroll"></div><p class="muted">使用同一批原图和选项。每一类的弃权都保留在该类分母中。漏报和误报只统计明确作答的错误。TMC 以明确的苔色框作为参考，排除混合黄苔和缺少苔色框的图。</p></section>
+<section><small>02　/　错误分布</small><h2>哪些图片上有分歧？</h2><div id="pairs" class="box"></div><p>两者都错也可能反映标注口径或图像质量问题。此处只记录错误发生的环节，未判定医学原因。</p></section>
+<section id="route"><small>03　/　协作回放</small><h2>相对 Coat-02 的纠正与误改</h2><p>教师与 Coat-02 意见不同时，由 ResNet 投第三票。无选区或教师弃权则交人工。各模型可判图数可能不同。</p><div class="scroll" id="actions"></div></section>
+<p class="warn">非商业研究数据 · 结果可能有误，须人工复核。未进行蒸馏或临床验证。</p></div></main>
+<script src="teachers216.js"></script></html>
