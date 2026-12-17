@@ -19,19 +19,29 @@ def read(timeout):
         raise TimeoutError()
     return json.loads(_child.stdout.readline())
 
-def choose(state,options):
+def choose(state,options,*,audit=False):
     global _child,_info
-    if not configured():raise RuntimeError('not configured')
+    path=os.getenv('MZ_AUDITOR_PATH' if audit else 'MZ_PLANNER_PATH')
+    if not path or os.name!='posix':raise RuntimeError('not configured')
+    if audit and os.path.realpath(path)==os.path.realpath(os.getenv('MZ_PLANNER_PATH','')):
+        raise ValueError('same checkpoint')
     if not _lock.acquire(timeout=5):raise TimeoutError()
     try:
+        # Only one checkpoint resident per process, even when alternating roles.
+        if _child and _child.poll() is None and _info.get('path')!=path:
+            _child.stdin.close()
+            try:_child.wait(timeout=25)
+            except subprocess.TimeoutExpired as e:raise TimeoutError('checkpoint switch') from e
         if _child is None or _child.poll() is not None:
-            env=dict(os.environ,CUDA_VISIBLE_DEVICES=os.environ.get('MZ_GPU','0'),
+            env=dict(os.environ,MZ_PLANNER_PATH=path,MZ_ROLE='audit' if audit else 'main',
+                     CUDA_VISIBLE_DEVICES=os.environ.get('MZ_GPU','0'),
                      HF_HUB_OFFLINE='1',HF_HUB_DISABLE_PROGRESS_BARS='1',TOKENIZERS_PARALLELISM='false')
             _child=subprocess.Popen([os.getenv('MZ_PLANNER_PY') or sys.executable,'-u',
                 str(Path(__file__).with_name('planner_worker.py'))],
                 stdin=subprocess.PIPE,stdout=subprocess.PIPE,env=env)
             _info=read(240)
             if not _info.get('ready'):raise ValueError('worker unavailable')
+            _info['path']=path
         _child.stdin.write((json.dumps(dict(state=state,choices=options))+'\n').encode())
         _child.stdin.flush()
         answer=read(35)
@@ -42,7 +52,8 @@ def choose(state,options):
     except Exception:
         if _child is not None and _child.poll() is None:
             _child.kill()
-            _child.wait()
+            try:_child.wait(timeout=5)
+            except subprocess.TimeoutExpired:pass
         _child=None
         raise
     finally:

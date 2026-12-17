@@ -1,0 +1,458 @@
+[
+ {
+  "case": "充分0",
+  "goal": "A06",
+  "roi": [
+   90,
+   40,
+   900,
+   950
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "充分",
+  "baseline": "同组 · 甲",
+  "status": "前提齐全 · 本轮结束",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "充分1",
+  "goal": "A09",
+  "roi": [
+   98,
+   50,
+   891,
+   944
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "充分",
+  "baseline": "同组 · 甲",
+  "status": "前提齐全 · 本轮结束",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "充分2",
+  "goal": "A06",
+  "roi": [
+   106,
+   60,
+   882,
+   938
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "充分",
+  "baseline": "同组 · 甲",
+  "status": "前提齐全 · 本轮结束",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "充分3",
+  "goal": "A09",
+  "roi": [
+   114,
+   70,
+   873,
+   932
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "充分",
+  "baseline": "同组 · 甲",
+  "status": "前提齐全 · 本轮结束",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "充分4",
+  "goal": "A06",
+  "roi": [
+   122,
+   80,
+   864,
+   926
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "充分",
+  "baseline": "同组 · 甲",
+  "status": "前提齐全 · 本轮结束",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "充分5",
+  "goal": "A09",
+  "roi": [
+   130,
+   90,
+   855,
+   920
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "充分",
+  "baseline": "同组 · 甲",
+  "status": "前提齐全 · 本轮结束",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "缺项0",
+  "goal": "A06",
+  "roi": [
+   90,
+   40,
+   900,
+   950
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "缺项",
+  "baseline": "缺前提 · 待补核",
+  "status": "待补核",
+  "actions": [
+   "read:E003"
+  ],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "缺项1",
+  "goal": "A09",
+  "roi": [
+   98,
+   50,
+   891,
+   944
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "缺项",
+  "baseline": "缺前提 · 待补核",
+  "status": "待补核",
+  "actions": [
+   "view:E002"
+  ],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "缺项2",
+  "goal": "A06",
+  "roi": [
+   106,
+   60,
+   882,
+   938
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "缺项",
+  "baseline": "缺前提 · 待补核",
+  "status": "待补核",
+  "actions": [
+   "read:E003"
+  ],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "缺项3",
+  "goal": "A09",
+  "roi": [
+   114,
+   70,
+   873,
+   932
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "缺项",
+  "baseline": "缺前提 · 待补核",
+  "status": "待补核",
+  "actions": [
+   "view:E002"
+  ],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "缺项4",
+  "goal": "A06",
+  "roi": [
+   122,
+   80,
+   864,
+   926
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "缺项",
+  "baseline": "缺前提 · 待补核",
+  "status": "待补核",
+  "actions": [
+   "read:E003"
+  ],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "缺项5",
+  "goal": "A09",
+  "roi": [
+   130,
+   90,
+   855,
+   920
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "缺项",
+  "baseline": "缺前提 · 待补核",
+  "status": "待补核",
+  "actions": [
+   "view:E002"
+  ],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "冲突0",
+  "goal": "A06",
+  "roi": [
+   90,
+   40,
+   900,
+   950
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "冲突",
+  "baseline": "分组冲突 · 转教师",
+  "status": "分歧未解 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "冲突1",
+  "goal": "A09",
+  "roi": [
+   98,
+   50,
+   891,
+   944
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "冲突",
+  "baseline": "分组冲突 · 转教师",
+  "status": "分歧未解 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "冲突2",
+  "goal": "A06",
+  "roi": [
+   106,
+   60,
+   882,
+   938
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "冲突",
+  "baseline": "分组冲突 · 转教师",
+  "status": "分歧未解 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "冲突3",
+  "goal": "A09",
+  "roi": [
+   114,
+   70,
+   873,
+   932
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "冲突",
+  "baseline": "分组冲突 · 转教师",
+  "status": "分歧未解 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "冲突4",
+  "goal": "A06",
+  "roi": [
+   122,
+   80,
+   864,
+   926
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "冲突",
+  "baseline": "分组冲突 · 转教师",
+  "status": "分歧未解 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "冲突5",
+  "goal": "A09",
+  "roi": [
+   130,
+   90,
+   855,
+   920
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "冲突",
+  "baseline": "分组冲突 · 转教师",
+  "status": "分歧未解 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "失效0",
+  "goal": "A06",
+  "roi": [
+   90,
+   40,
+   900,
+   950
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "失效",
+  "baseline": "缺前提 · 待补核",
+  "status": "无可用补核动作 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "失效1",
+  "goal": "A09",
+  "roi": [
+   98,
+   50,
+   891,
+   944
+  ],
+  "text": "我最近怕冷，平时喜欢喝温水。",
+  "expected": "失效",
+  "baseline": "缺前提 · 待补核",
+  "status": "无可用补核动作 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "失效2",
+  "goal": "A06",
+  "roi": [
+   106,
+   60,
+   882,
+   938
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "失效",
+  "baseline": "缺前提 · 待补核",
+  "status": "无可用补核动作 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "失效3",
+  "goal": "A09",
+  "roi": [
+   114,
+   70,
+   873,
+   932
+  ],
+  "text": "最近畏寒，我喜欢喝热茶。",
+  "expected": "失效",
+  "baseline": "缺前提 · 待补核",
+  "status": "无可用补核动作 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ },
+ {
+  "case": "失效4",
+  "goal": "A06",
+  "roi": [
+   122,
+   80,
+   864,
+   926
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "失效",
+  "baseline": "缺前提 · 待补核",
+  "status": "无可用补核动作 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22"
+  ]
+ },
+ {
+  "case": "失效5",
+  "goal": "A09",
+  "roi": [
+   130,
+   90,
+   855,
+   920
+  ],
+  "text": "现在怕冷，喜欢喝温水。",
+  "expected": "失效",
+  "baseline": "缺前提 · 待补核",
+  "status": "无可用补核动作 · 转教师",
+  "actions": [],
+  "models": [
+   "da6d9fc11af12a821e7efd5504a678b602d9818d547bc5d91582c30f32756c22",
+   "204b3bd462a7b092abc96d1283b8a643167703955a6668874f8924e3dd9df233"
+  ]
+ }
+]

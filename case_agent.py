@@ -8,6 +8,7 @@ import teaching17
 import planner_client
 import spans
 import vision
+import follow19
 
 VERSION='MZ-1.6.0'
 TOOLS={
@@ -194,6 +195,7 @@ def review_assessment(row,data,con,stale):
                     abort(400,description='没有选区，不能补造图像证据')
         else:abort(400,description='该操作不适用')
         if value not in allowed and value not in (None,'排除'):abort(400,description='字段不在审核词表')
+        follow19.validate_review(con,row,data,item,value,note,a,b)
         values[item['id']]=value
         after=assessment.assess(plan,data['items'],values)
         rec=dict(run=row['id'],eid=item['id'],who=who,note=note,decision=decision,value=value,
@@ -237,6 +239,7 @@ def install(app,db,getcase):
             data=execute(json.loads(row['data']),row['photo'],mode)
         elif goal in assessment.SPEC['active']:
             data=assessment.execute(json.loads(row['data']),row['photo'],mode,goal)
+            data['edition']='1.9'
         else:abort(400,description='审核项未开放')
         if rule:
             data['plan']['review']=rule

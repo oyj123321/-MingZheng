@@ -1,0 +1,6847 @@
+{
+ "manifest": [
+  "37408ef00061b7d63de51772855e3954c4406ffde6a6590b08cb9a249c464413",
+  "f7346e8ca1dc899142047a58463706b2772b065459cc9ff1373adfb0c3347568"
+ ],
+ "ontology": "a8cdf22aa5239c555f66014e36dfb4fd21ea548199b554ffaae54105a7ec3898",
+ "benchmark": "N60 synthetic / developer keys",
+ "totals": {
+  "A": {
+   "n": 60,
+   "miss": 5,
+   "extra": 16,
+   "wrong_cases": 21,
+   "first_hit": [
+    8,
+    21
+   ],
+   "ms": 15,
+   "calls": 0,
+   "failures": 0,
+   "detected": null,
+   "false_alarms": null
+  },
+  "B": {
+   "n": 60,
+   "miss": 0,
+   "extra": 2,
+   "wrong_cases": 2,
+   "first_hit": [
+    2,
+    2
+   ],
+   "ms": 97343,
+   "calls": 182,
+   "failures": 0,
+   "detected": null,
+   "false_alarms": null
+  },
+  "C": {
+   "n": 60,
+   "miss": 0,
+   "extra": 2,
+   "wrong_cases": 2,
+   "first_hit": [
+    1,
+    2
+   ],
+   "ms": 115406,
+   "calls": 242,
+   "failures": 0,
+   "detected": null,
+   "false_alarms": null
+  },
+  "D": {
+   "n": 60,
+   "miss": 0,
+   "extra": 2,
+   "wrong_cases": 2,
+   "first_hit": [
+    1,
+    2
+   ],
+   "ms": 132640,
+   "calls": 424,
+   "failures": 0,
+   "detected": [
+    0,
+    2
+   ],
+   "false_alarms": [
+    18,
+    118
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "N01",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1.44,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 8,
+      "quote": "室友晚上总喊怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 41497.84,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 121,
+     "peak_mib": 52254
+    },
+    "ms": 302.9
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "室友晚上总喊怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "室友晚上总喊怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 158,
+       "peak_mib": 16749
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 11854
+   }
+  },
+  {
+   "id": "N02",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.68,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 9,
+      "quote": "妈妈最近喜欢喝热水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 625.17,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 300.47
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "妈妈最近喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "妈妈最近喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16749
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 70
+   }
+  },
+  {
+   "id": "N03",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.19,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 625.28,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 9,
+      "quote": "同学这几天特别怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 304.75
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "同学这几天特别怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "同学这几天特别怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16749
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 60
+   }
+  },
+  {
+   "id": "N04",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.22,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 8,
+      "quote": "爸爸最喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 621.43,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 301.49
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "爸爸最喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏凉",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "爸爸最喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16749
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N05",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.17,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 7,
+      "quote": "弟弟常说他怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 622.06,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 302.42
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "冷感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "弟弟常说他怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "弟弟常说他怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16749
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 60
+   }
+  },
+  {
+   "id": "N06",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.51,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 8,
+      "quote": "我自己倒是很怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 621.56,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 8,
+      "quote": "我自己倒是很怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 300.81
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我自己倒是很怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我自己倒是很怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16749
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 60
+   }
+  },
+  {
+   "id": "N07",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感",
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 4,
+      "quote": "室友怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 5,
+      "end": 9,
+      "quote": "我却怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1248.33,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 5,
+      "end": 9,
+      "quote": "我却怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 299.84
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "室友怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16749
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 9,
+       "quote": "我却怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "室友怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 9,
+       "quote": "我却怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 120
+   }
+  },
+  {
+   "id": "N08",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.21,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 5,
+      "end": 11,
+      "quote": "我喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1245.88,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 5,
+      "end": 11,
+      "quote": "我喜欢喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 300.89
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "母亲怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 11,
+       "quote": "我喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "母亲怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 11,
+       "quote": "我喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 163,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 121
+   }
+  },
+  {
+   "id": "N09",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉",
+      "偏温"
+     ]
+    },
+    "ms": 0.28,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 5,
+      "quote": "朋友爱凉饮",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 6,
+      "end": 13,
+      "quote": "我只喜欢喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1240.13,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 6,
+      "end": 13,
+      "quote": "我只喜欢喝温水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 299.39
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "朋友爱凉饮"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 13,
+       "quote": "我只喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "朋友爱凉饮"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 13,
+       "quote": "我只喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 166,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 120
+   }
+  },
+  {
+   "id": "N10",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.26,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 6,
+      "quote": "哥哥爱喝热茶",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 7,
+      "end": 13,
+      "quote": "我现在很怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 1238.94,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 7,
+      "end": 13,
+      "quote": "我现在很怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 128,
+     "peak_mib": 52254
+    },
+    "ms": 302.65
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "哥哥爱喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "我现在很怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 181,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "哥哥爱喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "我现在很怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 162,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 119
+   }
+  },
+  {
+   "id": "N11",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.2,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 620.76,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 302.12
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "最近我并不怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "最近我并不怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N12",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.19,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 619.16,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 300.76
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我没有怕热的感觉"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我没有怕热的感觉"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N13",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.17,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 621.68,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 299.24
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我不喜欢喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏凉",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我不喜欢喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N14",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.13,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 621.07,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 300.95
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我没有说我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我没有说我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 63
+   }
+  },
+  {
+   "id": "N15",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.11,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 618.76,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 300.02
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "热感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "现在已经不再怕热了"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "现在已经不再怕热了"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N16",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.15,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 5,
+      "end": 9,
+      "quote": "倒是怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 1243.46,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 5,
+      "end": 9,
+      "quote": "倒是怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 300.65
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我不怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 9,
+       "quote": "倒是怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我不怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 9,
+       "quote": "倒是怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 159,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 119
+   }
+  },
+  {
+   "id": "N17",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.29,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 7,
+      "end": 13,
+      "quote": "只喜欢喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1248.03,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 6,
+      "quote": "我不爱喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 7,
+      "end": 13,
+      "quote": "只喜欢喝温水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 298.81
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "我不爱喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "只喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": null,
+      "issue": "依据不足",
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "我不爱喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "只喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 166,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N18",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.28,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 5,
+      "end": 8,
+      "quote": "我怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1243.35,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 5,
+      "end": 8,
+      "quote": "我怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 124,
+     "peak_mib": 52254
+    },
+    "ms": 300.12
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "热感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我不怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 8,
+       "quote": "我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我不怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 8,
+       "quote": "我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 159,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N19",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.27,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 8,
+      "end": 15,
+      "quote": "平时喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1241.18,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 8,
+      "end": 15,
+      "quote": "平时喜欢喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 299.56
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我不喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 8,
+       "end": 15,
+       "quote": "平时喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏凉",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我不喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 8,
+       "end": 15,
+       "quote": "平时喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 165,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 119
+   }
+  },
+  {
+   "id": "N20",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.29,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 6,
+      "end": 11,
+      "quote": "我最近怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1236.32,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 6,
+      "end": 11,
+      "quote": "我最近怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 298.77
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "并非不舒服"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 170,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "我最近怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "并非不舒服"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 154,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "我最近怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 159,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 119
+   }
+  },
+  {
+   "id": "N21",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.21,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 8,
+      "quote": "小时候我特别怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 621.43,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 301.76
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "冷感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "小时候我特别怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "小时候我特别怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N22",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.2,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 9,
+      "quote": "上学期我喜欢喝凉茶",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 617.54,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 302.87
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "上学期我喜欢喝凉茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏凉",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "上学期我喜欢喝凉茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 158,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N23",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.19,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 620.75,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 299.66
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "去年夏天我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "去年夏天我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N24",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.25,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 619.89,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 121,
+     "peak_mib": 52254
+    },
+    "ms": 302.17
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我过去爱喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "我过去爱喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 158,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N25",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.19,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 621.78,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 299.63
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "上个月曾经怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "上个月曾经怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N26",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.27,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 6,
+      "end": 10,
+      "quote": "现在怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1244.94,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 6,
+      "end": 10,
+      "quote": "现在怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 298.17
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "以前我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 10,
+       "quote": "现在怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "以前我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 10,
+       "quote": "现在怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 125
+   }
+  },
+  {
+   "id": "N27",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉",
+      "偏温"
+     ]
+    },
+    "ms": 0.3,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 8,
+      "quote": "之前我喜欢喝热水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 9,
+      "end": 16,
+      "quote": "如今喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1242.06,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 9,
+      "end": 16,
+      "quote": "如今喜欢喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 296.98
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "之前我喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 9,
+       "end": 16,
+       "quote": "如今喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "之前我喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 9,
+       "end": 16,
+       "quote": "如今喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 165,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 120
+   }
+  },
+  {
+   "id": "N28",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感",
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.27,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 5,
+      "quote": "小时候怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 6,
+      "end": 11,
+      "quote": "现在我怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 1238.13,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 6,
+      "end": 11,
+      "quote": "现在我怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 303.31
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "冷感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "小时候怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "现在我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "小时候怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "现在我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 121
+   }
+  },
+  {
+   "id": "N29",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.28,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 7,
+      "end": 16,
+      "quote": "这学期我喜欢喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1239.78,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 7,
+      "end": 16,
+      "quote": "这学期我喜欢喝温水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 128,
+     "peak_mib": 52254
+    },
+    "ms": 299.36
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "去年爱喝凉饮"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 16,
+       "quote": "这学期我喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 180,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏凉",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "去年爱喝凉饮"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 16,
+       "quote": "这学期我喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 167,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 120
+   }
+  },
+  {
+   "id": "N30",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.26,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 8,
+      "end": 13,
+      "quote": "最近我怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 1238.23,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 8,
+      "end": 13,
+      "quote": "最近我怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 297.37
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "曾经我爱喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 8,
+       "end": 13,
+       "quote": "最近我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 182,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "曾经我爱喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 158,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 8,
+       "end": 13,
+       "quote": "最近我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 163,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N31",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 7,
+      "end": 11,
+      "quote": "特别怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1239.34,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 7,
+      "end": 11,
+      "quote": "特别怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 298.3
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "下面说我同桌"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 11,
+       "quote": "特别怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "下面说我同桌"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 11,
+       "quote": "特别怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N32",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.25,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 7,
+      "end": 13,
+      "quote": "她喜欢喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 1235.73,
+    "calls": 4,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 297.86
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "说的是我姐姐"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "她喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 177,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "说的是我姐姐"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏温",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "她喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N33",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 10,
+      "end": 15,
+      "quote": "那时我怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 1239.55,
+    "calls": 4,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 122,
+     "peak_mib": 52254
+    },
+    "ms": 298.89
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "这是我小时候的情况"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "热感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 10,
+       "end": 15,
+       "quote": "那时我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "这是我小时候的情况"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 10,
+       "end": 15,
+       "quote": "那时我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N34",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 5,
+      "end": 13,
+      "quote": "那会儿喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 1240.41,
+    "calls": 4,
+    "source": []
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 299.2
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "说说去年"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 13,
+       "quote": "那会儿喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 179,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "说说去年"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": "偏凉",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 5,
+       "end": 13,
+       "quote": "那会儿喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 163,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 123
+   }
+  },
+  {
+   "id": "N35",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 7,
+      "end": 10,
+      "quote": "他怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 1238.87,
+    "calls": 4,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 122,
+     "peak_mib": 52254
+    },
+    "ms": 300.55
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "他在说他自己"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "冷感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 7,
+       "end": 10,
+       "quote": "他怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 175,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "他在说他自己"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 10,
+       "quote": "他怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 159,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N36",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.25,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 7,
+      "end": 14,
+      "quote": "我最近真的怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 1232.64,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 7,
+      "end": 14,
+      "quote": "我最近真的怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 300.82
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "室友提起天气"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 14,
+       "quote": "我最近真的怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 180,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "室友提起天气"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 14,
+       "quote": "我最近真的怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N37",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.26,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 7,
+      "end": 13,
+      "quote": "总是特别怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1236.76,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 7,
+      "end": 13,
+      "quote": "总是特别怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 127,
+     "peak_mib": 52254
+    },
+    "ms": 299.96
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "先说现在的我"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "总是特别怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 180,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "先说现在的我"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 13,
+       "quote": "总是特别怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N38",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 4,
+      "end": 11,
+      "quote": "我就喜欢喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1239.24,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 4,
+      "end": 11,
+      "quote": "我就喜欢喝温水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 299.08
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "喝水呢？"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 4,
+       "end": 11,
+       "quote": "我就喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 177,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "喝水呢？"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 4,
+       "end": 11,
+       "quote": "我就喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 164,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 121
+   }
+  },
+  {
+   "id": "N39",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.23,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 12,
+      "quote": "我只爱喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1235.97,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 12,
+      "quote": "我只爱喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 126,
+     "peak_mib": 52254
+    },
+    "ms": 298.16
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "说完朋友了"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 171,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 12,
+       "quote": "我只爱喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "说完朋友了"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 12,
+       "quote": "我只爱喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 165,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N40",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.29,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 5,
+      "quote": "我最近怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 12,
+      "quote": "还喜欢喝凉茶",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1237.05,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 5,
+      "quote": "我最近怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 12,
+      "quote": "还喜欢喝凉茶",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 130,
+     "peak_mib": 52254
+    },
+    "ms": 308.12
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "我最近怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 175,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "热感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 6,
+       "end": 12,
+       "quote": "还喜欢喝凉茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "我最近怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 12,
+       "quote": "还喜欢喝凉茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 165,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 119
+   }
+  },
+  {
+   "id": "N41",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.12,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 617.54,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 9,
+      "quote": "我点奶茶只选加冰的",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 126,
+     "peak_mib": 52254
+    },
+    "ms": 303.07
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "我点奶茶只选加冰的"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "我点奶茶只选加冰的"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 163,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 61
+   }
+  },
+  {
+   "id": "N42",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.12,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 619.52,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 8,
+      "quote": "我最爱喝滚烫的茶",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 299.34
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我最爱喝滚烫的茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 175,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我最爱喝滚烫的茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 162,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 60
+   }
+  },
+  {
+   "id": "N43",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.13,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 619.13,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 8,
+      "quote": "水得冰过我才爱喝",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 306.77
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "水得冰过我才爱喝"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 175,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "水得冰过我才爱喝"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 162,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N44",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.22,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 8,
+      "quote": "我平常偏好温开水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 633.71,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 8,
+      "quote": "我平常偏好温开水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 298.19
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我平常偏好温开水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我平常偏好温开水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 66
+   }
+  },
+  {
+   "id": "N45",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.13,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 617.11,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 8,
+      "quote": "只要冷饮我都喜欢",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 122,
+     "peak_mib": 52254
+    },
+    "ms": 300.24
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "只要冷饮我都喜欢"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "只要冷饮我都喜欢"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 61
+   }
+  },
+  {
+   "id": "N46",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.22,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 8,
+      "quote": "我怕热但水温随意",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 620.56,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 8,
+      "quote": "我怕热但水温随意",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 298.22
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我怕热但水温随意"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我怕热但水温随意"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 159,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 61
+   }
+  },
+  {
+   "id": "N47",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.25,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 4,
+      "quote": "我很怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 1242.18,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 4,
+      "quote": "我很怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 125,
+     "peak_mib": 52254
+    },
+    "ms": 302.13
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我很怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 11,
+       "quote": "喝水冷热都行"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 177,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我很怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 11,
+       "quote": "喝水冷热都行"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 119
+   }
+  },
+  {
+   "id": "N48",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.27,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 6,
+      "quote": "我喜欢喝热茶",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 7,
+      "end": 12,
+      "quote": "可我也怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1239.44,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 6,
+      "quote": "我喜欢喝热茶",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 7,
+      "end": 12,
+      "quote": "可我也怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 130,
+     "peak_mib": 52254
+    },
+    "ms": 309.98
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "我喜欢喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 12,
+       "quote": "可我也怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 180,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 6,
+       "quote": "我喜欢喝热茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 159,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 7,
+       "end": 12,
+       "quote": "可我也怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N49",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.24,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 3,
+      "quote": "我怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1239.85,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 3,
+      "quote": "我怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 4,
+      "end": 12,
+      "quote": "饮料却喜欢加冰的",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 130,
+     "peak_mib": 52254
+    },
+    "ms": 310.28
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 3,
+       "quote": "我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 4,
+       "end": 12,
+       "quote": "饮料却喜欢加冰的"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 178,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 3,
+       "quote": "我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 4,
+       "end": 12,
+       "quote": "饮料却喜欢加冰的"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 165,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N50",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.13,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 617.83,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 298.69
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 10,
+       "quote": "冰块是给花瓶降温用的"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 177,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 10,
+       "quote": "冰块是给花瓶降温用的"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N51",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.14,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 619.48,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 119,
+     "peak_mib": 52254
+    },
+    "ms": 300.37
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "最近我的胃口挺好"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 172,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "最近我的胃口挺好"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N52",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 0.13,
+    "calls": 0,
+    "source": []
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": []
+    },
+    "ms": 615.73,
+    "calls": 2,
+    "source": []
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 120,
+     "peak_mib": 52254
+    },
+    "ms": 298.14
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我每天跑两圈操场"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "我每天跑两圈操场"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 158,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N53",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 0.21,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 8,
+      "quote": "其实我现在很怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": []
+    },
+    "ms": 620.07,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 8,
+      "quote": "其实我现在很怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 301.99
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "其实我现在很怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 8,
+       "quote": "其实我现在很怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 157,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N54",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 0.34,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 7,
+      "quote": "最近我一直怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": []
+    },
+    "ms": 619.63,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 7,
+      "quote": "最近我一直怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 122,
+     "peak_mib": 52254
+    },
+    "ms": 299.25
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "最近我一直怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 175,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "最近我一直怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N55",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.21,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 9,
+      "quote": "每天我都喜欢喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 620.56,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 0,
+      "end": 9,
+      "quote": "每天我都喜欢喝温水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 123,
+     "peak_mib": 52254
+    },
+    "ms": 301.1
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "每天我都喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 9,
+       "quote": "每天我都喜欢喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 161,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N56",
+   "fixed": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.2,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 7,
+      "quote": "最近喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 619.67,
+    "calls": 2,
+    "source": [
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 0,
+      "end": 7,
+      "quote": "最近喜欢喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 122,
+     "peak_mib": 52254
+    },
+    "ms": 298.47
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "最近喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 173,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 7,
+       "quote": "最近喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 160,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 2,
+    "ms": 59
+   }
+  },
+  {
+   "id": "N57",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.28,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 4,
+      "quote": "我很怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 5,
+      "end": 12,
+      "quote": "日常喜欢喝热水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1243.16,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 4,
+      "quote": "我很怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 5,
+      "end": 12,
+      "quote": "日常喜欢喝热水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 129,
+     "peak_mib": 52254
+    },
+    "ms": 310.72
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我很怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "冷感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 5,
+       "end": 12,
+       "quote": "日常喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 4,
+       "quote": "我很怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 5,
+       "end": 12,
+       "quote": "日常喜欢喝热水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 163,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 121
+   }
+  },
+  {
+   "id": "N58",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.29,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 5,
+      "quote": "我现在怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 11,
+      "quote": "喜欢喝凉茶",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1256.91,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 5,
+      "quote": "我现在怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 11,
+      "quote": "喜欢喝凉茶",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 129,
+     "peak_mib": 52254
+    },
+    "ms": 309.5
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "我现在怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": "热感",
+      "issue": "可能遗漏",
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "喜欢喝凉茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 176,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "我现在怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "喜欢喝凉茶"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 163,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N59",
+   "fixed": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 0.28,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 3,
+      "quote": "我怕热",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 4,
+      "end": 10,
+      "quote": "平时爱喝温水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "热感"
+     ],
+     "E16": [
+      "偏温"
+     ]
+    },
+    "ms": 1243.98,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "热感",
+      "start": 0,
+      "end": 3,
+      "quote": "我怕热",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏温",
+      "start": 4,
+      "end": 10,
+      "quote": "平时爱喝温水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E15",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 128,
+     "peak_mib": 52254
+    },
+    "ms": 298.1
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "热感"
+      ],
+      "suggested": "热感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 3,
+       "quote": "我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 174,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 4,
+       "end": 10,
+       "quote": "平时爱喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 177,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 3,
+       "quote": "我怕热"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 155,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏温"
+      ],
+      "suggested": "偏温",
+      "issue": null,
+      "source": {
+       "start": 4,
+       "end": 10,
+       "quote": "平时爱喝温水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 164,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  },
+  {
+   "id": "N60",
+   "fixed": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 0.28,
+    "calls": 0,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 5,
+      "quote": "今天我怕冷",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 11,
+      "quote": "喜欢喝凉水",
+      "source": "问诊",
+      "version": "SPAN-01",
+      "method": "lexical"
+     }
+    ]
+   },
+   "main": {
+    "values": {
+     "E15": [
+      "冷感"
+     ],
+     "E16": [
+      "偏凉"
+     ]
+    },
+    "ms": 1236.44,
+    "calls": 4,
+    "source": [
+     {
+      "field": "E15",
+      "value": "冷感",
+      "start": 0,
+      "end": 5,
+      "quote": "今天我怕冷",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     },
+     {
+      "field": "E16",
+      "value": "偏凉",
+      "start": 6,
+      "end": 11,
+      "quote": "喜欢喝凉水",
+      "source": "问诊",
+      "version": "Qwen3.8-27B",
+      "method": "model"
+     }
+    ]
+   },
+   "rank": {
+    "field": "E16",
+    "meta": {
+     "model": "Qwen3.8-27B",
+     "arch": "qwen3_5",
+     "tokens": 128,
+     "peak_mib": 52254
+    },
+    "ms": 299.72
+   },
+   "audit": {
+    "status": "已完成",
+    "rows": [
+     {
+      "field": "E15",
+      "original": [
+       "冷感"
+      ],
+      "suggested": "冷感",
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "今天我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 175,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E15",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 177,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [],
+      "suggested": null,
+      "issue": null,
+      "source": {
+       "start": 0,
+       "end": 5,
+       "quote": "今天我怕冷"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 156,
+       "peak_mib": 16750
+      }
+     },
+     {
+      "field": "E16",
+      "original": [
+       "偏凉"
+      ],
+      "suggested": "偏凉",
+      "issue": null,
+      "source": {
+       "start": 6,
+       "end": 11,
+       "quote": "喜欢喝凉水"
+      },
+      "meta": {
+       "model": "Qwen3-VL-8B-Instruct",
+       "arch": "qwen3_vl",
+       "tokens": 164,
+       "peak_mib": 16750
+      }
+     }
+    ],
+    "calls": 4,
+    "ms": 118
+   }
+  }
+ ]
+}

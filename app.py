@@ -9,6 +9,7 @@ from PIL import Image, ImageOps, ImageDraw
 import case_agent
 import teaching17
 import attribution18
+import follow19
 import vision, spans, interview, segment, blind, research, coat_review
 
 app = Flask(__name__)
@@ -34,6 +35,7 @@ def init():
         con.executescript(case_agent.SCHEMA)
         con.executescript(teaching17.SCHEMA)
         con.executescript(attribution18.SCHEMA)
+        con.executescript(follow19.SCHEMA)
         con.executescript("""
         CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, data TEXT NOT NULL, photo BLOB, rev INTEGER DEFAULT 1);
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, cid INTEGER, stamp INTEGER, action TEXT, snapshot TEXT);
@@ -225,6 +227,41 @@ coat_review.install(app,db)
 case_agent.install(app,db,getcase)
 teaching17.install(app,db)
 attribution18.install(app,db)
+follow19.install(app,db)
+
+@app.get('/api/lab19')
+def lab19():
+    import benchmark19 as bench
+    root=Path(__file__).parent
+    report=json.loads((root/'n19_results.json').read_text(encoding='utf8'))
+    inputs=bench.load('inputs',bench.INPUT)
+    keys=dict(bench.load('keys',bench.KEY))
+    if report['manifest']!=[bench.INPUT,bench.KEY] or bench.grade(report['rows'],keys)!=report['totals']:
+        abort(409,description='冻结材料不一致')
+    return jsonify(report=report,inputs=inputs,keys=keys,
+                   geometry=json.loads((root/'g19_results.json').read_text(encoding='utf8')))
+
+@app.post('/api/follow19/<int:rid>/answer')
+def answer19(rid):
+    f=request.form
+    reply=field(f,'reply',240)
+    with db() as con:
+        con.execute('BEGIN IMMEDIATE')
+        view,ctx,raw=follow19.session(con,rid)
+        if view['readonly'] or view['token']!=f.get('token'):abort(409,description='已改版，请刷新')
+        asks=[e for e in view['events'] if e['op']=='next' and e['snapshot']==view['snapshot']
+              and e['output'].get('question') and e['selection']['field'] in ctx['baseline']['missing']]
+        if not asks:abort(409,description='没有待回答的问题')
+        cid=ctx['case']
+        data,rev=getcase(cid)
+        text=data['text']+'\n'+reply
+        if len(text)>4000:abort(400,description='问诊内容过长')
+        data.update(text=text,review=None,q='',quote='',offset=None,context_checked=False,
+                    mentions=spans.extract(text),extractor=spans.VERSION)
+        con.execute('UPDATE cases SET data=?,rev=rev+1 WHERE id=?',(json.dumps(data),cid))
+        event(cid,'补答 #'+str(rid)+' · '+asks[-1]['output']['question'],data,rev+1)
+    return jsonify(cid=cid,rev=rev+1,mode=raw['requested'],goal=ctx['plan']['goal'],
+                   rule=(ctx['plan'].get('review') or {}).get('id'))
 
 @app.post('/api/sandbox')
 def sandbox():

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>明证 · 病例执行图</title>
 <link rel="stylesheet" href="flow.css">
-<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.8</small><a id="provenance" href="attribution.html">证据溯源 ↗</a><a href="teaching.html">教师审定 ↗</a><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
+<header><a href="/">明</a><b>明证　/　病例执行图</b><small>1.9</small><a href="lab19.html">四组评测 ↗</a><a id="provenance" href="attribution.html">证据溯源 ↗</a><a href="teaching.html">教师审定 ↗</a><a href="atlas.html">规则图谱 ↗</a><a href="/">病例工作台 ↗</a></header>
 <section id="commands">
 <label>病例 <select id="cases" aria-label="选择病例"></select></label>
 <button id="sample">新建合成示例</button>
@@ -22,7 +22,7 @@
 <h4>本轮提示</h4><div id="alerts"></div>
 </aside>
 <section id="middle"><h3>02　实际执行路径</h3><div id="stats"></div>
-<div id="assessment" hidden></div><div id="plot"></div>
+<div id="follow" hidden></div><div id="assessment" hidden></div><div id="plot"></div>
 <p>点击字段回到原句或图区。候选须经复核后才参与分组。每条连线指向该步记录，分组只验证工程逻辑。</p></section>
 <article><h3>03　证据与复核</h3>
 <div id="details"></div>
@@ -35,4 +35,4 @@
 <div id="notes"></div></article>
 </main>
 <footer>仅供虚构教学资料复盘。分数未经临床校准，模型不直接裁决。教师记录仅用于该次核查，不自动改写病例或训练模型。</footer>
-<script src="/api/ontology.js"></script><script src="flow.js"></script></html>
+<script src="/api/ontology.js"></script><script src="follow19.js"></script><script src="flow.js"></script></html>

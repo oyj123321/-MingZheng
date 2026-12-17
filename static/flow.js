@@ -33,9 +33,10 @@ async function task(fn){
  if(busy)return
  busy=true
  const controls=Array.from(document.querySelectorAll('button,select,textarea,input'))
- controls.forEach(b=>b.disabled=true)
+ const enabled=controls.filter(b=>!b.disabled)
+ enabled.forEach(b=>b.disabled=true)
  try{await fn()}catch(e){tell(e.message)}finally{
-  busy=false;controls.forEach(b=>b.disabled=false)
+  busy=false;enabled.forEach(b=>b.disabled=false)
   $('#run').disabled=!current()
  }
 }
@@ -62,8 +63,10 @@ async function historyFor(){
 }
 async function openRun(){
  record=await api('trace/'+$('#runs').value)
+ history.replaceState(null,'','?case='+record.cid+'&goal='+(record.plan?.goal||'legacy')+'&run='+record.id)
  const first=record.items.find(e=>e.kind==='首项补核')
  selected=(record.plan?record.items.find(e=>e.id===first?.refs?.[0]):first)||record.items[0]
+ if(record.plan)record.loop=await api('follow19/'+record.id)
  draw()
 }
 function addRow(parent,name,value){
@@ -163,6 +166,7 @@ function renderPlan(r){
  for(const n of r.notes)el('div',n.eid+' · '+n.who+' '+n.decision+' '+(n.value||'')+'　'+n.before_state.result+' → '+n.after_state.result,more)
 }
 function draw(){
+ $('#follow').hidden=true
  $('#photo').hidden=true
  $('#assessment').hidden=true
  const r=record,c=current()
@@ -205,7 +209,7 @@ function draw(){
    b.onclick=()=>{if(busy)return;focusItem(e);if(innerWidth<1000)$('article').scrollIntoView()}
   }
  })
- if(r.plan)renderPlan(r)
+ if(r.plan){renderPlan(r);renderFollow(r)}
  focusItem(selected)
 }
 $('#cases').onchange=()=>task(historyFor)
@@ -225,6 +229,7 @@ $('form').onsubmit=e=>{
  task(async()=>{
   const id=selected.id
   record=await api('trace/'+record.id,{eid:id,sequence:record.notes.length,value:$('#value').value,quote:$('#quote').value,who:$('#who').value,decision:$('#decision').value,note:$('textarea').value})
+  if(record.plan)record.loop=await api('follow19/'+record.id)
   selected=record.items.find(x=>x.id===id);draw()
   if(!record.plan)tell('复核已追加到记录 #'+record.id+' · '+id+'，原始输出保留。')
  })
