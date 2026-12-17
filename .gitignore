@@ -36,3 +36,8 @@ coat05*.json
 *.png
 *.webp
 datasets/
+*.npz.*
+*.zip.*
+*.part
+*.incoming
+dx-summary.json

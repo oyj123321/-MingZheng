@@ -1,5 +1,7 @@
 # 外部舌图接入与独立验证
 
+**2.1.3 更新**　TongueDx2 已有五折与测试表，按 [研究资产说明](DX213.md) 使用多表核验和历史基线接入。下方单表接入说明与申请草稿保留给其他批次，不用于判定此批次是否可用。
+
 ## 获取和授权
 
 - [TMC-Tongue · Dryad](https://datadryad.org/dataset/doi%3A10.5061/dryad.1c59zw48r) 由 Gao Longfei 发布。Dryad 要求登录。该版本 shezhen_datasets1.zip 为 2,343,406,842 字节，SHA-256 见 dataset_check.py，来源为 Dryad 公开文件元数据。[作者另列的百度网盘入口](https://github.com/m28805746-max/Intelligent-tongue-diagnosis-detection-dataset) 可能对应不同版本，摘要不符时请单独核对，不混用标签。

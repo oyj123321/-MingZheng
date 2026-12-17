@@ -41,7 +41,7 @@ def run():
             if live:
                 info=p.request.get(url+'/api/deployment21').json()
                 stats=p.request.get(url+'/api/review21').json()['stats']
-                assert info['version']=='2.1.2' and info['mode']=='live' and info['vision']
+                assert info['version']=='2.1.3.2' and info['mode']=='live' and info['vision']
                 assert stats['processed']==stats['total']==60 and stats['methods']['model']['fallback']==0
                 print(info,stats['methods']['model'])
             else:

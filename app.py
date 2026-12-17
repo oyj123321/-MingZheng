@@ -13,6 +13,7 @@ import follow19
 import desk20
 import study20
 import review21
+import dx_report
 import vision, spans, interview, segment, blind, research, coat_review
 
 app = Flask(__name__)
@@ -237,6 +238,7 @@ follow19.install(app,db)
 desk20.install(app,db)
 study20.install(app,db)
 review21.install(app,db)
+dx_report.install(app)
 
 @app.get('/api/lab19')
 def lab19():

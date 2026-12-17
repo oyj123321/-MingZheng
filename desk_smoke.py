@@ -38,7 +38,7 @@ def run():
                 p.click('#run')
             else:
                 info=p.request.get(url+'/api/deployment21').json()
-                assert info['version']=='2.1.2' and info['mode']=='live' and info['vision']
+                assert info['version']=='2.1.3.2' and info['mode']=='live' and info['vision']
                 print(info)
                 p.goto(url+'/static/flow.html?case=4&run=3')
             p.wait_for_selector('#worktabs')

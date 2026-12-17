@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明证 · TongueDx2 视觉基线</title><link rel="stylesheet" href="review21.css"><link rel="stylesheet" href="dx213.css">
+<header><div><a href="/" class="mark">明</a><b>明证</b><span>科研实验室　/　2.1.3.2</span><a href="review21.html">科研实验与盲评 ↗</a></div></header>
+<main>
+<section id="intro"><small>VISION　 /　 DX10　 ·　 TONGUEDX2</small><h1>真实舌图 · 八项属性识别</h1>
+<p>沿用已训练的岭回归基线，使用发布方分割图提取的 310 维特征。仅展示汇总，不加载病例或原图。</p>
+<div id="meta"><span>非商业学术研究</span><span id="status">正在校验摘要…</span></div></section>
+<p class="warn">实验结果可能有误，须人工复核，不能用于临床诊断。图像文件排重不能证明受试者独立。</p>
+<div id="report" hidden>
+<div class="line"><div id="filters">
+<label>数据划分<select id="split"><option value="strict">严格排重</option><option value="official">原始划分</option></select></label>
+<label>评测范围<select id="part"><option value="test">留出测试</option><option value="oof">五折汇总</option></select></label>
+</div><button class="light" id="export">导出汇总 CSV ↓</button></div>
+<div id="metrics" aria-live="polite"></div>
+<section><small>01　/　按属性查看</small><h2>识别表现与样本构成</h2>
+<p class="muted">AUROC 越高，模型越能把阳性排在阴性之前。平均精确率（AP）受阳性比例影响。正负例数以图像为单位。</p>
+<div class="scroll"><table><thead><tr><th>舌象属性</th><th>阳性 / 阴性</th><th>AUROC</th><th>AP</th><th>敏感度</th><th>特异度</th><th>平衡准确率</th></tr></thead><tbody></tbody></table></div>
+<p class="box" id="caution"></p></section></div>
+<section><small>02　/　数据去向</small><h2>哪些数据参与了实验？</h2>
+<p>6,344 对原图与分割图中，5,109 对有标签，另 1,235 对未入表。严格方案排除 34 张重复组成员，保留 4,184 张开发图、891 张测试图。</p>
+<details><summary>查看建模方法和限制</summary>
+<p>五折交叉验证逐折拟合标准化和八输出岭回归。留出评估使用完整开发集拟合的模型。以零为阈值，分数未校准。结果只适用于本数据集的既有划分。</p>
+<p>未使用年龄、性别、已弃用的 Pulse 标注或五脏字段。八项标签没有灰黑苔。未使用同次问诊，不能据此评价多模态推理。</p>
+<a href="https://github.com/tonguedx/tonguedx" rel="noreferrer">TongueDx 数据说明与引用 ↗</a></details>
+</section></main><script src="dx213.js"></script></html>
